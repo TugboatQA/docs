@@ -260,8 +260,17 @@ report has thresholds, the reports for each Service show these tabs, with the nu
 
 ![Screenshot of the Error tab showing a Lighthouse report that Tugboat couldn't generate](/_images/lighthouse-error.png)
 
-Each score graph shows a target, which is the threshold minus the tolerance. Each report also shows a status message,
-for example "Report meets all thresholds" or "Report does not meet the required goal for performance."
+Each score graph shows a target, which is the threshold minus the tolerance. To see how Tugboat calculated a target,
+hover over {{% ui-text %}}Target{{% /ui-text %}}. The tooltip shows:
+
+- The threshold, and whether it's the base report score or a fixed score
+- The tolerance, if it isn't zero
+- The target
+
+For example: "Base report score: 92. Tolerance: 5. Target: 87."
+
+Each report also shows a status message, for example "Report meets all thresholds" or "Report does not meet the required
+goal for performance."
 
 ![Screenshot of a failed Lighthouse report showing the target for each category and the Approve button](/_images/lighthouse-thresholds-failed.png)
 
