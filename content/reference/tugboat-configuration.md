@@ -295,6 +295,8 @@ combined with `https: true`.
 If this Service should be publicly accessible via HTTP/HTTPS, this is the port that the Tugboat Proxy will forward
 incoming requests to.
 
+The value must be a port number from 1 to 65535. A build with any other value fails with an error message.
+
 ---
 
 #### `http`
