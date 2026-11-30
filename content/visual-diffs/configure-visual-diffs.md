@@ -113,6 +113,12 @@ screenshot with the value of the same option in `screenshot`. This way, both scr
 the same settings. A `visualdiff` option overrides the `screenshot` option at the same level. A URL-level `screenshot`
 option takes precedence over a Service-level `visualdiff` option. If neither is set, Tugboat uses its default.
 
+Before Tugboat takes each screenshot, it stops CSS animations, CSS transitions, and Web Animations on the page, so
+elements appear in their end state. Animations that never end stop at their base styles. Tugboat leaves animations that
+the page holds at a chosen frame and scroll-driven animations alone. Animations inside closed shadow roots, and
+animations that your page starts from script after the screenshot step begins, keep running and can still cause
+differences.
+
 For a full list of the configuration options you can use when setting both `screenshot` and `visualdiff` options, see:
 [Tugboat Configuration -> screenshot](/reference/tugboat-configuration/#screenshot) and
 [Tugboat Configuration -> visualdiff](/reference/tugboat-configuration/#visualdiff).
