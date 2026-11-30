@@ -33,6 +33,11 @@ During the `build` phase, you might use commands that build or generate the actu
 compiling Sass files, updating 3rd party libraries, or running database updates that the current code in the preview
 depends on.
 
+After the [build snapshot](#the-build-snapshot), Tugboat runs the `start` commands, and then the `online` commands. A
+Clone runs the `clone` commands on the new Preview and takes a new snapshot. For what to put in each of these, see
+[Service commands to run after Preview build](/setting-up-services/how-to-set-up-services/leverage-service-commands/#service-commands-to-run-after-preview-build)
+and [Clone commands](/setting-up-services/how-to-set-up-services/leverage-service-commands/#clone-commands).
+
 In the process of building your Preview, you'll
 [specify a default service](/setting-up-services/how-to-set-up-services/define-a-default-service/), and that's the
 service where your git repository is cloned. If you want to clone it into other services, see:
@@ -47,12 +52,18 @@ When you're [changing](../../administer-previews/change-or-update-previews/#rebu
 [updating](../../administer-previews/change-or-update-previews/#refresh-previews) your Preview builds - or
 [building new Previews from a Base Preview](../../work-with-base-previews/building-new-previews/) - the build process
 may bypass some of the build phases. For example, when you Refresh a Preview, the build process pulls in updated code
-from your repo, but only executes Service commands from `update` and `build` - bypassing the `init` commands.
+from your repo, but only executes Service commands from `update` and `build` - bypassing the `init` commands. When you
+Rebuild a Preview in [Review mode](../../administer-previews/change-or-update-previews/#preview-modes), the build
+process keeps the Preview's containers and only executes Service commands from `build`.
 
-This can get a little complicated, so we've made a handy-dandy flowchart to help you keep track of where various
-processes start in each build phase:
+This can get a little complicated, so we've made a handy-dandy chart to help you keep track of where various processes
+start in each build phase:
 
-![Tugboat Build Phases](/_images/tugboat-build-phases.png)
+{{< build-phases >}}
+
+Build, Rebuild and Refresh pull the latest code from your repository before they run any commands. The `start` commands
+also run every time the Preview's containers start, for example when a suspended Preview starts again. For more about
+each group of commands, see [Service commands](/setting-up-services/how-to-set-up-services/leverage-service-commands/).
 
 ## The Build Snapshot
 

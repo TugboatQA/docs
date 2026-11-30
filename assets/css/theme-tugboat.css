@@ -356,11 +356,8 @@ a:hover {
 }
 
 .ui-text {
-    background: var(--MENU-SECTION-ACTIVE-CATEGORY-BG-color);
-    border-radius: .1875rem;
     color: var(--MENU-SECTION-ACTIVE-CATEGORY-color);
-    padding: .125rem .5rem;
-    font-weight: 500;
+    font-weight: var(--MAIN-BOLD-font-weight);
 }
 
 .expand {
@@ -450,4 +447,22 @@ mark {
     color: var(--MAIN-BG-color) !important;
     background-color: var(--PRIMARY-color) !important;
     border-color: var(--PRIMARY-color) !important;
+}
+
+/* A wide image or figure, such as a diagram, may use the space beside the content column on wide screens. Add an
+   image with ![alt](/_images/example.svg?classes=wide), or give a figure the class "wide". It is centered on the
+   content column, and never wider than the main area. An image is also never wider than its own width, and a figure
+   never wider than --wide-max-width. */
+@media screen and (min-width: 60rem) {
+    #R-body img.wide:not(.lightbox-image),
+    #R-body figure.wide {
+        max-width: calc(100vw - var(--INTERNAL-MENU-WIDTH-L) - 2 * 3.25rem);
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    #R-body figure.wide {
+        width: var(--wide-max-width, 70rem);
+    }
 }

@@ -42,7 +42,7 @@ Click into the repo where you want to delete a Base Preview.
 Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for the Base Preview you want to delete, and select
 {{% ui-text %}}Delete{{% /ui-text %}}.
 
-![Click the Actions drop-down, and select Delete.](/_images/base-preview-actions-delete.png)
+![The Actions panel of a Base Preview. Delete is in the right column, under Lock.](/_images/base-preview-actions.png)
 
 Click the checkbox next to {{% ui-text %}}Yes, delete this preview{{% /ui-text %}} and then press the
 {{% ui-text %}}Delete{{% /ui-text %}} button to confirm.

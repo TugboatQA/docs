@@ -39,7 +39,7 @@ Select the Preview you want to delete.
 Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for that Preview, and select
 {{% ui-text %}}Delete{{% /ui-text %}}.
 
-![Click the Actions drop-down, and select Delete.](/_images/preview-action-delete.png)
+![The Actions panel of a Preview. Delete is in the right column, under Lock.](/_images/preview-actions.png)
 
 Press the {{% ui-text %}}Yes{{% /ui-text %}} button to confirm.
 

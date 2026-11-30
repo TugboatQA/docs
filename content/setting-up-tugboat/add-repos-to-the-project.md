@@ -21,7 +21,7 @@ Alternately, if you're using a generic git server, select Git as the provider, a
 
 1. Go to username -> [My Projects](https://dashboard.tugboatqa.com/projects) at the upper-right of the Tugboat screen.
 2. Select the project where you want to add the repo.
-3. Go to {{% ui-text %}}Add a Repository{{% /ui-text %}} .
+3. Go to {{% ui-text %}}Add a Repository{{% /ui-text %}}.
 
 From there, you'll be back to the 'select a provider and specify a repo' screen.
 
@@ -40,7 +40,7 @@ Select the project where you want to add the repo.
 
 ![Select the project](../../_images/select-a-project.png)
 
-Go to {{% ui-text %}}Add a Repository{{% /ui-text %}} .
+Go to {{% ui-text %}}Add a Repository{{% /ui-text %}}.
 
 ![Go to Add a Repository](../../_images/go-to-add-a-repository.png)
 

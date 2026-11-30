@@ -240,6 +240,9 @@ The `init`, `update`, and `build` stages are related as follows:
 
 - When a Preview is created from a Base Preview, only the commands in `build` are run.
 
+- When a Preview in [Review mode](/building-a-preview/administer-previews/change-or-update-previews/#preview-modes) is
+  rebuilt, Tugboat keeps its containers, and only the commands in `build` are run.
+
 The `online`, `start`, and `clone` commands all run after the build snapshot, so these commands are executed after the
 build is complete (although `clone`ed commands are committed as a second build snapshot). For more info on the build
 snapshot, see: [The Build Snapshot](/building-a-preview/preview-deep-dive/how-previews-work#the-build-snapshot).
