@@ -15,6 +15,8 @@ applicable, and click the radio button next to the repo you want to add.
 
 Alternately, if you're using a generic git server, select Git as the provider, and enter your Git URL.
 
+The Git URL must use one of the [accepted formats](/setting-up-tugboat/connect-with-your-provider/#generic-git-server).
+
 ![Specify generic git server](../../_images/add-repos-to-project-generic-git-provider.png)
 
 ### To add repos to a project you've already created:
