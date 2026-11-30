@@ -245,7 +245,10 @@ conditions:
 - You approved the report.
 
 The status shows as a "Fail" when any report doesn't meet its thresholds and isn't approved, when you reject it, or when
-Tugboat can't generate it. The status shows as running while Tugboat generates reports.
+Tugboat can't generate it. The status shows as running until every report in the Preview finishes, so a report that
+fails early doesn't change the status while other reports are still queued or running. When all reports finish, Tugboat
+reports the final Pass or Fail status. When you regenerate reports, the status returns to running until the new reports
+finish.
 
 ![Screenshot of GitHub status showing a red X on Tugboat - Lighthouse Reports](/_images/lighthouse-thresholds-failed-github.png)
 
