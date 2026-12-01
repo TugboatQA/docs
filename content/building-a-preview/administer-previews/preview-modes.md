@@ -25,7 +25,8 @@ In Review mode:
 - The {{% ui-text %}}Actions{{% /ui-text %}} menu does not offer Refresh or Reset, because both discard the content
   changes that Review mode keeps. To run them from the
   [Tugboat command-line interface (CLI)](/tugboat-cli/use-the-cli/), set `force=true`, for example
-  `tugboat reset [preview_id] force=true`. A failed Preview in Review mode is the exception, and you can still Reset it.
+  `tugboat reset [preview_id] force=true`. A failed Preview in Review mode is the exception, and you can still Reset it 
+  (which will discard any content changes).
 - If the Preview fails, Tugboat does not rebuild it when new code is pushed, and sets a failed status on the pull
   request. To build the new commits, either Reset the Preview, or Rebuild it. Rebuilding a failed Preview in Review mode
   re-creates its containers and discards its content changes, and the Preview stays in Review mode.
