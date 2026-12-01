@@ -30,9 +30,8 @@ more info, see:
 Each Preview has a mode, which sets how a Rebuild treats the content changes made in the Preview, such as changes to the
 database or uploaded files. The mode also applies to the automatic rebuild when new code is pushed to a pull request.
 
-- {{% ui-text %}}Development{{% /ui-text %}} is the default mode. Any time new code is pushed, Tugboat wipes out the
-  Preview and rebuilds it, from the Base Preview if the Preview has one. Content changes made in the Preview are
-  discarded.
+- {{% ui-text %}}Development{{% /ui-text %}} is the default mode. A Rebuild wipes out the Preview and rebuilds it, from
+  the Base Preview if the Preview has one. Content changes made in the Preview are discarded.
 - {{% ui-text %}}Review{{% /ui-text %}} mode integrates new code changes, but any content changes made in the Preview
   persist. A Rebuild keeps the Preview's containers and runs only the commands from the `build` section of the
   configuration. Each Rebuild in Review mode can increase the storage the Preview uses.
@@ -88,8 +87,8 @@ Preview in Review mode can be refreshed only with the Tugboat CLI or API and `fo
 the content changes made in the Preview since its last successful build or rebuild.
 
 When you're not [using a Base Preview](../../work-with-base-previews/), Refreshing is a faster process than building the
-entire container again, as Tugboat doesn't have to set up Services and complete all the `init` processes again. However,
-if you are using a Base Preview, [Rebuild](#rebuild-previews) is the faster update process.
+entire container again, as Tugboat doesn't have to set up Services and complete all the `init` processes again. A
+Preview built from a Base Preview cannot be refreshed, so [Rebuild](#rebuild-previews) is the only way to update it.
 
 For more info about build phases, see:
 [the build process: explained](../../preview-deep-dive/how-previews-work/#the-build-process-explained).
@@ -151,7 +150,8 @@ When you Rebuild a Preview (that was not built using a Base Preview), Tugboat:
 
 When you're not [using a Base Preview](../../work-with-base-previews/), this process takes longer than a
 [Refresh](#refresh-previews), so you should mainly use this if you need to pull new Docker images, or run commands from
-`init` in your config.yml. However, if you are using a Base Preview, Rebuild is the faster update process.
+`init` in your config.yml. A Preview built from a Base Preview cannot be refreshed, so Rebuild is the only way to update
+it.
 
 A Rebuild of a Preview in [Review mode](#preview-modes) keeps the Preview's containers and runs only the commands from
 the `build` section of the configuration. It does not pull fresh Docker images or pull in changes from a Base Preview.

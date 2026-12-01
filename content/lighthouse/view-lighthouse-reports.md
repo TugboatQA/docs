@@ -5,8 +5,8 @@ weight: 2
 ---
 
 When you [configure Lighthouse reports](configure-lighthouse.md), Tugboat adds a check on the pull request. To access
-Lighthouse reports for a pull request, "view details" on the status check labeled **Tugboat - Lighthouse reports**. On
-Github, select the 3-dots menu, then {{% ui-text %}}View details{{% /ui-text %}}.
+Lighthouse reports for a pull request, "view details" on the status check labeled **Tugboat - Lighthouse Reports**. On
+GitHub, select the 3-dots menu, then {{% ui-text %}}View details{{% /ui-text %}}.
 
 ![Screenshot showing a "Tugboat - Lighthouse Reports" failed status](/_images/lighthouse-reports-on-github-pr.png)
 
@@ -16,7 +16,7 @@ To view Lighthouse reports, from the Preview's Dashboard, scroll down to {{% ui-
 Reports{{% /ui-text %}}.
 
 {{% notice tip %}}If you have **Post Preview Links in Pull Request Comments** turned on in **Repository settings**, you
-can access Lighthouse reports from the the **Dashboard** URL in the Tugboat comment.{{% /notice %}}
+can access Lighthouse reports from the **Dashboard** URL in the Tugboat comment.{{% /notice %}}
 
 1. From a project page, select a preview title link to view its dashboard. Or, from the comment posted by Tugboat on a
    pull request, click the **Dashboard** link.
@@ -32,12 +32,15 @@ can access Lighthouse reports from the the **Dashboard** URL in the Tugboat comm
    ([threshold minus tolerance](use-lighthouse-thresholds#view-passfail-results-in-the-tugboat-dashboard)), scores at or
    above the target are green and scores below it are red.
 
-5. Hover over the target to view how it was calculated with the the **Base report** score, **tolerance** (if
-   applicable), and resulting **target** score. (See also [Use Lighthouse Thresholds](use-lighthouse-thresholds.md).)
+5. Hover over the target to view how Tugboat calculated it: the threshold (the **Base report** score or a fixed score),
+   the **tolerance** (if applicable), and the resulting **target** score. (See also
+   [Use Lighthouse Thresholds](use-lighthouse-thresholds.md).)
 
    ![A tooltip shows the base report, tolerance, and target score](/_images/lighthouse-target-tooltip.png)
 
-6. To view the full report for a page, click any of the category scores or the {{% ui-text %}}Full
+6. If the report is collapsed, click one of its scores or the {{% ui-text %}}Details{{% /ui-text %}} button to expand
+   it.
+7. To view the full report for a page, click any of the category scores or the {{% ui-text %}}Full
    Report{{% /ui-text %}} link.
 
 Inside the Lighthouse report, you'll see a list of audit items that were checked to provide your score. Learn more about
@@ -53,14 +56,14 @@ it regenerates.
 
 ### To regenerate a single report:
 
-1. [View the Lighthouse reports](#to-view-lighthouse-reports) and expand the report.
+1. [View the Lighthouse reports](#view-lighthouse-reports-in-the-dashboard) and expand the report.
 2. Click the {{% ui-text %}}Regenerate{{% /ui-text %}} button.
 3. In the dialog, click {{% ui-text %}}Regenerate{{% /ui-text %}} to confirm, or {{% ui-text %}}Cancel{{% /ui-text %}}
    to keep the current report.
 
 ### To regenerate all reports:
 
-1. [View the Lighthouse reports](#to-view-lighthouse-reports).
+1. [View the Lighthouse reports](#view-lighthouse-reports-in-the-dashboard).
 2. Click the {{% ui-text %}}Regenerate All Reports{{% /ui-text %}} button on the Preview Dashboard, or the
    {{% ui-text %}}Regenerate All{{% /ui-text %}} button on a Service page.
 3. In the dialog, click {{% ui-text %}}Regenerate{{% /ui-text %}} to confirm.

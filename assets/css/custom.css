@@ -100,7 +100,7 @@
     margin: 0.75rem 0 0 calc(-1 * var(--bp-step-gap));
     padding: 0;
     list-style: none;
-    clip-path: inset(0 0 0 var(--bp-step-gap));
+    clip-path: inset(-4px -4px -4px calc(var(--bp-step-gap) - 4px));
 }
 
 .build-phases .bp-steps > li {

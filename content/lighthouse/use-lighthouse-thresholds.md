@@ -252,9 +252,8 @@ finish.
 
 ![Screenshot of GitHub status showing a red X on Tugboat - Lighthouse Reports](/_images/lighthouse-thresholds-failed-github.png)
 
-To go directly to the Lighthouse reports in the Tugboat Dashboard, click the {{% ui-text %}}Details{{% /ui-text %}} link
-for the status. On GitHub, the {{% ui-text %}}Details{{% /ui-text %}} link is in the {{% ui-text %}}…{{% /ui-text %}}
-menu next to the status.
+To go directly to the Lighthouse reports in the Tugboat Dashboard, on GitHub, select the 3-dots menu next to the status,
+then {{% ui-text %}}View details{{% /ui-text %}}.
 
 ## View pass/fail results in the Tugboat Dashboard
 
