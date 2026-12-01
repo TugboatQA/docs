@@ -96,7 +96,7 @@ For more on Visual Diffs, including how to set them up and use them, see:
 
 ## Preview mode
 
-A Preview in [Review mode](/building-a-preview/administer-previews/change-or-update-previews/#preview-modes) shows a
+A Preview in [Review mode](/building-a-preview/administer-previews/preview-modes/) shows a
 {{% ui-text %}}Review{{% /ui-text %}} label in its info row. Hover over the label to see how a rebuild treats the
 Preview. A warning icon on the label means the Preview failed, so Tugboat does not rebuild it when new code is pushed.
 Rebuild or Reset it to build the new commits. A Preview in Development mode, and a Base Preview, show no label.

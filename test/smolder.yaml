@@ -524,6 +524,14 @@ tests:
           expect_status_code: 301
           response_redirect: https?://[a-z0-9.-]+/starter-configs/tutorials/wordpress
 
+    - name: /building-a-preview/administer-previews/change-preview-states
+      uri: /building-a-preview/administer-previews/change-preview-states/
+      protocol: https
+      port: 443
+      outcomes:
+          expect_status_code: 301
+          response_redirect: https?://[a-z0-9.-]+/building-a-preview/administer-previews/lock-previews/$
+
     ### Images
 
     - name: /_images/tugboat-build-phases.png

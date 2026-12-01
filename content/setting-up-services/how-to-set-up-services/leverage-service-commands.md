@@ -70,9 +70,9 @@ after the build process are:
 
 - **start** - Run commands every time a Preview container starts. This happens any time the container starts; after a
   Preview has [suspended](/building-a-preview/preview-deep-dive/how-previews-work#status-message) or been
-  [stopped](/building-a-preview/administer-previews/change-preview-states#start-stop); or if you
-  [Reset](/building-a-preview/administer-previews/change-preview-states#reset) the Preview. `start` might be useful for
-  [running a background process](../running-a-background-process/); to warm up caches, for example.
+  [stopped](/building-a-preview/preview-deep-dive/how-previews-work/#status-message); or if you
+  [Reset](/building-a-preview/administer-previews/change-or-update-previews/#reset-previews) the Preview. `start` might
+  be useful for [running a background process](../running-a-background-process/); to warm up caches, for example.
 - **online** - Run commands once, after a Preview build has completed. These commands only run after the Preview
   snapshot, when a Preview has been through **Build**, **Rebuild** or **Refresh**. For more info on the build process
   and build snapshots, see: [How Previews Work](/building-a-preview/preview-deep-dive/how-previews-work/).
@@ -125,8 +125,8 @@ Under the covers, Clone duplicates a Preview at the time of
 in your `.tugboat/config.yml` as `clone` service commands then run on the duplicated (new) Preview, and then _that_
 version of the Preview is committed as a build snapshot, overwriting the original duplicated Preview. As a result,
 commands that you run in `clone` get committed as part of the build snapshot, so they become permanently part of the
-Preview. Things like [Reset](/building-a-preview/administer-previews/change-preview-states/#reset) do not erase `clone`
-commands, and those commands would carry over if you made a Preview cloned in this way a Base Preview.
+Preview. Things like [Reset](/building-a-preview/administer-previews/change-or-update-previews/#reset-previews) do not
+erase `clone` commands, and those commands would carry over if you made a Preview cloned in this way a Base Preview.
 
 You might use the `clone` command in cases where your running Previews depend on something written to disk that is
 derived from the [Preview ID](/faq/find-tugboat-ids/) or [Service URL](/reference/environment-variables/); or anything

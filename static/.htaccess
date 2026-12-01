@@ -95,6 +95,8 @@
     RewriteRule ^starter-configs/code-snippets/functional-tests/?$ %{ENV:CWD}starter-configs/tutorials/testery/ [L,R=301]
     RewriteRule ^starter-configs/code-snippets/simpletest/?$ %{ENV:CWD}starter-configs/tutorials/testery/ [L,R=301]
 
+    RewriteRule ^building-a-preview/administer-previews/change-preview-states/?$ %{ENV:CWD}building-a-preview/administer-previews/lock-previews/ [L,R=301]
+
     ### Images
 
     RewriteRule ^_images/tugboat-build-phases\.png$ %{ENV:CWD}building-a-preview/preview-deep-dive/how-previews-work/#why-build-phases-matter [NE,L,R=301]

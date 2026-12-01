@@ -48,13 +48,13 @@ Docker images you want it to use for each Service, and has pulled in your code t
 
 ### Why build phases matter
 
-When you're [changing](../../administer-previews/change-or-update-previews/#rebuild-previews) or
-[updating](../../administer-previews/change-or-update-previews/#refresh-previews) your Preview builds - or
-[building new Previews from a Base Preview](../../work-with-base-previews/building-new-previews/) - the build process
-may bypass some of the build phases. For example, when you Refresh a Preview, the build process pulls in updated code
-from your repo, but only executes Service commands from `update` and `build` - bypassing the `init` commands. When you
-Rebuild a Preview in [Review mode](../../administer-previews/change-or-update-previews/#preview-modes), the build
-process keeps the Preview's containers and only executes Service commands from `build`.
+When you [Rebuild](../../administer-previews/change-or-update-previews/#rebuild-previews) or
+[Refresh](../../administer-previews/change-or-update-previews/#refresh-previews) your Preview builds, or
+[build new Previews from a Base Preview](../../work-with-base-previews/building-new-previews/), the build process may
+bypass some of the build phases. For example, when you Refresh a Preview, the build process pulls in updated code from
+your repo, but only executes Service commands from `update` and `build`, bypassing the `init` commands. When you Rebuild
+a Preview in [Review mode](../../administer-previews/preview-modes/), the build process keeps the Preview's containers
+and only executes Service commands from `build`.
 
 This can get a little complicated, so we've made a handy-dandy chart to help you keep track of where various processes
 start in each build phase:
@@ -73,7 +73,7 @@ all of its data and Services, at that moment in time.
 When you do things like:
 
 - [Clone a Preview](../../administer-previews/build-previews/#duplicate-a-preview)
-- [Reset a Preview](../../administer-previews/change-preview-states/#reset)
+- [Reset a Preview](../../administer-previews/change-or-update-previews/#reset-previews)
 
 Tugboat uses that build snapshot as the basis for those actions, enabling you to quickly duplicate a Preview build or
 reset a Preview build to the state it was in the moment the build completed.
@@ -190,58 +190,71 @@ Base Preview was only 20KB.
 
 ## Preview status
 
-Preview status is indicated in a couple of different ways:
+The dashboard shows a Preview's status with a status message, and an icon next to it. The icon's color and shape also
+carry information:
 
 - [Color](#color)
+- [Icon](#icon)
 - [Status message](#status-message)
 - [Service states](#service-states)
 
 ### Color
 
-- {{% ui-text %}}Green:{{% /ui-text %}} Preview has built successfully and is ready to view.
-- {{% ui-text %}}Yellow:{{% /ui-text %}} A Preview action is in progress.
-- {{% ui-text %}}Red:{{% /ui-text %}} Preview build has failed, or has been stopped.
+- {{% ui-text %}}Green:{{% /ui-text %}} The Preview is `ready`.
+- {{% ui-text %}}Yellow:{{% /ui-text %}} A Preview action is in progress, or the Preview is `unavailable`.
+- {{% ui-text %}}Red:{{% /ui-text %}} The Preview has `failed`, or is `cancelled` or `stopped`. The icon is also red
+  while a Preview is `cancelling` or `deleting`.
+- {{% ui-text %}}No color:{{% /ui-text %}} The Preview is `pending` or `new`. The icon is the same color as the text.
+
+### Icon
+
+- {{% ui-text %}}Dot:{{% /ui-text %}} The Preview is running.
+- {{% ui-text %}}Half-moon:{{% /ui-text %}} The Preview is [suspended](#status-message). The status message shows the
+  status the Preview had when it was suspended, which is usually `ready`.
+- {{% ui-text %}}Padlock:{{% /ui-text %}} The Preview is [locked](../../administer-previews/lock-previews/).
 
 ### Status message
 
-- {{% ui-text %}}Ready (and active):{{% /ui-text %}} When your Preview finishes building successfully, you'll see a
-  green `ready` status, with a green dot to indicate that the Preview is active and ready to view. When you click the
-  link, you'll go directly to your site Preview.
-- {{% ui-text %}}Ready (and inactive):{{% /ui-text %}} After your Preview has built and some time has passed, you'll see
-  a green `ready` status, with a green half-moon to indicate that the Preview is available, but is currently suspended.
-  When you go to the Preview link, you'll see a splash page while the Preview starts running again, and then you'll be
-  taken to your Preview. If you don't want to wait through the splash page, you can go to the
-  {{% ui-text %}}Actions{{% /ui-text %}} drop-down next to the {{% ui-text %}}Preview{{% /ui-text %}} button, and select
-  {{% ui-text %}}Start{{% /ui-text %}}; this will restart the Preview. When the half-moon switches to a green dot,
-  you'll be able to go directly to the Preview, bypassing the splash screen.
-- {{% ui-text %}}Building:{{% /ui-text %}} While your Preview build is in-progress, you'll see a `building` status in
-  yellow. If your Preview build is taking significantly longer than your average build time, displayed in the Repository
-  Stats section lower on the Project -> Repo page, you may want to start [troubleshooting](/troubleshooting/).
-- {{% ui-text %}}Rebuilding:{{% /ui-text %}} When a rebuild has been kicked off, you'll see a `rebuilding` status in
-  yellow. This indicates a complete Preview rebuild from the beginning of the build process, so it should take as long
-  as a typical build.
-- {{% ui-text %}}Refreshing:{{% /ui-text %}} When a refresh has been kicked off, you'll see a `refreshing` status in
-  yellow. This indicates a Preview that is pulling in the latest code from git, and then running any commands in the
-  `update` section, followed by the `build` section of the
-  [Configuration file](/setting-up-tugboat/create-a-tugboat-config-file/).
-- {{% ui-text %}}Resuming:{{% /ui-text %}} When you've used the Action -> Start option, you'll see a `resuming` status
-  in yellow while the Preview starts spinning up [services](/setting-up-services/) again.
-- {{% ui-text %}}Stopping:{{% /ui-text %}} When you've used the Action -> Stop option, you'll see a `stopping` status in
-  yellow while the Preview goes through the process of stopping [services](/setting-up-services/).
-- {{% ui-text %}}Stopped:{{% /ui-text %}} When you've used the Action -> Stop option, you'll see a `stopped` status in
-  red to indicate that the Preview has successfully stopped [services](/setting-up-services/).
-- {{% ui-text %}}Suspended{{% /ui-text %}} - When Previews have been inactive for a period of time, you'll see a
-  `suspended` status. Any incoming HTTP request to the preview will automatically start it again.
+- {{% ui-text %}}Pending:{{% /ui-text %}} The Preview is waiting for an available slot in the build queue. If it stays
+  `pending`, see [troubleshooting a pending Preview](/troubleshooting/preview-wont-build/#pending).
+- {{% ui-text %}}Building:{{% /ui-text %}} A build or
+  [Rebuild](../../administer-previews/change-or-update-previews/#rebuild-previews) is in progress. If the build is
+  taking significantly longer than your average build time, displayed in the Repository Stats section lower on the
+  Project -> Repo page, you may want to start [troubleshooting](/troubleshooting/).
+- {{% ui-text %}}Cloning:{{% /ui-text %}} Tugboat is creating the Preview as a
+  [clone](../../administer-previews/build-previews/#duplicate-a-preview) of another Preview.
+- {{% ui-text %}}Refreshing:{{% /ui-text %}} A
+  [Refresh](../../administer-previews/change-or-update-previews/#refresh-previews) is in progress. Tugboat is pulling in
+  the latest code from git, and then running any commands in the `update` section, followed by the `build` section of
+  the [config file](/setting-up-tugboat/create-a-tugboat-config-file/).
+- {{% ui-text %}}Resetting:{{% /ui-text %}} Tugboat is returning the Preview to its
+  [build snapshot](#the-build-snapshot) during a
+  [Reset](../../administer-previews/change-or-update-previews/#reset-previews).
+- {{% ui-text %}}Ready:{{% /ui-text %}} The Preview finished its last action successfully. When you click the
+  {{% ui-text %}}Preview{{% /ui-text %}} button, you'll go directly to your site Preview.
+- {{% ui-text %}}Suspending:{{% /ui-text %}} Tugboat is stopping the Preview's [Services](/setting-up-services/).
+  Tugboat suspends a Preview that has not received a request for a period of time, and you can also select
+  {{% ui-text %}}Suspend{{% /ui-text %}} from a Preview's {{% ui-text %}}Actions{{% /ui-text %}} menu. Once the Preview
+  is suspended, the dashboard shows the status it had before, with a [half-moon icon](#icon). Any incoming HTTP request
+  to the Preview starts it again: you'll see a splash page while the Preview starts, and then you'll be taken to your
+  Preview.
+- {{% ui-text %}}Resuming:{{% /ui-text %}} A suspended Preview is starting its [Services](/setting-up-services/) again.
+- {{% ui-text %}}Stopping{{% /ui-text %}}, {{% ui-text %}}Stopped{{% /ui-text %}}, and
+  {{% ui-text %}}Starting:{{% /ui-text %}} The dashboard does not offer Stop or Start. These statuses appear when you
+  stop or start a Preview's [Services](/setting-up-services/) with the
+  [Tugboat command-line interface (CLI)](/tugboat-cli/use-the-cli/), using `tugboat stop [preview_id]` and
+  `tugboat start [preview_id]`.
 - {{% ui-text %}}Failed:{{% /ui-text %}} When something goes wrong during the last action that was taken on the Preview,
   you'll see a `failed` status in red. Details should be available in the Preview's activity logs. Sometimes a failed
-  Preview can be recovered by resetting it. For more help with a `failed` preview, take a look at our
-  [troubleshooting](/troubleshooting/) docs, or go to our [Help and Support](/support/) page to join our Slack support
-  channel or email us.
-- {{% ui-text %}}Unavailable{{% /ui-text %}} - When something goes wrong trying to load the Preview, you may see an
+  Preview can be recovered by [resetting](../../administer-previews/change-or-update-previews/#reset-previews) it. For
+  more help with a `failed` Preview, take a look at our [troubleshooting](/troubleshooting/) docs, or go to our
+  [Help and Support](/support/) page to join our Slack support channel or email us.
+- {{% ui-text %}}Unavailable:{{% /ui-text %}} When something goes wrong trying to load the Preview, you may see an
   `unavailable` status. This usually indicates an internal Tugboat error.
-  [Resetting](../../administer-previews/change-preview-states/#reset) a Preview often fixes this.
-- {{% ui-text %}}Canceled{{% /ui-text %}} - When you cancel a Preview while it's building, you'll see a `canceled`
-  status in red.
+  [Resetting](../../administer-previews/change-or-update-previews/#reset-previews) a Preview often fixes this.
+- {{% ui-text %}}Cancelling{{% /ui-text %}} and {{% ui-text %}}Cancelled:{{% /ui-text %}} When you cancel a build or
+  Refresh that is in progress, you'll see a `cancelling` status, and then a `cancelled` status in red.
+- {{% ui-text %}}Deleting:{{% /ui-text %}} Tugboat is deleting the Preview.
 
 ### Service states
 
