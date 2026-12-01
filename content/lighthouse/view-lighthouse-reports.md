@@ -4,36 +4,50 @@ date: 2020-09-23T15:30:03-04:00
 weight: 2
 ---
 
-When you configure Tugboat to generate Google Lighthouse reports for your web app or website, you'll see a Lighthouse
-Reports status on your pull requests. To go directly to the Lighthouse reports in the Tugboat Preview Dashboard, click
-the {{% ui-text %}}Details{{% /ui-text %}} link for the status. On GitHub, the {{% ui-text %}}Details{{% /ui-text %}}
-link is in the {{% ui-text %}}…{{% /ui-text %}} menu next to the status.
+When you [configure Lighthouse reports](configure-lighthouse.md), Tugboat adds a check on the pull request. To access
+Lighthouse reports for a pull request, "view details" on the status check labeled **Tugboat - Lighthouse Reports**. On
+GitHub, select the 3-dots menu, then {{% ui-text %}}View details{{% /ui-text %}}.
 
-![Screenshot showing a "Tugboat - Lighthouse Reports" passed status](/_images/lighthouse-reports-on-github-pr.png)
+![Screenshot showing a "Tugboat - Lighthouse Reports" failed status](/_images/lighthouse-reports-on-github-pr.png)
 
-Alternately, to view Lighthouse reports from within Tugboat, here's how to get to the Preview Dashboard:
+## View Lighthouse reports in the Dashboard
 
-## To view Lighthouse reports:
+To view Lighthouse reports, from the Preview's Dashboard, scroll down to {{% ui-text %}}Lighthouse
+Reports{{% /ui-text %}}.
 
-1. Click into a Preview that has finished building.
-2. Scroll down past the Services and you'll see the Lighthouse Reports pane.
-3. Find the report for the URL you want. Each report lists the URL, the screen it ran against (Desktop or Mobile), and
-   the scores for the Performance, Accessibility, Best Practices, and SEO categories.
-4. Click one of the scores or the {{% ui-text %}}Details{{% /ui-text %}} button to expand the report. The expanded
-   report shows a score graph for each category.
-5. Click a score graph, or the {{% ui-text %}}Full Report{{% /ui-text %}} link, to open the full Lighthouse report in a
-   new tab.
+{{% notice tip %}}If you have **Post Preview Links in Pull Request Comments** turned on in **Repository settings**, you
+can access Lighthouse reports from the **Dashboard** URL in the Tugboat comment.{{% /notice %}}
 
-Inside the Lighthouse report, you'll see a list of audit items that were checked to provide your score. For more
-information on what you'll see in Lighthouse reports, take a look at:
-[Using Lighthouse -> What do Lighthouse reports measure?](../using-lighthouse/#what-do-lighthouse-reports-measure)
+1. From a project page, select a preview title link to view its dashboard. Or, from the comment posted by Tugboat on a
+   pull request, click the **Dashboard** link.
+2. Scroll down to the section labeled **Lighthouse Reports**.
+3. If you have defined thresholds for your reports, the report preview also shows tabs for
+   {{% ui-text %}}Failed{{% /ui-text %}}, {{% ui-text %}}Passed{{% /ui-text %}}, and {{% ui-text %}}All{{% /ui-text %}},
+   with a number of reports for each. For more information, see:
+   [Use Lighthouse Thresholds](use-lighthouse-thresholds.md).
+4. Find the report for the page (path) you want to view. Each report lists the path, the screen it ran against (Desktop
+   or Mobile), and the scores for the Performance, Accessibility, Best Practices, and SEO categories. A color-coded pie
+   chart above each category displays the score. Without a target, scores of 90 and above are green, scores from 50 to
+   89 are yellow, and scores below 50 are red. With a target
+   ([threshold minus tolerance](use-lighthouse-thresholds#view-passfail-results-in-the-tugboat-dashboard)), scores at or
+   above the target are green and scores below it are red.
+
+5. Hover over the target to view how Tugboat calculated it: the threshold (the **Base report** score or a fixed score),
+   the **tolerance** (if applicable), and the resulting **target** score. (See also
+   [Use Lighthouse Thresholds](use-lighthouse-thresholds.md).)
+
+   ![A tooltip shows the base report, tolerance, and target score](/_images/lighthouse-target-tooltip.png)
+
+6. If the report is collapsed, click one of its scores or the {{% ui-text %}}Details{{% /ui-text %}} button to expand
+   it.
+7. To view the full report for a page, click any of the category scores or the {{% ui-text %}}Full
+   Report{{% /ui-text %}} link.
+
+Inside the Lighthouse report, you'll see a list of audit items that were checked to provide your score. Learn more about
+[what Lighthouse reports measure in: Using Lighthouse](using-lighthouse/#what-do-lighthouse-reports-measure).
 
 To view the reports for a single Service, click into the Service from the Preview Dashboard. The Service page has its
-own Lighthouse Reports pane.
-
-If you have defined thresholds for your reports, the pane also shows tabs and pass/fail status. Each report shows its
-status in place of its scores, and failed or rejected reports open expanded. For more information, see:
-[Use Lighthouse Thresholds](../use-lighthouse-thresholds/).
+own Lighthouse Reports section.
 
 ## Regenerate Lighthouse reports
 
@@ -42,14 +56,14 @@ it regenerates.
 
 ### To regenerate a single report:
 
-1. [View the Lighthouse reports](#to-view-lighthouse-reports) and expand the report.
+1. [View the Lighthouse reports](#view-lighthouse-reports-in-the-dashboard) and expand the report.
 2. Click the {{% ui-text %}}Regenerate{{% /ui-text %}} button.
 3. In the dialog, click {{% ui-text %}}Regenerate{{% /ui-text %}} to confirm, or {{% ui-text %}}Cancel{{% /ui-text %}}
    to keep the current report.
 
 ### To regenerate all reports:
 
-1. [View the Lighthouse reports](#to-view-lighthouse-reports).
+1. [View the Lighthouse reports](#view-lighthouse-reports-in-the-dashboard).
 2. Click the {{% ui-text %}}Regenerate All Reports{{% /ui-text %}} button on the Preview Dashboard, or the
    {{% ui-text %}}Regenerate All{{% /ui-text %}} button on a Service page.
 3. In the dialog, click {{% ui-text %}}Regenerate{{% /ui-text %}} to confirm.

@@ -141,7 +141,7 @@ Select the Preview build you want to duplicate.
 Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for that Preview, and select
 {{% ui-text %}}Clone{{% /ui-text %}}.
 
-![Click the Actions drop-down, and select Clone.](/_images/preview-action-clone.png)
+![The Actions panel of a Preview. Clone is last in the left column.](/_images/preview-actions.png)
 
 You'll now see a new Preview with the same name as the Preview you cloned.
 

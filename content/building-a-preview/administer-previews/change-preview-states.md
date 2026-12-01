@@ -53,7 +53,7 @@ Select the Preview you want to Lock or Unlock.
 Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for that Preview, and select
 {{% ui-text %}}Lock{{% /ui-text %}} or {{% ui-text %}}Unlock{{% /ui-text %}}.
 
-![Click the Actions drop-down, and select Lock or Unlock.](/_images/preview-action-lock.png)
+![The Actions panel of a Preview. Lock is first in the right column. A locked Preview shows Unlock in its place.](/_images/preview-actions.png)
 
 When the Preview is successfully locked, you'll see a closed padlock icon next to its status - in this example, it's a
 green icon next to the _ready_ status. When the Preview is unlocked, the padlock icon turns into the regular state
@@ -67,6 +67,14 @@ When a Preview build completes, Tugboat takes a
 [snapshot of the completed build](../../preview-deep-dive/how-previews-work/#the-build-snapshot). If you want to go back
 to that state - for example, if you want to undo any changes that were made during testing or a demo - you can Reset a
 Preview to go back to that post-build snapshot.
+
+A Preview in [Review mode](../change-or-update-previews/#preview-modes) keeps its content changes, so the
+{{% ui-text %}}Actions{{% /ui-text %}} menu does not offer Reset for it, unless the Preview failed. To reset a Preview
+in Review mode with the [Tugboat CLI](/tugboat-cli/use-the-cli/), set `force=true`:
+
+```bash
+tugboat reset [preview_id] force=true
+```
 
 ### To Reset a Preview:
 
@@ -102,7 +110,7 @@ Select the Preview you want to Reset.
 Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for that Preview, and select
 {{% ui-text %}}Reset{{% /ui-text %}}.
 
-![Click the Actions drop-down, and select Reset.](/_images/preview-action-reset.png)
+![The Actions panel of a Preview. Reset is in the left column, under Rebuild.](/_images/preview-actions.png)
 
 Press the {{% ui-text %}}Yes{{% /ui-text %}} button to confirm.
 

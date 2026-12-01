@@ -5,7 +5,7 @@
     RewriteBase /
 
     # If the request is for an existing file, just serve it
-    RewriteCond %{REQUEST_FILENAME] -f
+    RewriteCond %{REQUEST_FILENAME} -f
     RewriteRule ^(.*)$ $1 [L]
 
     # Store the current location in an environment variable CWD
@@ -94,5 +94,9 @@
     RewriteRule ^starter-configs/code-snippets/static-jekyll/?$ %{ENV:CWD}starter-configs/examples/static-jekyll/ [L,R=301]
     RewriteRule ^starter-configs/code-snippets/functional-tests/?$ %{ENV:CWD}starter-configs/tutorials/testery/ [L,R=301]
     RewriteRule ^starter-configs/code-snippets/simpletest/?$ %{ENV:CWD}starter-configs/tutorials/testery/ [L,R=301]
+
+    ### Images
+
+    RewriteRule ^_images/tugboat-build-phases\.png$ %{ENV:CWD}building-a-preview/preview-deep-dive/how-previews-work/#why-build-phases-matter [NE,L,R=301]
 
 </IfModule>

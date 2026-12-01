@@ -26,6 +26,7 @@ After you have created a Tugboat account, you can add more forms of authenticati
 If you want to change an authentication method, you can:
 
 - [Change your password](#change-your-password)
+- [Reset a forgotten password](#reset-a-forgotten-password)
 - [Reconfigure two-factor authentication](#reconfigure-two-factor-authentication)
 - [Renew two-factor authentication codes](#renew-two-factor-authentication-codes)
 
@@ -202,6 +203,39 @@ Enter and Verify your new password, and press the {{% ui-text %}}OK{{% /ui-text 
 ![Tugboat's password dialog showing the enter and verify fields, with an arrow pointing to the OK button](../../_images/enter-and-verify-new-password-press-ok.png)
 
 {{% /expand%}}
+
+## Reset a forgotten password
+
+If you forgot the password for your email-based login, you can reset it from the {{% ui-text %}}Sign in{{% /ui-text %}}
+pane.
+
+To reset a forgotten password:
+
+1. On the {{% ui-text %}}Sign in{{% /ui-text %}} pane, click the {{% ui-text %}}Sign in using your email
+   address{{% /ui-text %}} button, then click the {{% ui-text %}}Forgot your password?{{% /ui-text %}} link.
+2. On the {{% ui-text %}}Password recovery{{% /ui-text %}} page, enter your {{% ui-text %}}Email Address{{% /ui-text %}}
+   and press the {{% ui-text %}}Submit{{% /ui-text %}} button. If the address matches a Tugboat account, Tugboat emails
+   you a link to reset your password. If the email does not arrive, check your spam folder, and check that you entered
+   the address you use to sign in.
+3. Open the link in the email. On the {{% ui-text %}}Password Reset{{% /ui-text %}} page, enter and verify your new
+   password, and press the {{% ui-text %}}Reset Password{{% /ui-text %}} button. The new password must be at least 12
+   characters long.
+4. Sign in with your new password.
+
+Keep these points in mind when you reset a password:
+
+- Each reset link works once, and only for 24 hours. Each new request replaces the earlier link, so use the link from
+  the most recent email. If the link expired, was already used, or was replaced by a newer request, Tugboat shows an
+  error with a link to request a new one.
+- Resetting your password keeps two-factor authentication turned on. After you reset your password, sign in with the new
+  password and a code from your two-factor authentication app. To use a recovery code instead, click the
+  {{% ui-text %}}Use a Recovery Code{{% /ui-text %}} link on the {{% ui-text %}}Two-Factor
+  Authentication{{% /ui-text %}} page.
+- If you no longer have your two-factor authentication app or any recovery codes, contact [Tugboat support](/support/)
+  to turn off two-factor authentication for your account.
+- Resetting your password signs you out of every Tugboat dashboard session for your account, including the browser you
+  used to reset it and any open dashboard tabs. Access tokens used by the
+  [Tugboat command line interface (CLI)](/tugboat-cli/) or the Tugboat API keep working.
 
 ## Reconfigure two-factor authentication
 
