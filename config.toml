@@ -43,7 +43,7 @@ home = [ "HTML", "RSS", "JSON"]
   # --BOX-TIER-color, which takes precedence; the theme uses this value as the fallback.
   color = '#3B3561'
   i18n = ''
-  icon = 'rainbow'
+  icon = 'gem'
   identifier = 'tier'
   title = 'Tugboat Tier'
 
