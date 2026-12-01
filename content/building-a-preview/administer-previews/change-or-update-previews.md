@@ -39,8 +39,8 @@ Use Rebuild to update a Preview with your latest code or config file changes.
 A Rebuild of a Preview in [Review mode](../preview-modes/) keeps the Preview's containers and runs only the commands
 from the `build` section of the config file. It does not pull fresh Docker images or pull in changes from a Base
 Preview. To re-create the containers of a Preview in Review mode, use the Tugboat command-line interface (CLI) with
-`keepContainers=false` and `force=true`. This **discards the content changes** made in the Preview, and the Preview stays in
-Review mode.
+`keepContainers=false` and `force=true`. This **discards the content changes** made in the Preview, and the Preview
+stays in Review mode.
 
 ```bash
 tugboat rebuild [preview_id] keepContainers=false force=true

@@ -26,9 +26,8 @@ This page used to describe Reset as well. Reset is now on
 5. Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for that Preview, and select
    {{% ui-text %}}Lock{{% /ui-text %}} or {{% ui-text %}}Unlock{{% /ui-text %}}.
 
-When the Preview is successfully locked, you'll see a closed padlock icon next to its status. For example, a
-green icon next to the _Ready_ status. When the Preview is unlocked, the padlock icon turns into the regular state
-indicator.
+When the Preview is successfully locked, you'll see a closed padlock icon next to its status. For example, a green icon
+next to the _Ready_ status. When the Preview is unlocked, the padlock icon turns into the regular state indicator.
 
 {{%expand "Visual Walkthrough" %}}
 
