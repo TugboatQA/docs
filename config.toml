@@ -39,7 +39,8 @@ home = [ "HTML", "RSS", "JSON"]
   editURL = "https://github.com/TugboatQA/docs/edit/main/content/"
 
 [[params.boxStyle]]
-  color = 'purple'
+  # Purple from the Tugboat Design System Foundations color palette
+  color = '#3B3561'
   i18n = ''
   icon = 'rainbow'
   identifier = 'tier'
