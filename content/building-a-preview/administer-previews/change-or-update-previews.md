@@ -39,7 +39,7 @@ Use Rebuild to update a Preview with your latest code or config file changes.
 A Rebuild of a Preview in [Review mode](../preview-modes/) keeps the Preview's containers and runs only the commands
 from the `build` section of the config file. It does not pull fresh Docker images or pull in changes from a Base
 Preview. To re-create the containers of a Preview in Review mode, use the Tugboat command-line interface (CLI) with
-`keepContainers=false` and `force=true`. This discards the content changes made in the Preview, and the Preview stays in
+`keepContainers=false` and `force=true`. This **discards the content changes** made in the Preview, and the Preview stays in
 Review mode.
 
 ```bash
@@ -62,13 +62,23 @@ For more info about build phases, see:
 You'll see a yellow _building_ status while Tugboat is rebuilding the Preview, which will change to a green _ready_ once
 the build is complete.
 
-The {{% ui-text %}}Actions{{% /ui-text %}} menu describes what each action does for the Preview's mode. If the Preview
-is in Review mode, the confirmation says that the Rebuild keeps the changes made to the Preview since it was built. If a
-Preview in Review mode failed, the confirmation says that the Rebuild re-creates the containers and discards the
-changes. If a Preview was rebuilt in Review mode and then switched to Development mode, the confirmation says that the
-Rebuild discards the changes made to the Preview since it was first built. For a failed Preview in Review mode, and for
-a Preview that was switched to Development mode, check {{% ui-text %}}Yes, rebuild this preview{{% /ui-text %}}, and
-then press the {{% ui-text %}}Rebuild{{% /ui-text %}} button, which replaces {{% ui-text %}}Yes{{% /ui-text %}}.
+When you rebuild a Preview from the {{% ui-text %}}Actions{{% /ui-text %}} menu, the confirmation tells you whether the
+Rebuild keeps or discards the changes made to the Preview.
+
+If the Preview is in Review mode, the Rebuild keeps the changes made to the Preview since it was built. Press
+{{% ui-text %}}Yes{{% /ui-text %}} to rebuild.
+
+The Rebuild discards changes in these cases:
+
+- A failed Preview in Review mode: the Rebuild re-creates the containers and discards the changes.
+- A Preview that was rebuilt in Review mode and then switched to Development mode: the Rebuild discards the changes made
+  to the Preview since it was first built.
+
+Because these rebuilds discard changes, you confirm one more time:
+
+1. Check {{% ui-text %}}Yes, rebuild this preview{{% /ui-text %}}. The {{% ui-text %}}Yes{{% /ui-text %}} button changes
+   to {{% ui-text %}}Rebuild{{% /ui-text %}}.
+2. Press {{% ui-text %}}Rebuild{{% /ui-text %}}.
 
 {{% notice note %}} When you Rebuild a Preview that was built from a Base Preview, Rebuild does not pull fresh Docker
 images and run commands from `init` and `update`. Instead, child Previews jump directly to the `build` phase. For more
@@ -187,7 +197,7 @@ example to undo changes made during testing or a demo, Reset the Preview.
 
 A Preview in [Review mode](../preview-modes/) keeps its content changes, so the {{% ui-text %}}Actions{{% /ui-text %}}
 menu does not offer Reset for it, unless the Preview failed. To reset a Preview in Review mode with the
-[Tugboat CLI](/tugboat-cli/use-the-cli/), set `force=true`:
+[Tugboat CLI](/tugboat-cli/use-the-cli/), set `force=true` (content changes will be discarded):
 
 ```bash
 tugboat reset [preview_id] force=true
