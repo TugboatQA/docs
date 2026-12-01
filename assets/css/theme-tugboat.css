@@ -22,6 +22,7 @@
     --blue-light: #07688C;
     --yellow-dark: #E8A038;
     --pink: #EB2054;
+    --purple: #3B3561;
     --white: #FFFFFF;
 
     /* Body copy: Roboto Regular. Roboto Bold for emphasis. */
@@ -48,17 +49,19 @@
     /* Code blocks are dark in light and dark mode. Hugo writes the Monokai colors inline on code blocks that name a
        language, because config.toml uses Hugo's default markup.highlight settings, so the chroma stylesheet that
        --CODE-theme selects has no visible effect on them. The theme reads only one --CODE-theme value from this
-       file. The CODE-BLOCK colors give code blocks without a language the same Monokai colors. */
+       file. The CODE-BLOCK colors give code blocks without a language the same Monokai colors. The Monokai colors are
+       not in the Figma palette. */
     --CODE-theme: relearn-dark;
     --CODE-BLOCK-BG-color: #272822;
     --CODE-BLOCK-BORDER-color: #272822;
     --CODE-BLOCK-color: #F8F8F2;
 
-    /* Notice colors. The Tugboat Tier notice color is set in config.toml. */
+    /* Notice colors. config.toml also sets the Tugboat Tier color, as the theme's fallback. */
     --BOX-INFO-color: var(--blue-light);
     --BOX-TIP-color: var(--sky);
     --BOX-NOTE-color: var(--yellow-dark);
     --BOX-WARNING-color: var(--pink);
+    --BOX-TIER-color: var(--purple);
 }
 
 /* Light mode colors */
@@ -99,7 +102,7 @@
 
         /* Notice/Box colors for light mode */
         --BOX-CAPTION-color: var(--white); /* text color of colored box titles */
-        --BOX-BG-color: rgba(255, 255, 255, 0.9); /* background color of colored boxes */
+        --BOX-BG-color: color-mix(in srgb, var(--white) 90%, transparent); /* background color of colored boxes */
         --BOX-TEXT-color: var(--coal); /* text color of colored box content */
         /* Color of grey and neutral boxes. Their white titles have a contrast ratio of 5.8:1 with Storm: Dark. */
         --BOX-GREY-color: var(--storm-dark);
@@ -147,7 +150,7 @@
         --BOX-CAPTION-color: var(--storm-light-4); /* text color of colored box titles */
         /* Background color of colored boxes: Coal at 90% opacity over the box color. Sky: Light 1 links on it have a
            contrast ratio of at least 5:1 for every theme box color. */
-        --BOX-BG-color: rgba(28, 36, 40, 0.9);
+        --BOX-BG-color: color-mix(in srgb, var(--coal) 90%, transparent);
         --BOX-TEXT-color: var(--storm-light-4); /* text color of colored box content */
         --BOX-GREY-color: var(--coal-light-1); /* background color of grey boxes */
 
@@ -300,6 +303,17 @@ a {
 
 .anchor {
     color: var(--MAIN-ANCHOR-color);
+}
+
+/* Code blocks are dark Monokai in both modes, so the copy button uses Sky: Light 1 instead of the link color.
+   The icon has a contrast ratio of 4.0:1 with the button, and the hovered icon 5.6:1. */
+.block-copy-to-clipboard-button {
+    color: var(--sky-light-1);
+}
+
+.block-copy-to-clipboard-button:hover {
+    background-color: var(--sky-light-1);
+    border-color: var(--sky-light-1);
 }
 
 a:hover {
@@ -511,15 +525,16 @@ a:hover {
     --VARIABLE-BOX-CAPTION-color: var(--coal-dark);
 }
 
-/* Relearn marks search terms on the page with mark elements. */
+/* Relearn marks search terms on the page with mark elements. The highlight differs from the page background and
+   from the expand box background in both modes. */
 mark {
-    background: var(--storm-light-4);
+    background: var(--sky-light-1);
     color: var(--MAIN-TEXT-color);
 }
 
 @media (prefers-color-scheme: dark) {
     mark {
-        background: var(--coal-light-1);
+        background: var(--blue-light);
     }
 }
 
