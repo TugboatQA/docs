@@ -11,7 +11,8 @@ Access Token. You can sign in with your browser and have the CLI
 
 ## Create an Access Token automatically
 
-You can create an access token automatically by signing in with the Tugboat CLI, then completing the process in the browser.
+You can create an access token automatically by signing in with the Tugboat CLI, then completing the process in the
+browser.
 
 1. Run the following command:
 
@@ -21,13 +22,15 @@ You can create an access token automatically by signing in with the Tugboat CLI,
 
 2. Press **Enter** to access Tugboat's default dashboard or enter your custom Tugboat Dashboard URL.
 3. The CLI opens the Tugboat dashboard in your browser and outputs a code in your terminal. Enter the code output from
-   the terminal into the form on the "Device login" page (_/device_) which should automatically open in your browser, then click {{% ui-text %}}Continue{{% /ui-text %}}.
+   the terminal into the form on the "Device login" page (_/device_) which should automatically open in your browser,
+   then click {{% ui-text %}}Continue{{% /ui-text %}}.
 4. The CLI saves a new Access Token with the dashboard URL in the `.tugboat.yml` file in your home directory. The token
-   appears on the dashboard's Access Tokens page (_/access-tokens_) with the type {{% ui-text %}}CLI login{{% /ui-text %}}.
+   appears on the dashboard's Access Tokens page (_/access-tokens_) with the type {{% ui-text %}}CLI
+   login{{% /ui-text %}}.
 
 ### Options for `tugboat login`
 
-Note: The dashboard address must use HTTPS. 
+Note: The dashboard address must use HTTPS.
 
 The `tugboat login` command accepts these options:
 
@@ -44,7 +47,8 @@ tugboat login --dashboard=https://dashboard.example.com
 
 ## Create an access token manually
 
-You can manually create an access token through the dashboard UI, save it to a trusted password manager, then paste it into the CLI when you request a resource.
+You can manually create an access token through the dashboard UI, save it to a trusted password manager, then paste it
+into the CLI when you request a resource.
 
 1. From the Dashboard menu, go to _User Name_ -> [Access Tokens](https://dashboard.tugboatqa.com/access-tokens)
    (_/access-tokens_).
