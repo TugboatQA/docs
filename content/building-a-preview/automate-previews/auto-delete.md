@@ -60,9 +60,10 @@ To set the number of days:
 3. Click into {{% ui-text %}}Settings{{% /ui-text %}} for the repository.
 4. In the {{% ui-text %}}Preview expiration{{% /ui-text %}} field, enter the number of days after which Tugboat deletes
    a new Preview.
-5. Press the {{% ui-text %}}Save Configuration{{% /ui-text %}} button to save your changes.
 
-![Screenshot shows the Preview expiration repository setting with a field to enter the number of days after which Tugboat should automatically delete a new preview. The setting does not apply to base previews.](/_images/delete-previews-after-x-days.png)
+   ![Screenshot shows the Preview expiration repository setting with a field to enter the number of days after which Tugboat should automatically delete a new preview. The setting does not apply to base previews.](/_images/delete-previews-after-x-days.png)
+
+5. Press the {{% ui-text %}}Save Configuration{{% /ui-text %}} button to save your changes.
 
 Keep these details in mind:
 
