@@ -9,6 +9,11 @@ Access Token. You can sign in with your browser and have the CLI
 [automatically save an Access Token](#create-an-access-token-automatically) for you, or you can
 [manually create an Access Token](#create-an-access-token-manually) in the dashboard and paste it into the terminal.
 
+- [Create an Access Token automatically](#create-an-access-token-automatically)
+- [Create an access token manually](#create-an-access-token-manually)
+- [Access Token roles](#access-token-roles)
+
+
 ## Create an Access Token automatically
 
 You can create an access token automatically by signing in with the Tugboat CLI, then completing the process in the
