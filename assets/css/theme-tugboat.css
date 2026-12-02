@@ -305,15 +305,18 @@ a {
     color: var(--MAIN-ANCHOR-color);
 }
 
-/* Code blocks are dark Monokai in both modes, so the copy button uses Sky: Light 1 instead of the link color.
-   The icon has a contrast ratio of 4.0:1 with the button, and the hovered icon 5.6:1. */
+/* Code blocks are dark Monokai in both modes, so the copy button uses Sky: Light 1 instead of the link color, with a
+   contrast ratio of 4.0:1 with the button. When hovered, the button is Blue: Light with a white icon (6.2:1). The
+   variant sets the hovered icon color because Relearn nests this file in a variant selector, which makes the rule
+   above more specific than the theme's hover rule. */
 .block-copy-to-clipboard-button {
     color: var(--sky-light-1);
 }
 
 .block-copy-to-clipboard-button:hover {
-    background-color: var(--sky-light-1);
-    border-color: var(--sky-light-1);
+    background-color: var(--blue-light);
+    border-color: var(--blue-light);
+    color: var(--white);
 }
 
 a:hover {
