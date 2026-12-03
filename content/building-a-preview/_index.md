@@ -6,6 +6,6 @@ chapter = true
 pre = "<b>3. </b>"
 +++
 
-How to build and update a Preview, administer Previews, and use Base Previews.
+How to build and update a Preview, manage Previews, and use Base Previews.
 
 {{%children depth="2"%}}

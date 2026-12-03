@@ -1,11 +1,11 @@
 +++
-title = "Administer Previews"
+title = "Manage Previews"
 date = 2019-09-24T11:46:15-04:00
 weight = 1
 chapter = true
 pre = "<b></b>"
 +++
 
-Build, update, and delete Previews. Change Preview states; Reset, Start/Stop, Lock/Unlock.
+Build, Rebuild, Refresh, Reset, and delete Previews. Set a Preview's mode, and Lock or Unlock a Preview.
 
 {{%children%}}

@@ -27,7 +27,7 @@ actions:
     run: [init, update, build, start, online]
 
   - title: Refresh
-    description: A Base Preview, or a Preview with no Base Preview
+    description: A Base Preview, or a Preview in Development mode with no Base Preview
     starts_from: New containers from the image of the last build or rebuild
     run: [update, build, start, online]
 

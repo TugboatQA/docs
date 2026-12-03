@@ -70,7 +70,7 @@ To unpack this a little:
   Preview as the starting point and bypassing commands in `init` and `update`.
 
 Rebuild Orphaned Previews Automatically and Rebuild Stale Previews Automatically both skip child Previews that are in
-[Review mode](/building-a-preview/administer-previews/change-or-update-previews/#preview-modes).
+[Review mode](/building-a-preview/administer-previews/preview-modes/).
 
 ### Refresh Base Previews Automatically
 

@@ -23,9 +23,9 @@ Want to know more about build phases? Check out:
 {{% notice note %}} If you've checked the [Repository Setting](/setting-up-tugboat/select-repo-settings/) to **Rebuild
 Orphaned Previews Automatically**, a successful Rebuild of a Base Preview will kick off Rebuilds of any child Previews
 that were built from your Base Preview. Tugboat skips child Previews that are in
-[Review mode](/building-a-preview/administer-previews/change-or-update-previews/#preview-modes), because a Rebuild of
-those Previews keeps their containers. This also applies when you check {{< ui-text >}}Rebuild previews built from this
-one when finished{{< /ui-text >}}. {{% /notice %}}
+[Review mode](/building-a-preview/administer-previews/preview-modes/), because a Rebuild of those Previews keeps their
+containers. This also applies when you check {{< ui-text >}}Rebuild previews built from this one when
+finished{{< /ui-text >}}. {{% /notice %}}
 
 ### To Rebuild a Base Preview:
 
@@ -94,8 +94,7 @@ Tugboat provides a couple of ways to Refresh a Base Preview:
 {{% notice note %}} If you've checked the [Repository Setting](/setting-up-tugboat/select-repo-settings/) to **Rebuild
 Stale Previews Automatically**, a successful Refresh of a Base Preview will kick off Rebuilds of any child Previews that
 were built from your Base Preview. Tugboat skips child Previews that are in
-[Review mode](/building-a-preview/administer-previews/change-or-update-previews/#preview-modes), as it does after a
-Rebuild. {{% /notice %}}
+[Review mode](/building-a-preview/administer-previews/preview-modes/), as it does after a Rebuild. {{% /notice %}}
 
 ### Manually Refresh a Base Preview
 
