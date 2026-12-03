@@ -21,6 +21,7 @@ project.{{% /notice %}}
 - [Group visualdiffs via service alias](#group-visualdiffs-via-service-alias)
 - [Use advanced visualdiff configuration options](#use-advanced-visualdiff-configuration-options)
 - [Specify screenshot and visualdiff settings explicitly](#specify-screenshot-and-visualdiff-settings-explicitly)
+- [Leave elements out of screenshots](#leave-elements-out-of-screenshots)
 - [Turn off visual diffs](#turn-off-visual-diffs)
 - [Set thresholds for pass/fail](#set-thresholds-for-pass-fail)
 
@@ -112,6 +113,12 @@ screenshot with the value of the same option in `screenshot`. This way, both scr
 the same settings. A `visualdiff` option overrides the `screenshot` option at the same level. A URL-level `screenshot`
 option takes precedence over a Service-level `visualdiff` option. If neither is set, Tugboat uses its default.
 
+Before Tugboat takes each screenshot, it stops CSS animations, CSS transitions, and Web Animations on the page, so
+elements appear in their end state. Animations that never end stop at their base styles. Tugboat leaves animations that
+the page holds at a chosen frame and scroll-driven animations alone. Animations inside closed shadow roots, and
+animations that your page starts from script after the screenshot step begins, keep running and can still cause
+differences.
+
 For a full list of the configuration options you can use when setting both `screenshot` and `visualdiff` options, see:
 [Tugboat Configuration -> screenshot](/reference/tugboat-configuration/#screenshot) and
 [Tugboat Configuration -> visualdiff](/reference/tugboat-configuration/#visualdiff).
@@ -147,6 +154,45 @@ services:
         - load
       fullPage: true
 ```
+
+## Leave elements out of screenshots
+
+Cookie banners, carousels, popups, and ads change from one page load to the next, and can make a visual diff fail even
+when your code did not change. Use the `hideSelectors` and `removeSelectors` options under `screenshot` to leave these
+elements out of your screenshots:
+
+- `hideSelectors` hides the elements with `visibility: hidden`, so each element keeps its space on the page.
+- `removeSelectors` removes the elements with `display: none`, so each element takes up no space on the page.
+
+Each option accepts a CSS selector or a list of CSS selectors. You can set them for a Service or for a single URL. A URL
+value replaces the Service value for that URL, and an empty list clears the Service selectors for that URL.
+
+```yaml
+services:
+  php:
+    screenshot:
+      # Hide the carousel, but keep its space on the page
+      hideSelectors: ".carousel"
+      # Remove the cookie banner from the page
+      removeSelectors:
+        - "#cookie-banner"
+    urls:
+      - /
+      # Show the carousel on the gallery page
+      - url: /gallery
+        screenshot:
+          hideSelectors: []
+```
+
+{{% notice note %}} Quote every selector, such as `"#cookie-banner"`. YAML reads characters such as `#`, `[`, and `&` as
+YAML syntax, so an unquoted selector can change without an error. For example, YAML reads `.header #promo` as `.header`.
+{{% /notice %}}
+
+Tugboat applies the same selectors to the screenshot of the Preview and to the screenshot of the Base Preview, so both
+sides of the visual diff match. If a selector has a CSS syntax error, or matches no elements, Tugboat still creates the
+screenshot and logs a warning. Selectors apply to the top-level page only, not to elements inside iframes or shadow
+roots. For all of the details, see:
+[Tugboat Configuration -> screenshot](/reference/tugboat-configuration/#hideselectors-and-removeselectors).
 
 ## Turn off visual diffs
 

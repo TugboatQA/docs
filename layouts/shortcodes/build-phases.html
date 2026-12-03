@@ -1,0 +1,81 @@
+{{- /*
+  The build phases chart: where each Preview action starts, and which config.yml command groups it runs before and
+  after the snapshot. The rows come from data/build_phases.yaml, and the styles from assets/css/custom.css.
+
+  Wide layout: a grid with a column per command group, and a Snapshot column between the command groups that run
+  before the snapshot and those that run after it.
+  Narrow layout: one card per action, with its steps in order.
+  The Snapshot icon comes from Font Awesome, which the Relearn theme loads.
+
+  The steps are an ordered list with explicit list roles, because the wide layout sets `display: contents` on the list,
+  and some browsers then drop it from the accessibility tree.
+*/ -}}
+{{- $d := site.Data.build_phases }}
+{{- $col := dict }}
+{{- range $i, $name := $d.before_snapshot }}
+  {{- $col = merge $col (dict $name (add $i 3)) }}
+{{- end }}
+{{- $snapCol := add (len $d.before_snapshot) 3 }}
+{{- range $i, $name := $d.after_snapshot }}
+  {{- $col = merge $col (dict $name (add $snapCol (add $i 1))) }}
+{{- end }}
+{{- $rowsEnd := add (len $d.actions) 3 }}
+{{- range $name, $c := $col }}
+  {{- if not (index $d.docs $name) }}
+    {{- errorf "build-phases: command group %q has no docs link in data/build_phases.yaml" $name }}
+  {{- end }}
+{{- end }}
+{{- range $d.actions }}
+  {{- $title := .title }}
+  {{- if not .run }}
+    {{- errorf "build-phases: action %q in data/build_phases.yaml has no run list" $title }}
+  {{- end }}
+  {{- range .run }}
+    {{- if not (isset $col .) }}
+      {{- errorf "build-phases: action %q in data/build_phases.yaml runs %q, which is not in before_snapshot or after_snapshot" $title . }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+<figure class="build-phases wide" style="--bp-before: {{ len $d.before_snapshot }}; --bp-after: {{ len $d.after_snapshot }}">
+  <div class="bp-grid">
+    <div class="bp-head" style="grid-column: 1">Action</div>
+    <div class="bp-head" style="grid-column: 2">Starts from</div>
+    <div class="bp-head" style="grid-column: 3 / -1">config.yml commands</div>
+    {{- range $name, $c := $col }}
+    <span class="bp-lane" style="grid-column: {{ $c }}; grid-row: 2 / {{ $rowsEnd }}" aria-hidden="true"></span>
+    <span class="bp-lane-head" style="grid-column: {{ $c }}" aria-hidden="true">{{ $name }}</span>
+    {{- end }}
+    {{- range $i, $a := $d.actions }}
+    {{- /* The flow line ends at the last column the action uses: its last command group, or the Snapshot column */}}
+    {{- $flowEnd := 0 }}
+    {{- range $a.run }}
+      {{- with index $col . }}{{ if gt . $flowEnd }}{{ $flowEnd = . }}{{ end }}{{ end }}
+    {{- end }}
+    {{- if and (ne $a.snapshot false) (lt $flowEnd $snapCol) }}{{ $flowEnd = $snapCol }}{{ end }}
+    <div class="bp-row" style="grid-row: {{ add $i 3 }}">
+      {{- if $i }}<span class="bp-sep" aria-hidden="true"></span>{{ end }}
+      <span class="bp-flow" style="grid-column: 2 / {{ add $flowEnd 1 }}" aria-hidden="true"></span>
+      <div class="bp-action">
+        <span class="bp-title">{{ $a.title }}</span>
+        <span class="bp-description">{{ $a.description }}</span>
+      </div>
+      <div class="bp-start"><span class="bp-start-label">Starts from: </span>{{ $a.starts_from }}</div>
+      <ol class="bp-steps" role="list">
+        {{- range $a.run }}
+        {{- if in $d.before_snapshot . }}
+        <li role="listitem" class="bp-chip" style="grid-column: {{ index $col . }}"><a href="{{ index $d.docs . }}">{{ . }}</a></li>
+        {{- end }}
+        {{- end }}
+        {{- if ne $a.snapshot false }}
+        <li role="listitem" class="bp-snap-step" style="grid-column: {{ $snapCol }}"><i class="fa-solid fa-download" aria-hidden="true"></i>Snapshot</li>
+        {{- end }}
+        {{- range $a.run }}
+        {{- if in $d.after_snapshot . }}
+        <li role="listitem" class="bp-chip" style="grid-column: {{ index $col . }}"><a href="{{ index $d.docs . }}">{{ . }}</a></li>
+        {{- end }}
+        {{- end }}
+      </ol>
+    </div>
+    {{- end }}
+  </div>
+</figure>

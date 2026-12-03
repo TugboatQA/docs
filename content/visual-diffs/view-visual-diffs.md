@@ -16,6 +16,11 @@ To view Visual Diffs, you'll need to go to the Preview Dashboard.
 Inside the diff, you'll see a **Before** visualization on the left, an **After** visualization on the right, and a
 composite in the middle, which highlights changes to the page.
 
+If your `config.yml` sets
+[`hideSelectors` or `removeSelectors`](/visual-diffs/configure-visual-diffs/#leave-elements-out-of-screenshots) for the
+page, the diff lists them below the screenshot width as {{% ui-text %}}Hidden elements{{% /ui-text %}} and
+{{% ui-text %}}Removed elements{{% /ui-text %}}.
+
 You'll also see an option to {{% ui-text %}}Regenerate{{% /ui-text %}} visual diffs; use this if you've updated your
 Base Preview, and want to see a new version of the visual diffs for this build.
 

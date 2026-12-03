@@ -22,7 +22,10 @@ Want to know more about build phases? Check out:
 
 {{% notice note %}} If you've checked the [Repository Setting](/setting-up-tugboat/select-repo-settings/) to **Rebuild
 Orphaned Previews Automatically**, a successful Rebuild of a Base Preview will kick off Rebuilds of any child Previews
-that were built from your Base Preview. {{% /notice %}}
+that were built from your Base Preview. Tugboat skips child Previews that are in
+[Review mode](/building-a-preview/administer-previews/preview-modes/), because a Rebuild of those Previews keeps their
+containers. This also applies when you check {{< ui-text >}}Rebuild previews built from this one when
+finished{{< /ui-text >}}. {{% /notice %}}
 
 ### To Rebuild a Base Preview:
 
@@ -30,10 +33,10 @@ that were built from your Base Preview. {{% /notice %}}
 2. Select the project where you want to change the Base Preview.
 3. Click the name of the repo that contains Base Preview you want to change.
 4. Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for the Base Preview, and select
-   {{% ui-text %}}Rebuild{{% /ui-text %}} .
+   {{% ui-text %}}Rebuild{{% /ui-text %}}.
 5. To confirm that you actually want to change the Base Preview, rather than just updating it, click the checkbox next
-   to {{% ui-text %}}Yes, rebuild this preview{{% /ui-text %}} . You may also want to {{% ui-text %}}Rebuild previews
-   built from this one when finished{{% /ui-text %}} .
+   to {{% ui-text %}}Yes, rebuild this preview{{% /ui-text %}}. You may also want to {{% ui-text %}}Rebuild previews
+   built from this one when finished{{% /ui-text %}}.
 6. Press the {{% ui-text %}}Rebuild{{% /ui-text %}} button.
 
 {{%expand "Visual Walkthrough" %}}
@@ -51,13 +54,13 @@ Click the name of the repo that contains Base Preview you want to change.
 ![Click into Tugboat repository](/_images/click-into-tugboat-repository.png)
 
 Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for the Base Preview, and select
-{{% ui-text %}}Rebuild{{% /ui-text %}} .
+{{% ui-text %}}Rebuild{{% /ui-text %}}.
 
-![Click the Actions drop-down, and select Rebuild.](/_images/base-preview-actions-rebuild.png)
+![The Actions panel of a Base Preview. Rebuild is first in the left column.](/_images/base-preview-actions.png)
 
 To confirm that you actually want to change the Base Preview, rather than just updating it, click the checkbox next to
-{{% ui-text %}}Yes, rebuild this preview{{% /ui-text %}} . You may also want to {{% ui-text %}}Rebuild previews built
-from this one when finished{{% /ui-text %}} .
+{{% ui-text %}}Yes, rebuild this preview{{% /ui-text %}}. You may also want to {{< ui-text >}}Rebuild previews built
+from this one when finished{{< /ui-text >}}.
 
 ![Confirm Rebuild Previews built from this Base Preview after Rebuild](/_images/base-preview-rebuild-previews-from-base-after-rebuild.png)
 
@@ -90,7 +93,8 @@ Tugboat provides a couple of ways to Refresh a Base Preview:
 
 {{% notice note %}} If you've checked the [Repository Setting](/setting-up-tugboat/select-repo-settings/) to **Rebuild
 Stale Previews Automatically**, a successful Refresh of a Base Preview will kick off Rebuilds of any child Previews that
-were built from your Base Preview. {{% /notice %}}
+were built from your Base Preview. Tugboat skips child Previews that are in
+[Review mode](/building-a-preview/administer-previews/preview-modes/), as it does after a Rebuild. {{% /notice %}}
 
 ### Manually Refresh a Base Preview
 
@@ -100,9 +104,9 @@ To manually kick off a Base Preview update:
 2. Select the project where you want to update the Base Preview.
 3. Click the name of the repo that contains Base Preview you want to update.
 4. Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for the Base Preview, and select
-   {{% ui-text %}}Refresh{{% /ui-text %}} .
+   {{% ui-text %}}Refresh{{% /ui-text %}}.
 5. If you want to [Rebuild Previews that were built from this Base Preview](../building-new-previews/) after the update,
-   click the checkbox next to {{% ui-text %}}Rebuild Previews built from this one when finished{{% /ui-text %}} .
+   click the checkbox next to {{% ui-text %}}Rebuild Previews built from this one when finished{{% /ui-text %}}.
 6. Press the {{% ui-text %}}Refresh{{% /ui-text %}} button.
 
 {{%expand "Visual Walkthrough" %}}
@@ -120,12 +124,12 @@ Click the name of the repo that contains Base Preview you want to update.
 ![Click into Tugboat repository](/_images/click-into-tugboat-repository.png)
 
 Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for the Base Preview, and select
-{{% ui-text %}}Refresh{{% /ui-text %}} .
+{{% ui-text %}}Refresh{{% /ui-text %}}.
 
-![Click the Actions drop-down, and select Refresh.](/_images/base-preview-actions-refresh.png)
+![The Actions panel of a Base Preview. Refresh is in the left column, under Rebuild.](/_images/base-preview-actions.png)
 
 If you want to [Rebuild Previews that were built from this Base Preview](../building-new-previews/) after the update,
-click the checkbox next to {{% ui-text %}}Rebuild Previews built from this one when finished{{% /ui-text %}} .
+click the checkbox next to {{% ui-text %}}Rebuild Previews built from this one when finished{{% /ui-text %}}.
 
 ![Confirm Rebuild Previews built from this Base Preview after Refresh](/_images/base-preview-rebuild-previews-from-base-after-refresh.png)
 
@@ -149,7 +153,7 @@ running other refreshes.
 1. Go to username -> [My Projects](https://dashboard.tugboatqa.com/projects) at the upper-right of the Tugboat screen.
 2. Select the project where you want to configure auto-update settings for Base Previews.
 3. Click into {{% ui-text %}}Settings{{% /ui-text %}} for the repository.
-4. Go to {{% ui-text %}}Refresh Base Previews Automatically{{% /ui-text %}} . Toggle the checkbox and/or adjust the
+4. Go to {{% ui-text %}}Refresh Base Previews Automatically{{% /ui-text %}}. Toggle the checkbox and/or adjust the
    frequency and timing of these automatic updates.
 5. Press the {{% ui-text %}}Save Configuration{{% /ui-text %}} button to save your changes.
 
@@ -167,7 +171,7 @@ Click into {{% ui-text %}}Settings{{% /ui-text %}} for the repository.
 
 ![Go to Repository Settings](/_images/go-to-repository-settings.png)
 
-Go to {{% ui-text %}}Refresh Base Previews Automatically{{% /ui-text %}} . Toggle the checkbox and/or adjust the
+Go to {{% ui-text %}}Refresh Base Previews Automatically{{% /ui-text %}}. Toggle the checkbox and/or adjust the
 frequency and timing of these automatic updates.
 
 ![Toggle or adjust frequency/time for Refresh Base Previews Automatically setting](/_images/repository-settings-refresh-base-previews-automatically.png)

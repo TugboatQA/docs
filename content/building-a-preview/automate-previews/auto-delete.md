@@ -81,10 +81,9 @@ To turn the setting off, set it back to `0`. Previews that already have an expir
   Preview as a Base Preview, Tugboat clears its expiration date.
 - **Previews with their own date:** If you set an `expires` date when you create or clone a Preview with the CLI,
   Tugboat uses that date instead of the repository setting.
-- **Locked Previews:** Tugboat doesn't delete a
-  [locked Preview](/building-a-preview/administer-previews/change-preview-states/#lock-unlock) until you unlock it. To
-  keep a Preview past its expiration date, lock it. If the date has already passed, Tugboat deletes the Preview within
-  about 10 minutes of unlocking it.
+- **Locked Previews:** Tugboat doesn't delete a [locked Preview](/building-a-preview/administer-previews/lock-previews/)
+  until you unlock it. To keep a Preview past its expiration date, lock it. If the date has already passed, Tugboat
+  deletes the Preview within about 10 minutes of unlocking it.
 
 ### Set the number of days with the CLI
 

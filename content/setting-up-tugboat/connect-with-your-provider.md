@@ -202,6 +202,15 @@ If you're not using GitHub, GitLab, or Bitbucket, you can use a generic git serv
 [sign into Tugboat](https://dashboard.tugboatqa.com/) using an email address, and when you go to add a repo to your
 Tugboat project, you can link to a Git URL.
 
+The Git URL must use one of these formats:
+
+- A URL with the `http`, `https`, `git`, `ssh`, `git+ssh`, or `ssh+git` scheme, such as
+  `https://git.example.com/org/repo.git`
+- An SCP-style (Secure Copy Protocol) address, such as `git@example.com:org/repo.git`
+
+If the user name or password in the URL contains `@`, encode it as `%40`. Tugboat shows an "Invalid attribute value"
+error for any other format.
+
 {{% notice warning %}} If your repo isn't connected via Tugboat's GitHub, GitLab, or Bitbucket authentication, you won't
 have the integration features to automatically build Previews from Pull Requests, and other related functionality. If
 you add GitHub, GitLab, or Bitbucket authentication later, you'll need to delete your generic git server from your

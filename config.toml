@@ -39,9 +39,11 @@ home = [ "HTML", "RSS", "JSON"]
   editURL = "https://github.com/TugboatQA/docs/edit/main/content/"
 
 [[params.boxStyle]]
-  color = 'purple'
+  # Purple from the Tugboat Design System Foundations color palette. theme-tugboat.css sets the same color as
+  # --BOX-TIER-color, which takes precedence; the theme uses this value as the fallback.
+  color = '#3B3561'
   i18n = ''
-  icon = 'rainbow'
+  icon = 'gem'
   identifier = 'tier'
   title = 'Tugboat Tier'
 

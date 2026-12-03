@@ -94,6 +94,18 @@ tool to visualize site changes, and it's an easy way to spot visual regression.
 For more on Visual Diffs, including how to set them up and use them, see:
 [Visual Diffs](/visual-diffs/using-visual-diffs/).
 
+## Preview mode
+
+A Preview in [Review mode](/building-a-preview/administer-previews/preview-modes/) shows a
+{{% ui-text %}}Review{{% /ui-text %}} label in its info row. Hover over the label to see how a rebuild treats the
+Preview. A warning icon on the label means the Preview failed, so Tugboat does not rebuild it when new code is pushed.
+Rebuild or Reset it to build the new commits. A Preview in Development mode, and a Base Preview, show no label.
+
+Because a rebuild in Review mode keeps the Preview's containers, each rebuild creates additional Docker layers, and the
+Preview can use extra disk space. The Preview also does not pick up changes from its Base Preview. When this happens,
+the Preview info shows a warning that explains how to save disk space and bring the Preview up to date: switch it to
+Development mode and rebuild it, which discards its content changes.
+
 ## Preview log
 
 In the Preview log section, you'll see a build log for your Preview build. The Preview Log pane may not show the

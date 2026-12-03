@@ -245,6 +245,9 @@ The `init`, `update`, and `build` stages are related as follows:
 
 - When a Preview is created from a Base Preview, only the commands in `build` are run.
 
+- When a Preview in [Review mode](/building-a-preview/administer-previews/preview-modes/) is rebuilt, Tugboat keeps its
+  containers, and only the commands in `build` are run.
+
 The `online`, `start`, and `clone` commands all run after the build snapshot, so these commands are executed after the
 build is complete (although `clone`ed commands are committed as a second build snapshot). For more info on the build
 snapshot, see: [The Build Snapshot](/building-a-preview/preview-deep-dive/how-previews-work#the-build-snapshot).
@@ -297,6 +300,8 @@ when a custom domain is combined with `https: true`. To serve a custom domain ov
 
 If this Service should be publicly accessible via HTTP/HTTPS, this is the port that the Tugboat Proxy will forward
 incoming requests to.
+
+The value must be a port number from 1 to 65535. A build with any other value fails with an error message.
 
 ---
 
@@ -397,12 +402,14 @@ https://github.com/GoogleChrome/lighthouse/blob/v12.8.2/docs/configuration.md
 Screenshot configurations that affect all of the URLs defined for this Service. Values configured here override the
 Tugboat default values, and can also be overridden per-URL.
 
-| Option      | Type    | Default | Description                                                                                                                                                                      |
-| :---------- | :------ | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `enabled`   | Boolean | `true`  | Whether to render Screenshots for the URLs defined for this Service                                                                                                              |
-| `fullPage`  | Boolean | `true`  | Whether to use the default `fullPage` method. Disabling this uses an alternative that is more friendly to elements that have `vh` CSS Styles, but can sometimes be less accurate |
-| `timeout`   | Number  | `30`    | How long to wait for a page to be ready when taking a screenshot, in seconds. Minimum: `1`, Maximum: `60`                                                                        |
-| `waitUntil` | String  | `load`  | Which browser event to wait for before creating a screenshot of the page                                                                                                         |
+| Option            | Type           | Default | Description                                                                                                                                                                      |
+| :---------------- | :------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `enabled`         | Boolean        | `true`  | Whether to render Screenshots for the URLs defined for this Service                                                                                                              |
+| `fullPage`        | Boolean        | `true`  | Whether to use the default `fullPage` method. Disabling this uses an alternative that is more friendly to elements that have `vh` CSS Styles, but can sometimes be less accurate |
+| `timeout`         | Number         | `30`    | How long to wait for a page to be ready when taking a screenshot, in seconds. Minimum: `1`, Maximum: `60`                                                                        |
+| `waitUntil`       | String         | `load`  | Which browser event to wait for before creating a screenshot of the page                                                                                                         |
+| `hideSelectors`   | String or List |         | CSS selectors for elements to hide in the screenshot. Hidden elements keep their space on the page                                                                               |
+| `removeSelectors` | String or List |         | CSS selectors for elements to remove from the screenshot. Removed elements take up no space on the page                                                                          |
 
 ##### Screen dimensions
 
@@ -428,6 +435,40 @@ is created after all of the specified events have fired
 | domcontentloaded | Fires when the `DOMContentLoaded` event is fired                           |
 | networkidle0     | Fires when there are no more than 0 network connections for at least 500ms |
 | networkidle2     | Fires when there are no more than 2 network connections for at least 500ms |
+
+##### `hideSelectors` and `removeSelectors`
+
+Use `hideSelectors` and `removeSelectors` to leave dynamic content, such as cookie banners, carousels, popups, and ads,
+out of screenshots and Visual Diffs. Each option accepts a CSS selector or a list of CSS selectors.
+
+- `hideSelectors` hides each matching element and its descendants with `visibility: hidden`. Each hidden element keeps
+  its space in the layout of the page.
+- `removeSelectors` removes each matching element with `display: none`. Each removed element takes up no space in the
+  layout of the page.
+
+```yaml
+services:
+  php:
+    screenshot:
+      hideSelectors: ".carousel"
+      removeSelectors:
+        - "#cookie-banner"
+    urls:
+      - /
+      - url: /gallery
+        screenshot:
+          hideSelectors: []
+```
+
+Keep the following in mind when you set selectors:
+
+- Quote every selector. YAML reads characters such as `#`, `[`, and `&` as YAML syntax, so an unquoted selector can
+  change without an error. For example, YAML reads `.header #promo` as `.header`, and `[data-ad]` as a list.
+- A `screenshot` option on a URL replaces the Service-level value for that URL. Set an empty list, such as
+  `hideSelectors: []`, on a URL to clear the Service-level selectors for that URL.
+- Visual Diffs use the same selectors for the screenshot of the Preview and the screenshot of the Base Preview.
+- If a selector has a CSS syntax error, or matches no elements, Tugboat still creates the screenshot and logs a warning.
+- Selectors apply to the top-level document only. They do not apply to elements inside iframes or shadow roots.
 
 ---
 
@@ -545,8 +586,8 @@ Each URL can be given configuration options that override the Tugboat defaults, 
 | url        | String | _none_     | The relative URL to process. This option is required.                                                                            |
 | aliases    | List   | `:default` | Use this list of [Service aliases](#aliases) when processing this URL. Each alias listed will be processed as an individual URL  |
 | lighthouse | List   |            | Lighthouse configurations for this URL that override the Tugboat default, and specified Service-level lighthouse configurations  |
-| screenshot | List   |            | Screenshot configurations for this URL that override the Tugboat default, and specified Service-level lighthouse configurations  |
-| visualdiff | List   |            | Visual Diff configurations for this URL that override the Tugboat default, and specified Service-level lighthouse configurations |
+| screenshot | List   |            | Screenshot configurations for this URL that override the Tugboat default, and specified Service-level screenshot configurations  |
+| visualdiff | List   |            | Visual Diff configurations for this URL that override the Tugboat default, and specified Service-level visualdiff configurations |
 
 The special `:default` alias tells Tugboat to use the automatically generated Service URL (the one with no alias).
 

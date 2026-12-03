@@ -214,6 +214,13 @@ To change the thresholds of an existing report, use `tugboat update`:
 tugboat update [lighthouse_id] threshold=91 tolerance=2
 ```
 
+When you update individual categories, Tugboat keeps the current threshold of every category that you leave out. For
+example, to change only the `seo` threshold of a report:
+
+```sh
+tugboat update [lighthouse_id] threshold.seo=90
+```
+
 To view the scores of a report, and the thresholds, tolerances, and approval status of a report that has a base report:
 
 ```sh
@@ -238,13 +245,15 @@ conditions:
 - You approved the report.
 
 The status shows as a "Fail" when any report doesn't meet its thresholds and isn't approved, when you reject it, or when
-Tugboat can't generate it. The status shows as running while Tugboat generates reports.
+Tugboat can't generate it. The status shows as running until every report in the Preview finishes, so a report that
+fails early doesn't change the status while other reports are still queued or running. When all reports finish, Tugboat
+reports the final Pass or Fail status. When you regenerate reports, the status returns to running until the new reports
+finish.
 
 ![Screenshot of GitHub status showing a red X on Tugboat - Lighthouse Reports](/_images/lighthouse-thresholds-failed-github.png)
 
-To go directly to the Lighthouse reports in the Tugboat Dashboard, click the {{% ui-text %}}Details{{% /ui-text %}} link
-for the status. On GitHub, the {{% ui-text %}}Details{{% /ui-text %}} link is in the {{% ui-text %}}…{{% /ui-text %}}
-menu next to the status.
+To go directly to the Lighthouse reports in the Tugboat Dashboard, on GitHub, select the 3-dots menu next to the status,
+then {{% ui-text %}}View details{{% /ui-text %}}.
 
 ## View pass/fail results in the Tugboat Dashboard
 
@@ -260,8 +269,17 @@ report has thresholds, the reports for each Service show these tabs, with the nu
 
 ![Screenshot of the Error tab showing a Lighthouse report that Tugboat couldn't generate](/_images/lighthouse-error.png)
 
-Each score graph shows a target, which is the threshold minus the tolerance. Each report also shows a status message,
-for example "Report meets all thresholds" or "Report does not meet the required goal for performance."
+Each score graph shows a target, which is the threshold minus the tolerance. To see how Tugboat calculated a target,
+hover over {{% ui-text %}}Target{{% /ui-text %}}. The tooltip shows:
+
+- The threshold, and whether it's the base report score or a fixed score
+- The tolerance, if it isn't zero
+- The target
+
+For example: "Base report score: 92. Tolerance: 5. Target: 87."
+
+Each report also shows a status message, for example "Report meets all thresholds" or "Report does not meet the required
+goal for performance."
 
 ![Screenshot of a failed Lighthouse report showing the target for each category and the Approve button](/_images/lighthouse-thresholds-failed.png)
 

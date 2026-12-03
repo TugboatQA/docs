@@ -69,6 +69,9 @@ To unpack this a little:
 - When the Base Preview refresh is complete, child Previews kick off a build process from `build`, using the Base
   Preview as the starting point and bypassing commands in `init` and `update`.
 
+Rebuild Orphaned Previews Automatically and Rebuild Stale Previews Automatically both skip child Previews that are in
+[Review mode](/building-a-preview/administer-previews/preview-modes/).
+
 ### Refresh Base Previews Automatically
 
 By default, Tugboat refreshes the Base Previews in a new repository every day during a randomly assigned hour between

@@ -10,7 +10,7 @@ Every Service in a Preview gets a unique URL. That URL is accessible if:
 - The port is exposed to the Tugboat Proxy.
 
 To expose a port, include an `expose` key in the Service definition with the port number that the HTTP service is
-listening on.
+listening on. The port must be a number from 1 to 65535. A build with any other value fails with an error message.
 
 ```yaml
 services:

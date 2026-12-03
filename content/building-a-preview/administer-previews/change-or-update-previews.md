@@ -4,40 +4,145 @@ date: 2019-09-24T11:48:14-04:00
 weight: 3
 ---
 
-Want to update or change a Preview build? Tugboat offers a few different ways to do that:
+Tugboat offers three ways to update an existing Preview: Rebuild, Refresh, and Reset.
 
-- To update a Preview with your latest code, you can [Refresh](#refresh-previews) it. Refreshing a Preview pulls in the
-  latest code from the connected Git repo, and run commands from the from the Tugboat config file's `update` and `build`
-  phases.
-- To change a Preview's Docker images, or the make changes to Services' `init` commands, you can
-  [Rebuild](#rebuild-previews) it. Rebuilding a Preview pulls fresh Docker images, pulls in the latest code from the
-  connected Git repo, and runs all of the Tugboat config file's `init`, `update` and `build` commands.
+- [Rebuild](#rebuild-previews) is the usual way to update a Preview. A Rebuild always pulls the latest code from the
+  connected Git repo and builds the Preview again with the current Tugboat config file. For a Preview that was not built
+  from a Base Preview, a Rebuild also pulls fresh Docker images and runs the config file's `init`, `update`, and `build`
+  commands. A Preview that was built from a Base Preview starts from the Base Preview's build snapshot and runs only the
+  `build` commands. What a Rebuild does to the content changes made in a Preview depends on the Preview's
+  [mode](../preview-modes/).
+- [Refresh](#refresh-previews) pulls in new databases and files. It is mainly used on Base Previews, and Tugboat runs it
+  for you when you
+  [refresh Base Previews automatically](/setting-up-tugboat/select-repo-settings/#refresh-base-previews-automatically).
+  Refresh is not available for most Previews.
+- [Reset](#reset-previews) returns the Preview to its latest
+  [build snapshot](../../preview-deep-dive/how-previews-work/#the-build-snapshot), which Tugboat takes at the end of
+  each build, Rebuild, and Refresh. A Reset does not pull new code, and runs only the `start` commands from the config
+  file.
 
-On a basic level, you can think of it as the difference between updating the code (Refresh) and making more substantial
-changes to the way a Service is configured (Rebuild). For more info on what exactly is happening under the covers, take
-a look at
+For more info on what happens in each build phase, take a look at
 [the Preview build process: explained](../../preview-deep-dive/how-previews-work/#the-build-process-explained).
 
-{{% notice note %}} When you're updating a Preview that was built from a Base Preview, Rebuild does not pull fresh
-Docker images and run commands from `init` and `update`. Instead, child Previews jump directly to the `build` phase. For
-more info, see:
-[rebuild Previews when working with a Base Preview](../../work-with-base-previews/building-new-previews).
-{{% /notice %}}
+## Rebuild Previews
 
-## Refresh Previews
-
-When you Refresh a Preview, Tugboat:
+When you Rebuild a Preview (that was not built using a Base Preview), Tugboat:
 
 1. Pulls the latest code from git.
-2. Runs commands from the `update` section of the config file.
-3. Runs commands from the `build` section of the config file.
+2. Pulls fresh Docker images.
+3. Runs commands from the `init` section of the config file.
+4. Runs commands from the `update` section of the config file.
+5. Runs commands from the `build` section of the config file.
 
-When you're not [using a Base Preview](../../work-with-base-previews/), Refreshing is a faster process than building the
-entire container again, as Tugboat doesn't have to set up Services and complete all the `init` processes again. However,
-if you are using a Base Preview, [Rebuild](#rebuild-previews) is the faster update process.
+Use Rebuild to update a Preview with your latest code or config file changes.
+
+A Rebuild of a Preview in [Review mode](../preview-modes/) keeps the Preview's containers and runs only the commands
+from the `build` section of the config file. It does not pull fresh Docker images or pull in changes from a Base
+Preview. To re-create the containers of a Preview in Review mode, use the Tugboat command-line interface (CLI) with
+`keepContainers=false` and `force=true`. This **discards the content changes** made in the Preview, and the Preview
+stays in Review mode.
+
+```bash
+tugboat rebuild [preview_id] keepContainers=false force=true
+```
 
 For more info about build phases, see:
 [the build process: explained](../../preview-deep-dive/how-previews-work/#the-build-process-explained).
+
+### To Rebuild a Preview:
+
+1. Go to username -> [My Projects](https://dashboard.tugboatqa.com/projects) at the upper-right of the Tugboat screen.
+2. Select the project where you want to rebuild a Preview.
+3. Click the name of the repo that contains the code you want to use for the Preview rebuild.
+4. Select the Preview you want to rebuild.
+5. Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for that Preview, and select
+   {{% ui-text %}}Rebuild{{% /ui-text %}}.
+6. Press the {{% ui-text %}}Yes{{% /ui-text %}} button to confirm and start the Rebuild process.
+
+You'll see a yellow _building_ status while Tugboat is rebuilding the Preview, which will change to a green _ready_ once
+the build is complete.
+
+When you rebuild a Preview from the {{% ui-text %}}Actions{{% /ui-text %}} menu, the confirmation tells you whether the
+Rebuild keeps or discards the changes made to the Preview.
+
+If the Preview is in Review mode, the Rebuild keeps the changes made to the Preview since it was built. Press
+{{% ui-text %}}Yes{{% /ui-text %}} to rebuild.
+
+The Rebuild discards changes in these cases:
+
+- A failed Preview in Review mode: the Rebuild re-creates the containers and discards the changes.
+- A Preview that was rebuilt in Review mode and then switched to Development mode: the Rebuild discards the changes made
+  to the Preview since it was first built.
+
+Because these rebuilds discard changes, you confirm one more time:
+
+1. Check {{% ui-text %}}Yes, rebuild this preview{{% /ui-text %}}. The {{% ui-text %}}Yes{{% /ui-text %}} button changes
+   to {{% ui-text %}}Rebuild{{% /ui-text %}}.
+2. Press {{% ui-text %}}Rebuild{{% /ui-text %}}.
+
+{{% notice note %}} When you Rebuild a Preview that was built from a Base Preview, Rebuild does not pull fresh Docker
+images and run commands from `init` and `update`. Instead, child Previews jump directly to the `build` phase. For more
+info, see: [updating Previews when working with a Base Preview](../../work-with-base-previews/building-new-previews/).
+{{% /notice %}}
+
+{{%expand "Visual Walkthrough" %}}
+
+To Rebuild a Preview:
+
+Go to username -> [My Projects](https://dashboard.tugboatqa.com/projects) at the upper-right of the Tugboat screen.
+
+![Go to username -> My Projects](/_images/go-to-user-my-projects.png)
+
+Select the project where you want to rebuild a Preview.
+
+![Select the project](/_images/select-a-project.png)
+
+Click the name of the repo that contains the code you want to use for the Preview rebuild.
+
+![Click into Tugboat repository](/_images/click-into-tugboat-repository.png)
+
+Select the Preview you want to rebuild.
+
+![Select a Preview build](/_images/select-a-preview.png)
+
+Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for that Preview, and select
+{{% ui-text %}}Rebuild{{% /ui-text %}}.
+
+![The Actions panel of a Preview. Rebuild is first in the left column.](/_images/preview-actions.png)
+
+Press the {{% ui-text %}}Yes{{% /ui-text %}} button to confirm and start the Rebuild process.
+
+![Press Yes to confirm and begin Rebuild](/_images/preview-action-confirm-rebuild.png)
+
+You'll see a yellow _building_ status while Tugboat is rebuilding the Preview, which will change to a green _ready_ once
+the build is complete.
+
+{{% /expand%}}
+
+## Refresh Previews
+
+The {{% ui-text %}}Actions{{% /ui-text %}} menu offers Refresh only for:
+
+- Base Previews
+- Previews in Development mode that were not built from a Base Preview
+
+A Preview in Review mode can be refreshed only with the Tugboat CLI or API and `force=true`, because a Refresh discards
+the content changes that [Review mode](../preview-modes/) keeps.
+
+When you Refresh a Preview, Tugboat:
+
+1. Starts from the Preview's [build snapshot](../../preview-deep-dive/how-previews-work/#the-build-snapshot). Content
+   changes made in the Preview since then are discarded.
+2. Pulls the latest code from git.
+3. Runs commands from the `update` section of the config file. This is where config files usually import databases and
+   files.
+4. Runs commands from the `build` section of the config file.
+
+Refresh uses the latest version of the config file, so it picks up changes to `update` and `build` commands. It does not
+pull fresh Docker images or run `init` commands. To pick up those changes, [Rebuild](#rebuild-previews) the Preview.
+
+For more info about Refreshing Base Previews, including on a schedule, see:
+[update a Base Preview](../../work-with-base-previews/change-or-update/#update-a-base-preview).
 
 ### To Refresh a Preview:
 
@@ -73,7 +178,7 @@ Select the Preview build you want to update.
 Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for that Preview, and select
 {{% ui-text %}}Refresh{{% /ui-text %}}.
 
-![Click the Actions drop-down, and select Refresh.](/_images/preview-action-refresh.png)
+![The Actions panel of a Base Preview, which has the same actions as a Preview with no Base Preview. Refresh is in the left column, under Rebuild.](/_images/base-preview-actions.png)
 
 Press the {{% ui-text %}}Yes{{% /ui-text %}} button to confirm and start the Refresh process.
 
@@ -84,71 +189,61 @@ the update is complete.
 
 {{% /expand%}}
 
-## Rebuild Previews
+## Reset Previews
 
-When you Rebuild a Preview (that was not built using a Base Preview), Tugboat:
+When a build, Rebuild, or Refresh completes, Tugboat takes a
+[snapshot of the Preview](../../preview-deep-dive/how-previews-work/#the-build-snapshot). To go back to that state, for
+example to undo changes made during testing or a demo, Reset the Preview.
 
-1. Pulls the latest code from git.
-2. Pulls fresh Docker images.
-3. Runs commands from the `init` section of the configuration.
-4. Runs commands from the `update` section of the configuration.
-5. Runs commands from the `build` section of the configuration.
+A Preview in [Review mode](../preview-modes/) keeps its content changes, so the {{% ui-text %}}Actions{{% /ui-text %}}
+menu does not offer Reset for it, unless the Preview failed. To reset a Preview in Review mode with the
+[Tugboat CLI](/tugboat-cli/use-the-cli/), set `force=true` (content changes will be discarded):
 
-When you're not [using a Base Preview](../../work-with-base-previews/), this process takes longer than a
-[Refresh](#refresh-previews), so you should mainly use this if you need to pull new Docker images, or run commands from
-`init` in your config.yml. However, if you are using a Base Preview, Rebuild is the faster update process.
+```bash
+tugboat reset [preview_id] force=true
+```
 
-For more info about build phases, see:
-[the build process: explained](../../preview-deep-dive/how-previews-work/#the-build-process-explained).
-
-### To Rebuild a Preview:
+### To Reset a Preview:
 
 1. Go to username -> [My Projects](https://dashboard.tugboatqa.com/projects) at the upper-right of the Tugboat screen.
-2. Select the project where you want to rebuild a Preview.
-3. Click the name of the repo that contains the code you want to use for the Preview rebuild.
-4. Select the Preview you want to rebuild.
+2. Select the project where you want to Reset a Preview.
+3. Click into the repo where you want to Reset a Preview.
+4. Select the Preview you want to Reset.
 5. Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for that Preview, and select
-   {{% ui-text %}}Rebuild{{% /ui-text %}}.
-6. Press the {{% ui-text %}}Yes{{% /ui-text %}} button to confirm and start the Rebuild process.
+   {{% ui-text %}}Reset{{% /ui-text %}}.
+6. Press the {{% ui-text %}}Yes{{% /ui-text %}} button to confirm.
 
-You'll see a yellow _building_ status while Tugboat is rebuilding the Preview, which will change to a green _ready_ once
-the build is complete.
-
-{{% notice note %}} When you Rebuild a Preview that was built from a Base Preview, Rebuild does not pull fresh Docker
-images and run commands from `init` and `update`. Instead, child Previews jump directly to the `build` phase. For more
-info, see: [updating Previews when working with a Base Preview](../../work-with-base-previews/building-new-previews/).
-{{% /notice %}}
+You'll see a yellow _resetting_ status for a moment while the Preview is returned to its snapshot state, and then the
+Preview will become _ready_ again.
 
 {{%expand "Visual Walkthrough" %}}
-
-To Rebuild a Preview:
 
 Go to username -> [My Projects](https://dashboard.tugboatqa.com/projects) at the upper-right of the Tugboat screen.
 
 ![Go to username -> My Projects](/_images/go-to-user-my-projects.png)
 
-Select the project where you want to rebuild a Preview.
+Select the project where you want to Reset a Preview.
 
 ![Select the project](/_images/select-a-project.png)
 
-Click the name of the repo that contains the code you want to use for the Preview rebuild.
+Click into the repo where you want to Reset a Preview.
 
 ![Click into Tugboat repository](/_images/click-into-tugboat-repository.png)
 
-Select the Preview you want to rebuild.
+Select the Preview you want to Reset.
 
 ![Select a Preview build](/_images/select-a-preview.png)
 
 Click the {{% ui-text %}}Actions{{% /ui-text %}} drop-down menu for that Preview, and select
-{{% ui-text %}}Rebuild{{% /ui-text %}}.
+{{% ui-text %}}Reset{{% /ui-text %}}.
 
-![Click the Actions drop-down, and select Rebuild.](/_images/preview-action-rebuild.png)
+![The Actions panel of a Preview. Reset is in the left column, under Rebuild.](/_images/preview-actions.png)
 
-Press the {{% ui-text %}}Yes{{% /ui-text %}} button to confirm and start the Rebuild process.
+Press the {{% ui-text %}}Yes{{% /ui-text %}} button to confirm.
 
-![Press Yes to confirm and begin Rebuild](/_images/preview-action-confirm-rebuild.png)
+![Press Yes to confirm Reset](/_images/preview-action-confirm-reset.png)
 
-You'll see a yellow _building_ status while Tugboat is rebuilding the Preview, which will change to a green _ready_ once
-the build is complete.
+You'll see a yellow _resetting_ status for a moment while the Preview is returned to its snapshot state, and then the
+Preview will become _ready_ again.
 
 {{% /expand%}}

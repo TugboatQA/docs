@@ -1,0 +1,53 @@
+# The build phases chart on building-a-preview/preview-deep-dive/how-previews-work.md, rendered by the
+# build-phases shortcode.
+#
+# before_snapshot and after_snapshot are the config.yml command groups, in the order they run. docs links each command
+# group to the section that describes it, and each command in the chart links there. Each action lists the command
+# groups it runs in `run`. `snapshot: false` marks an action that takes no new snapshot.
+#
+# This matches the order in the Tugboat server: Build, Rebuild and Refresh run their command groups, take a snapshot,
+# run `start`, and then run `online`. Clone runs `clone` on a copy of the snapshot, takes a new snapshot, and runs
+# `start`. Reset starts from the latest snapshot and runs `start`.
+
+before_snapshot: [init, update, build, clone]
+after_snapshot: [start, online]
+
+docs:
+  init: /setting-up-services/how-to-set-up-services/leverage-service-commands/#service-commands-to-run-during-preview-build
+  update: /setting-up-services/how-to-set-up-services/leverage-service-commands/#service-commands-to-run-during-preview-build
+  build: /setting-up-services/how-to-set-up-services/leverage-service-commands/#service-commands-to-run-during-preview-build
+  clone: /setting-up-services/how-to-set-up-services/leverage-service-commands/#clone-commands
+  start: /setting-up-services/how-to-set-up-services/leverage-service-commands/#service-commands-to-run-after-preview-build
+  online: /setting-up-services/how-to-set-up-services/leverage-service-commands/#service-commands-to-run-after-preview-build
+
+actions:
+  - title: Build or Rebuild
+    description: A Base Preview, or a Preview in Development mode with no Base Preview
+    starts_from: New containers from the Docker images
+    run: [init, update, build, start, online]
+
+  - title: Refresh
+    description: A Base Preview, or a Preview in Development mode with no Base Preview
+    starts_from: New containers from the image of the last build or rebuild
+    run: [update, build, start, online]
+
+  - title: Build or Rebuild
+    description: A Preview built from a Base Preview, in Development mode
+    starts_from: New containers from the Base Preview snapshot
+    run: [build, start, online]
+
+  - title: Rebuild in Review mode
+    description: Content changes made in the Preview persist
+    starts_from: The Preview's existing containers
+    run: [build, start, online]
+
+  - title: Clone
+    description: Creates a new Preview
+    starts_from: A copy of the Preview's latest snapshot
+    run: [clone, start]
+
+  - title: Reset
+    description: Discards changes made since the latest snapshot
+    starts_from: The Preview's latest snapshot
+    run: [start]
+    snapshot: false

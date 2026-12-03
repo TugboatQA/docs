@@ -10,6 +10,16 @@ You can set Tugboat to automatically update Previews in a couple of different wa
 
 When you select this setting, Tugboat automatically rebuilds a Preview when the corresponding pull request is updated.
 
+The Preview's [mode](/building-a-preview/administer-previews/preview-modes/) sets what that rebuild does:
+
+- In Development mode, the rebuild re-creates the Preview and discards content changes made in it.
+- In Review mode, the rebuild pulls in the new code and keeps the content changes.
+
+If a Preview in Review mode failed, Tugboat does not rebuild it when the pull request is updated. Instead, Tugboat sets
+a failed status on the pull request:
+
+> This Preview failed in Review mode. Rebuild it with its containers re-created, or reset it, to build new commits.
+
 Besides auto-generating Previews from pull requests, you can also auto-generate Previews when you make changes to a Base
 Preview. If you've [set a Base Preview](../../work-with-base-previews/set-a-base-preview/), you can have Tugboat:
 
@@ -23,6 +33,10 @@ data.
 When you enable the `Rebuild Orphaned Previews Automatically` setting, Tugboat automatically rebuilds child Previews
 when the Base Preview they were built from is rebuilt. This pulls in the changes that you make to the Base Preview
 during the rebuild process, and keeps child Previews in step with the Base Previews that generated them.
+
+Tugboat does not automatically rebuild child Previews that are in
+[Review mode](/building-a-preview/administer-previews/preview-modes/), because a rebuild in Review mode keeps their
+containers and does not pull in changes from the Base Preview. This applies to both settings.
 
 {{% ui-text %}}Rebuild Stale Previews Automatically{{% /ui-text %}}
 

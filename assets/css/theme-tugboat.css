@@ -1,66 +1,115 @@
-/* Poppins font loaded via local @font-face in head-fonts.html partial for better performance */
+/* Typography and colors follow the Tugboat Design System Foundations Figma file.
+
+   Poppins and Roboto are loaded with local @font-face rules in the head-fonts.html partial. Body copy uses Roboto,
+   and headings use Poppins Bold. The h1 to h6 rules below set each heading level's size from a Figma text style.
+   Figma letter spacing is a percentage of the font size, so -2% is -0.02em here. */
 
 :root {
-    /* Font customizations - these remain the same for both modes */
-    --MAIN-font-weight: 400; /* Regular weight instead of light (300) */
-    --MAIN-BOLD-font-weight: 600; /* Semibold for emphasis */
-    
-    /* Headings use Poppins */
-    --MAIN-TITLES-font: "Poppins", sans-serif;
-    --MAIN-TITLES-font-weight: 500; /* Medium weight for headings */
-    --MAIN-TITLES-H1-font: "Poppins", sans-serif;
-    --MAIN-TITLES-H1-font-weight: 900; /* Bold for H1 */
-    --MAIN-TITLES-H1-letter-spacing: -0.03em;
-    --MAIN-TITLES-H1-text-transform: none;
-    --MAIN-TITLES-H2-font: "Poppins", sans-serif;
-    --MAIN-TITLES-H2-font-weight: 700; /* Bold weight for H2 */
-    --MAIN-TITLES-H2-letter-spacing: -0.02em;
+    /* Colors from the Figma Color page. The names follow the Figma variable names. The Color page labels Sky as
+       "Blue: Bright", Ocean as "Blue: Dark" and --blue-light as "Blue: Light". */
+    --coal-dark: #01080B;
+    --coal: #1C2428;
+    --coal-light-1: #3E4548;
+    --storm-dark: #446B7A;
+    --storm: #5F818E;
+    --storm-light-2: #AFC0C6;
+    --storm-light-4: #E9EEF1;
+    --sky: #0098CB;
+    --sky-light-1: #40AAD8;
+    --sky-light-2: #80CBE5;
+    --sky-light-6: #F7FCFD;
+    --ocean: #03384B;
+    --blue-light: #07688C;
+    --yellow-dark: #E8A038;
+    --pink: #EB2054;
+    --purple: #3B3561;
+    --white: #FFFFFF;
 
-    /* Chroma theme selection */
-    --CODE-theme: relearn-light; /* Light syntax highlighting by default */
-    --BOX-TIP-color: #0098cb;
+    /* Body copy: Roboto Regular. Roboto Bold for emphasis. */
+    --MAIN-font: "Roboto", "Helvetica", "Arial", sans-serif;
+    --MAIN-font-variation-settings: normal;
+    --MAIN-font-weight: 400;
+    --MAIN-BOLD-font-weight: 700;
+    --MAIN-letter-spacing: 0;
+
+    /* Headings: Poppins Bold. H2 and H3 use the MAIN-TITLES values. The theme gives H1 and H4 their own defaults,
+       and H5 and H6 use the H4 values. */
+    --MAIN-TITLES-font: "Poppins", sans-serif;
+    --MAIN-TITLES-font-variation-settings: normal;
+    --MAIN-TITLES-font-weight: 700;
+    --MAIN-TITLES-letter-spacing: 0;
+    --MAIN-TITLES-H1-font: "Poppins", sans-serif;
+    --MAIN-TITLES-H1-font-variation-settings: normal;
+    --MAIN-TITLES-H1-font-weight: 700;
+    --MAIN-TITLES-H1-letter-spacing: -0.02em;
+    --MAIN-TITLES-H1-text-transform: none;
+    --MAIN-TITLES-H4-font-variation-settings: normal;
+    --MAIN-TITLES-H4-font-weight: 700;
+
+    /* Code blocks are dark in light and dark mode. Hugo writes the Monokai colors inline on code blocks that name a
+       language, because config.toml uses Hugo's default markup.highlight settings, so the chroma stylesheet that
+       --CODE-theme selects has no visible effect on them. The theme reads only one --CODE-theme value from this
+       file. The CODE-BLOCK colors give code blocks without a language the same Monokai colors. The Monokai colors are
+       not in the Figma palette. */
+    --CODE-theme: relearn-dark;
+    --CODE-BLOCK-BG-color: #272822;
+    --CODE-BLOCK-BORDER-color: #272822;
+    --CODE-BLOCK-color: #F8F8F2;
+
+    /* Notice colors. config.toml also sets the Tugboat Tier color, as the theme's fallback. */
+    --BOX-INFO-color: var(--blue-light);
+    --BOX-TIP-color: var(--sky);
+    --BOX-NOTE-color: var(--yellow-dark);
+    --BOX-WARNING-color: var(--pink);
+    --BOX-TIER-color: var(--purple);
 }
 
 /* Light mode colors */
 @media (prefers-color-scheme: light) {
     :root {
-        --PRIMARY-color: #0098CB;
-        --SECONDARY-color: #07688C;
-        --ACCENT-color: #03384B;
+        /* Buttons put white text on the primary color. White has a contrast ratio of 6.2:1 with Blue: Light and 3.3:1
+           with Sky. */
+        --PRIMARY-color: var(--blue-light);
+        --SECONDARY-color: var(--blue-light);
+        --ACCENT-color: var(--ocean);
 
-        --MAIN-TEXT-color: #1C4248; /* Color of text by default */
-        --MAIN-TITLES-TEXT-color: #1C4248; /* Color of titles h2-h3-h4-h5 */
-        --MAIN-LINK-color: #0098CB; /* Color of links */
-        --MAIN-LINK-HOVER-color: #167ad0; /* Color of hovered links */
-        --MAIN-ANCHOR-color: #1C90F3; /* color of anchors on titles */
-        --MAIN-BG-color: #ffffff; /* Main content background */
+        --MAIN-TEXT-color: var(--coal); /* Color of text by default */
+        --MAIN-TITLES-TEXT-color: var(--coal); /* Color of titles h2-h3-h4-h5 */
+        /* Blue: Light has a contrast ratio of 6.2:1 with white and 5.3:1 with Storm: Light 4. Sky is 3.3:1 with white,
+           below the 4.5:1 that the Web Content Accessibility Guidelines (WCAG) AA level requires for body text. */
+        --MAIN-LINK-color: var(--blue-light); /* Color of links */
+        --MAIN-LINK-HOVER-color: var(--ocean); /* Color of hovered links */
+        --MAIN-ANCHOR-color: var(--sky); /* color of anchors on titles */
+        --MAIN-BG-color: var(--white); /* Main content background */
 
-        --MENU-HEADER-BG-color: #E8F0F5; /* Background color of menu header */
-        --MENU-HEADER-BORDER-color: #E8F0F5; /*Color of menu header border */
+        --MENU-HEADER-BG-color: var(--storm-light-4); /* Background color of menu header */
+        --MENU-HEADER-BORDER-color: var(--storm-light-4); /*Color of menu header border */
 
-        --MENU-SEARCH-BG-color: #E8F0F5; /* Search field background color (by default borders + icons) */
-        --MENU-SEARCH-BG-color: #F9FCFE; /* Search field background color (by default borders + icons) */
-        --MENU-SEARCH-BOX-color: #E8F0F5; /* Override search field border color */
-        --MENU-SEARCH-BOX-ICONS-color: #1C4248; /* Override search field icons color */
+        --MENU-SEARCH-BG-color: var(--sky-light-6); /* Search field background color (by default borders + icons) */
+        --MENU-SEARCH-BOX-color: var(--storm-light-4); /* Override search field border color */
+        --MENU-SEARCH-BOX-ICONS-color: var(--coal); /* Override search field icons color */
 
-        --MENU-SECTIONS-ACTIVE-BG-color: #fff; /* Background color of the active section and its childs */
-        --MENU-SECTIONS-BG-color: #E8F0F5; /* Background color of other sections */
-        --MENU-SECTIONS-LINK-color: #535B60; /* Color of links in menu */
-        --MENU-SECTIONS-LINK-HOVER-color: #07688C;  /* Color of links in menu, when hovered */
-        --MENU-SECTION-ACTIVE-CATEGORY-color: #03384B; /* Color of active category text */
-        --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #fff; /* Color of background for the active category (only) */
-        --MENU-SECTION-ACTIVE-CATEGORY-BORDER-color: #E8F0F5;
+        --MENU-SECTIONS-ACTIVE-BG-color: var(--white); /* Background color of the active section and its childs */
+        --MENU-SECTIONS-BG-color: var(--storm-light-4); /* Background color of other sections */
+        --MENU-SECTIONS-LINK-color: var(--coal-light-1); /* Color of links in menu */
+        --MENU-SECTIONS-LINK-HOVER-color: var(--blue-light);  /* Color of links in menu, when hovered */
+        --MENU-SECTION-ACTIVE-CATEGORY-color: var(--ocean); /* Color of active category text */
+        --MENU-SECTION-ACTIVE-CATEGORY-BG-color: var(--white); /* Color of background for the active category (only) */
+        --MENU-SECTION-ACTIVE-CATEGORY-BORDER-color: var(--storm-light-4);
 
-        --MENU-VISITED-color: #33a1ff; /* Color of 'page visited' icons in menu */
-        --MENU-SECTION-HR-color: #20272b; /* Color of <hr> separator in menu */
+        --MENU-VISITED-color: var(--sky-light-1); /* Color of 'page visited' icons in menu */
+        --MENU-SECTION-HR-color: var(--coal); /* Color of <hr> separator in menu */
 
         /* Notice/Box colors for light mode */
-        --BOX-CAPTION-color: rgba(255, 255, 255, 1); /* text color of colored box titles */
-        --BOX-BG-color: rgba(255, 255, 255, 0.9); /* background color of colored boxes */
-        --BOX-TEXT-color: rgba(28, 66, 72, 1); /* text color of colored box content */
-        --BOX-GREY-color: rgba(232, 240, 245, 1); /* background color of grey boxes */
+        --BOX-CAPTION-color: var(--white); /* text color of colored box titles */
+        --BOX-BG-color: color-mix(in srgb, var(--white) 90%, transparent); /* background color of colored boxes */
+        --BOX-TEXT-color: var(--coal); /* text color of colored box content */
+        /* Color of grey and neutral boxes. Their white titles have a contrast ratio of 5.8:1 with Storm: Dark. */
+        --BOX-GREY-color: var(--storm-dark);
 
-        --CODE-theme: relearn-light; /* Light syntax highlighting */
+        /* Inline code background: Storm at 13% opacity. It renders as Storm: Light 4 on white, and close to
+           Storm: Light 3 on Storm: Light 4, so it differs from both backgrounds. */
+        --CODE-INLINE-BG-color: color-mix(in srgb, var(--storm) 13%, transparent);
 
     }
 }
@@ -68,45 +117,46 @@
 /* Dark mode colors */
 @media (prefers-color-scheme: dark) {
     :root {
-        --PRIMARY-color: #00B8E6;
-        --SECONDARY-color: #0098CB;
-        --ACCENT-color: #167ad0;
+        --PRIMARY-color: var(--sky-light-1);
+        --SECONDARY-color: var(--sky);
+        --ACCENT-color: var(--sky);
 
-        --MAIN-TEXT-color: #E8F0F5; /* Light text for dark background */
-        --MAIN-TITLES-TEXT-color: #F9FCFE; /* Lighter color for titles */
-        --MAIN-LINK-color: #00B8E6; /* Brighter blue for links on dark background */
-        --MAIN-LINK-HOVER-color: #33C4E8; /* Lighter hover color */
-        --MAIN-ANCHOR-color: #5BB4F3; /* Lighter anchor color */
-        --MAIN-BG-color: #1a1a1a; /* Dark content background */
+        --MAIN-TEXT-color: var(--storm-light-4); /* Light text for dark background */
+        --MAIN-TITLES-TEXT-color: var(--sky-light-6); /* Lighter color for titles */
+        --MAIN-LINK-color: var(--sky-light-1); /* Lighter blue for links on dark background */
+        --MAIN-LINK-HOVER-color: var(--sky-light-2); /* Lighter hover color */
+        --MAIN-ANCHOR-color: var(--sky-light-1); /* Lighter anchor color */
+        --MAIN-BG-color: var(--coal-dark); /* Dark content background */
 
-        --MENU-HEADER-BG-color: #1e1e1e; /* Darker header background */
-        --MENU-HEADER-BORDER-color: #2a3238; /* Border color */
+        --MENU-HEADER-BG-color: var(--coal); /* Header background */
+        --MENU-HEADER-BORDER-color: var(--coal-light-1); /* Border color */
 
-        --MENU-SEARCH-BG-color: #2a3238; /* Dark search field background */
-        --MENU-SEARCH-BOX-color: #2a3238; /* Dark search field border */
-        --MENU-SEARCH-BOX-ICONS-color: #E8F0F5; /* Light icons */
+        --MENU-SEARCH-BG-color: var(--coal-light-1); /* Dark search field background */
+        --MENU-SEARCH-BOX-color: var(--coal-light-1); /* Dark search field border */
+        --MENU-SEARCH-BOX-ICONS-color: var(--storm-light-4); /* Light icons */
 
-        --MENU-SECTIONS-ACTIVE-BG-color: #111; /* Dark active section background */
-        --MENU-SECTIONS-BG-color: #1e1e1e; /* Dark menu background */
-        --MENU-SECTIONS-LINK-color: #B8CDD6; /* Light menu links */
-        --MENU-SECTIONS-LINK-HOVER-color: #00B8E6; /* Bright hover color */
-        --MENU-SECTION-ACTIVE-CATEGORY-color: #fff; /* Active category color */
-        --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #111; /* Active category background */
-        --MENU-SECTION-ACTIVE-CATEGORY-BORDER-color: #1e1e1e;
+        --MENU-SECTIONS-ACTIVE-BG-color: var(--coal-dark); /* Dark active section background */
+        --MENU-SECTIONS-BG-color: var(--coal); /* Dark menu background */
+        --MENU-SECTIONS-LINK-color: var(--storm-light-2); /* Light menu links */
+        --MENU-SECTIONS-LINK-HOVER-color: var(--sky-light-1); /* Hover color */
+        --MENU-SECTION-ACTIVE-CATEGORY-color: var(--white); /* Active category color */
+        --MENU-SECTION-ACTIVE-CATEGORY-BG-color: var(--coal-dark); /* Active category background */
+        --MENU-SECTION-ACTIVE-CATEGORY-BORDER-color: var(--coal);
 
-        --MENU-VISITED-color: #5BB4F3; /* Visited page icons */
-        --MENU-SECTION-HR-color: #4a5258; /* HR separator color */
+        --MENU-VISITED-color: var(--sky-light-1); /* Visited page icons */
+        --MENU-SECTION-HR-color: var(--coal-light-1); /* HR separator color */
 
         /* Notice/Box colors for dark mode */
-        --BOX-CAPTION-color: rgba(232, 240, 245, 1); /* text color of colored box titles */
-        --BOX-BG-color: rgba(42, 50, 56, 0.9); /* background color of colored boxes */
-        --BOX-TEXT-color: rgba(232, 240, 245, 1); /* text color of colored box content */
-        --BOX-GREY-color: rgba(74, 82, 88, 1); /* background color of grey boxes */
+        --BOX-CAPTION-color: var(--storm-light-4); /* text color of colored box titles */
+        /* Background color of colored boxes: Coal at 90% opacity over the box color. Sky: Light 1 links on it have a
+           contrast ratio of at least 5:1 for every theme box color. */
+        --BOX-BG-color: color-mix(in srgb, var(--coal) 90%, transparent);
+        --BOX-TEXT-color: var(--storm-light-4); /* text color of colored box content */
+        --BOX-GREY-color: var(--coal-light-1); /* background color of grey boxes */
 
-        --CODE-theme: relearn-dark; /* Dark syntax highlighting */
-        --CODE-BLOCK-BG-color: #1e1e1e;
-        --CODE-BLOCK-BORDER-color: #1e1e1e;
-        --CODE-BLOCK-color: #fff;
+        /* Inline code background: Storm: Light 2 at 15% opacity. It renders as Coal on Coal: Dark, and lighter than
+           Coal on the Coal backgrounds of the menu and boxes. */
+        --CODE-INLINE-BG-color: color-mix(in srgb, var(--storm-light-2) 15%, transparent);
     }
 }
 
@@ -114,9 +164,19 @@
     display: none;
 }
 
+/* Text is 16px with a 32px line-height. Paragraphs and list items in the page content use the Body M line-height of
+   36px. The build phases chart sets its own line-height. */
 body {
     color: var(--MAIN-TEXT-color) !important;
+    font-size: 1rem;
     line-height: 2;
+}
+
+/* The production build minifies this file and removes a space before a pseudo-class, so a selector here must not have
+   one, as in "#R-body-inner :is(p, li)". */
+#R-body-inner p:not(.build-phases *),
+#R-body-inner li:not(.build-phases *) {
+    line-height: 2.25;
 }
 
 textarea:focus, input[type="email"]:focus, input[type="number"]:focus, input[type="password"]:focus, input[type="search"]:focus, input[type="tel"]:focus, input[type="text"]:focus, input[type="url"]:focus, input[type="color"]:focus, input[type="date"]:focus, input[type="datetime"]:focus, input[type="datetime-local"]:focus, input[type="month"]:focus, input[type="time"]:focus, input[type="week"]:focus, select[multiple=multiple]:focus {
@@ -163,9 +223,9 @@ textarea:focus, input[type="email"]:focus, input[type="number"]:focus, input[typ
     color: var(--SECONDARY-color);
 }
 
-h1, h2, h3, h4, h5 {
-    font-weight: bold;
-    line-height: 1.2;
+/* Each heading's line-height is its Figma line-height divided by its size. */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
     overflow: visible;
 }
 
@@ -174,38 +234,89 @@ h1, #chapter * {
     text-transform: none;
 }
 
+/* Heading 3XL: 48px, 54px line-height, -2% letter spacing */
 h1, #chapter h1, body #chapter h1 {
-    font-size: 3.14rem;
+    font-size: 3rem;
+    line-height: 1.125;
     margin-top: 4rem;
 }
 
+/* Below 60rem, the theme sets smaller h1 sizes with a selector that includes an ID, so these rules use it too. */
+
+/* Heading XL: 40px, 54px line-height */
+@media only screen and (min-width: 48rem) and (max-width: 59.999rem) {
+    #R-body-inner > .flex-block-wrapper article h1 {
+        font-size: 2.5rem;
+        letter-spacing: 0;
+        line-height: 1.35;
+    }
+}
+
+/* Heading L: 36px, 54px line-height, -1% letter spacing */
+@media only screen and (max-width: 47.999rem) {
+    #R-body-inner > .flex-block-wrapper article h1 {
+        font-size: 2.25rem;
+        letter-spacing: -0.01em;
+        line-height: 1.5;
+    }
+}
+
+/* Heading M: 32px, 36px line-height */
 h2 {
-    font-size: 2.14rem;
+    font-size: 2rem;
+    line-height: 1.125;
     margin-top: 3.5rem;
 }
 
+/* Heading XS: 24px, 36px line-height */
 h3 {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
+    line-height: 1.5;
     margin-top: 3rem;
 }
 
+/* Heading 2XS: 20px, 36px line-height */
 h4 {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
+    line-height: 1.8;
     margin-top: 2.5rem;
 }
 
+/* Heading 3XS: 18px, 27px line-height */
 h5 {
+    font-size: 1.125rem;
+    line-height: 1.5;
+    margin-top: 2rem;
+}
+
+/* Figma has no heading style below Heading 3XS. Mkt Text Bold M (Tight): 16px, 27px line-height */
+h6 {
     font-size: 1rem;
+    line-height: 1.6875;
     margin-top: 2rem;
 }
 
 a {
     color: var(--MAIN-LINK-color);
-    font-weight: 600;
+    font-weight: var(--MAIN-BOLD-font-weight);
 }
 
 .anchor {
     color: var(--MAIN-ANCHOR-color);
+}
+
+/* Code blocks are dark Monokai in both modes, so the copy button uses Sky: Light 1 instead of the link color, with a
+   contrast ratio of 4.0:1 with the button. When hovered, the button is Blue: Light with a white icon (6.2:1). The
+   variant sets the hovered icon color because Relearn nests this file in a variant selector, which makes the rule
+   above more specific than the theme's hover rule. */
+.block-copy-to-clipboard-button {
+    color: var(--sky-light-1);
+}
+
+.block-copy-to-clipboard-button:hover {
+    background-color: var(--blue-light);
+    border-color: var(--blue-light);
+    color: var(--white);
 }
 
 a:hover {
@@ -291,8 +402,13 @@ a:hover {
     padding-bottom: 0;
 }
 
+/* Menu links use Roboto Regular, so the active page's link is the only Bold link in the menu. */
+.R-sidebarmenu a {
+    font-weight: var(--MAIN-font-weight);
+}
+
 .R-sidebarmenu .active > a {
-    font-weight: 900;
+    font-weight: var(--MAIN-BOLD-font-weight);
 }
 
 .R-sidebarmenu .parent > ul.collapsible-menu > li,
@@ -356,11 +472,8 @@ a:hover {
 }
 
 .ui-text {
-    background: var(--MENU-SECTION-ACTIVE-CATEGORY-BG-color);
-    border-radius: .1875rem;
     color: var(--MENU-SECTION-ACTIVE-CATEGORY-color);
-    padding: .125rem .5rem;
-    font-weight: 500;
+    font-weight: var(--MAIN-BOLD-font-weight);
 }
 
 .expand {
@@ -406,9 +519,26 @@ a:hover {
     margin-bottom: 0;
 }
 
+/* Notice titles are white (Storm: Light 4 in dark mode) on Blue: Light and Purple. On Sky, Yellow: Dark and Pink,
+   white is below a 4.5:1 contrast ratio, so those titles are Coal: Dark: 6.1:1 on Sky, 9.1:1 on Yellow: Dark and
+   4.7:1 on Pink. */
+.cstyle.tip,
+.cstyle.note,
+.cstyle.warning {
+    --VARIABLE-BOX-CAPTION-color: var(--coal-dark);
+}
+
+/* Relearn marks search terms on the page with mark elements. The highlight differs from the page background and
+   from the expand box background in both modes. */
 mark {
-    background: var(--BOX-GREY-color);
+    background: var(--sky-light-1);
     color: var(--MAIN-TEXT-color);
+}
+
+@media (prefers-color-scheme: dark) {
+    mark {
+        background: var(--blue-light);
+    }
 }
 
 :not(pre) > code {
@@ -430,12 +560,14 @@ mark {
     transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
 }
 
+/* In light mode the primary and secondary colors are both Blue: Light, so the hover color is the accent color:
+   Ocean in light mode, and Sky in dark mode. */
 .btn.primary:hover > *,
 .btn.primary:focus > *,
 .btn.primary:active > * {
     color: var(--MAIN-BG-color) !important;
-    background-color: var(--SECONDARY-color) !important;
-    border-color: var(--SECONDARY-color) !important;
+    background-color: var(--ACCENT-color) !important;
+    border-color: var(--ACCENT-color) !important;
 }
 
 .btn.transparent > *,
@@ -450,4 +582,22 @@ mark {
     color: var(--MAIN-BG-color) !important;
     background-color: var(--PRIMARY-color) !important;
     border-color: var(--PRIMARY-color) !important;
+}
+
+/* A wide image or figure, such as a diagram, may use the space beside the content column on wide screens. Add an
+   image with ![alt](/_images/example.svg?classes=wide), or give a figure the class "wide". It is centered on the
+   content column, and never wider than the main area. An image is also never wider than its own width, and a figure
+   never wider than --wide-max-width. */
+@media screen and (min-width: 60rem) {
+    #R-body img.wide:not(.lightbox-image),
+    #R-body figure.wide {
+        max-width: calc(100vw - var(--INTERNAL-MENU-WIDTH-L) - 2 * 3.25rem);
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    #R-body figure.wide {
+        width: var(--wide-max-width, 70rem);
+    }
 }
