@@ -10,7 +10,7 @@ You can set Tugboat to automatically update Previews in a couple of different wa
 
 When you select this setting, Tugboat automatically rebuilds a Preview when the corresponding pull request is updated.
 
-The Preview’s mode sets what that rebuild does:
+The Preview's [mode](/building-a-preview/administer-previews/preview-modes/) sets what that rebuild does:
 
 - In Development mode, the rebuild re-creates the Preview and discards content changes made in it.
 - In Review mode, the rebuild pulls in the new code and keeps the content changes.
