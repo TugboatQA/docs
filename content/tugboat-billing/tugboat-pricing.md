@@ -113,4 +113,8 @@ If you need dedicated hardware or to host on-premise, we've got [Tugboat Premium
 you! Tugboat's Premium version comes with significantly more Preview storage and RAM, and can be hosted in Tugboat's
 Cloud or behind your firewall.
 
+Projects on a Premium plan show a gold "Premium" badge next to the project name on the Project Dashboard and in My
+Projects. All project members see the badge. Projects on other plans show no badge. The badge appears only when billing
+is enabled for the Tugboat installation.
+
 To learn more and change your Tugboat Premium plan, [contact us](https://www.tugboatqa.com/contact).
