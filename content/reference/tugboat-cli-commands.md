@@ -257,6 +257,10 @@ tugboat delete [preview_id]
 
 Before it deletes a Project or Repository, the CLI asks you to confirm. To skip the question, add `--force`.
 
+{{% notice warning %}} Deleting a Project with the CLI doesn't cancel its subscription. To delete a Project on a paid
+plan, use the dashboard. See [Delete your project](/tugboat-billing/cancel-billing/#delete-your-project).
+{{% /notice %}}
+
 ## `tugboat find`
 
 Show what an ID belongs to, and its details. If you leave out the ID, the CLI uses the linked Preview.
