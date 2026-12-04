@@ -13,8 +13,9 @@ Before you start, [install the CLI](../install-the-cli/) and [set an Access Toke
 
 In the examples, replace each placeholder in brackets, such as `[preview_id]`, with your own value.
 
-Each section shows the lowest user permission level its tasks need. Each level can do everything the levels below it can
-do: Read-only, then User, then Admin, then Owner. See [User Permission Levels](/manage-users/user-admin/).
+Each section shows the lowest access level its tasks need. Your access level is your user permission level on the
+Project or Repository. Each level can do everything the levels below it can do: Read-only, then User, then Admin, then
+Owner. See [User Permission Levels](/manage-users/user-admin/).
 
 - [Get help](#get-help)
 - [Find IDs](#find-ids)
@@ -179,7 +180,7 @@ To remove only one link, name it: `repo`, `base`, or `preview`.
 tugboat unlink preview
 ```
 
-Showing or removing links changes only your git checkout, so it doesn't need a permission level.
+Showing or removing links changes only your git checkout, so it doesn't need an access level.
 
 ## Validate a config file
 

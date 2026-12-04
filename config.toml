@@ -54,7 +54,7 @@ home = [ "HTML", "RSS", "JSON"]
   i18n = ''
   icon = 'user-lock'
   identifier = 'permission'
-  title = 'User permission level'
+  title = 'Access level'
 
 # Set Twitter card defaults for documentation site
 [params.twitterCard]

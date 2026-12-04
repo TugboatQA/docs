@@ -56,8 +56,8 @@
     --CODE-BLOCK-BORDER-color: #272822;
     --CODE-BLOCK-color: #F8F8F2;
 
-    /* Notice colors. config.toml also sets the Tugboat Tier and User permission level colors, as the theme's
-       fallbacks. The User permission level title is white (Storm: Light 4 in dark mode) on Storm: Dark: 5.8:1 in
+    /* Notice colors. config.toml also sets the Tugboat Tier and Access level colors, as the theme's
+       fallbacks. The Access level badge title is white (Storm: Light 4 in dark mode) on Storm: Dark: 5.8:1 in
        light mode and 4.9:1 in dark mode. */
     --BOX-INFO-color: var(--blue-light);
     --BOX-TIP-color: var(--sky);
