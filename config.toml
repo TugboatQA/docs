@@ -47,6 +47,15 @@ home = [ "HTML", "RSS", "JSON"]
   identifier = 'tier'
   title = 'Tugboat Tier'
 
+[[params.boxStyle]]
+  # Storm: Dark from the Tugboat Design System Foundations color palette. theme-tugboat.css sets the same color as
+  # --BOX-PERMISSION-color, which takes precedence; the theme uses this value as the fallback.
+  color = '#446B7A'
+  i18n = ''
+  icon = 'user-lock'
+  identifier = 'permission'
+  title = 'User permission level'
+
 # Set Twitter card defaults for documentation site
 [params.twitterCard]
     card = "summary"
