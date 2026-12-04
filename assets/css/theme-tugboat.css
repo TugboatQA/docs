@@ -547,9 +547,9 @@ a:hover {
 }
 
 /* Relearn marks search terms on the page with mark elements. The highlight differs from the page background and
-   from the expand box background in both modes. */
+   from the expand box background in both modes. In light mode, Coal text on Sky: Light 2 is 8.7:1. */
 mark {
-    background: var(--sky-light-1);
+    background: var(--sky-light-2);
     color: var(--MAIN-TEXT-color);
 }
 
