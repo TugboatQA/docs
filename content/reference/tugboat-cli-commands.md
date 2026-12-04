@@ -7,7 +7,8 @@ weight: 5
 This page lists every Tugboat CLI command, with an example of each. For step-by-step tasks, see
 [Use the CLI](/tugboat-cli/use-the-cli/).
 
-To see this information in your terminal, run `tugboat help [command]`.
+To see this information in your terminal, run `tugboat help [command]`. If a command fails with an error code, see
+[Tugboat Error Codes](/reference/tugboat-error-codes/).
 
 - [Global options](#global-options)
 - [The CLI settings file](#the-cli-settings-file)
@@ -90,7 +91,7 @@ exactly one matches, the CLI uses it and links it.
 ## `tugboat cancel`
 
 Cancel a Preview that is building, refreshing, or cloning. Tugboat deletes the Preview's containers and marks the
-Preview as cancelled.
+Preview as cancelled. See [Preview status](/building-a-preview/preview-deep-dive/how-previews-work/#preview-status).
 
 ```sh
 tugboat cancel [preview_id]
@@ -98,7 +99,8 @@ tugboat cancel [preview_id]
 
 ## `tugboat clone`
 
-Clone a Preview. If you leave out the ID, the CLI uses the linked Preview.
+Clone a Preview. If you leave out the ID, the CLI uses the linked Preview. See
+[Duplicate a Preview](/building-a-preview/administer-previews/build-previews/#duplicate-a-preview).
 
 | Argument  | Description                                                                                                                                                                                                      |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -119,7 +121,8 @@ tugboat create [type] [arguments]
 
 ### `tugboat create preview`
 
-Build a new Preview from a git ref, such as a branch, tag, commit, or pull request number.
+Build a new Preview from a git ref, such as a branch, tag, commit, or pull request number. See
+[Build Previews](/building-a-preview/administer-previews/build-previews/).
 
 | Argument      | Description                                                                                                                                                                      |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -138,6 +141,12 @@ tugboat create preview main repo=[repo_id]
 
 When you create a Preview in a linked checkout, the CLI links the new Preview.
 
+To try a config file before you commit it, see
+[Tugboat CLI config file argument](/setting-up-tugboat/create-a-tugboat-config-file/#tugboat-cli-config-file-argument).
+For `base`, `anchor`, and `anchor_type`, see
+[How Base Previews work](/building-a-preview/preview-deep-dive/how-previews-work/#how-base-previews-work) and
+[Set a Base Preview](/building-a-preview/work-with-base-previews/set-a-base-preview/).
+
 ### `tugboat create key`
 
 Create an Access Token. Set `role` to `full` (the default) or `sandbox`. You can't change the role later. See
@@ -149,7 +158,8 @@ tugboat create key "CI token"
 
 ### `tugboat create repo`
 
-Add a Repository to a Project.
+Add a Repository to a Project. For what each Repository setting does, see
+[Select Repository Settings](/setting-up-tugboat/select-repo-settings/).
 
 ```sh
 tugboat create repo "My Repo" project=[project_id]
@@ -160,7 +170,8 @@ tugboat create repo "My Repo" project=[project_id]
 ### `tugboat create registry`
 
 Connect a Docker registry to a Repository. If you leave out `serveraddress`, Docker Hub is used. You can also set
-`email`.
+`email`. See
+[Authenticate with a Docker Registry](/setting-up-tugboat/select-repo-settings/#authenticate-with-a-docker-registry).
 
 ```sh
 tugboat create registry [repo_id] username=[username] password=[password] serveraddress=registry.example.com
@@ -169,7 +180,8 @@ tugboat create registry [repo_id] username=[username] password=[password] server
 ### `tugboat create screenshot`
 
 Take a Screenshot of a Service. Optional arguments: `url` (default `/`), `screen` (`desktop`, `tablet`, or `mobile`),
-`alias`, `fullPage`, `timeout` (in seconds, from 1 to 300), and `waitUntil`.
+`alias`, `fullPage`, `timeout` (in seconds, from 1 to 300), and `waitUntil`. See
+[Specify screenshot and visualdiff settings explicitly](/visual-diffs/configure-visual-diffs/#specify-screenshot-and-visualdiff-settings-explicitly).
 
 ```sh
 tugboat create screenshot [service_id] url=/about screen=mobile
@@ -185,7 +197,7 @@ tugboat rebuild [screenshot_id]
 ### `tugboat create visualdiff`
 
 Compare a Screenshot with a base Screenshot. Use `threshold` to set how similar, as a percent, the Screenshots must be
-to pass.
+to pass. See [Configure Visual Diffs](/visual-diffs/configure-visual-diffs/).
 
 ```sh
 tugboat create visualdiff [screenshot_id] base=[base_screenshot_id]
@@ -207,7 +219,8 @@ Reports you create with the CLI last until the Preview builds, rebuilds, or refr
 ## `tugboat delete`
 
 Delete a Tugboat object, such as an Access Token, Project, Repository, Preview, Screenshot, Visual Diff, Lighthouse
-report, mail message, or Docker registry. The alias is `tugboat rm`.
+report, mail message, or Docker registry. The alias is `tugboat rm`. See
+[Delete Previews](/building-a-preview/administer-previews/delete-previews/).
 
 ```sh
 tugboat delete [preview_id]
@@ -226,7 +239,8 @@ tugboat find [id]
 ## `tugboat grant`
 
 Give Access Tokens access to a Project or Repository. Use `users`, `admins`, or `guests` (read-only), with one Access
-Token ID or a comma-separated list with no spaces.
+Token ID or a comma-separated list with no spaces. For what each level allows, see
+[User Permission Levels](/manage-users/user-admin/).
 
 ```sh
 tugboat grant [repo_id] users=[access_token_id]
@@ -282,7 +296,8 @@ tugboat ls jobs [preview_id]
 ## `tugboat log`
 
 Show the log of a Preview or Service. To keep watching the log for new entries, add `-a` or `--attach`. If you leave out
-the ID, the CLI uses the linked Preview.
+the ID, the CLI uses the linked Preview. See
+[Preview log](/building-a-preview/preview-deep-dive/inside-a-preview/#preview-log).
 
 ```sh
 tugboat log [preview_id] --attach
@@ -306,7 +321,8 @@ tugboat login
 
 Show everything a Service's container has written to standard output and standard error. To see the build log instead,
 use [`tugboat log`](#tugboat-log). If you pass a Preview ID, or leave out the ID to use the linked Preview, the CLI uses
-the Preview's default Service.
+the Preview's default Service. In the dashboard, this is the Service Output. See
+[Click into Services to view build and output logs](/building-a-preview/preview-deep-dive/inside-a-preview/#click-into-services-to-view-build-and-output-logs).
 
 ```sh
 tugboat output [service_id]
@@ -379,7 +395,7 @@ tugboat reset [preview_id]
 
 Take away Access Tokens' access to a Project or Repository. Use `users` or `admins`, with one Access Token ID or a
 comma-separated list with no spaces. Revoking `admins` access makes the Access Token a user. To remove all access,
-revoke both.
+revoke both. See [User Permission Levels](/manage-users/user-admin/).
 
 ```sh
 tugboat revoke [repo_id] admins=[access_token_id] users=[access_token_id]
@@ -389,7 +405,8 @@ tugboat revoke [repo_id] admins=[access_token_id] users=[access_token_id]
 
 Open a shell in a Service, or run a command in it. If you pass a Preview ID, the CLI uses the Preview's default Service.
 If you leave out the ID, the CLI uses the linked Preview. See
-[Run commands in a Service](/tugboat-cli/use-the-cli/#run-commands-in-a-service).
+[Run commands in a Service](/tugboat-cli/use-the-cli/#run-commands-in-a-service). To debug a config file with it, see
+[Debug via Tugboat's CLI](/troubleshooting/debug-config-file/#debug-via-tugboats-cli).
 
 | Argument  | Description                                                                                                                                                |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -406,7 +423,8 @@ tugboat shell [service_id] tty=false shell=true command='echo out; echo err >&2'
 
 ## `tugboat start`
 
-Start a Preview that is stopped or suspended. If you leave out the ID, the CLI uses the linked Preview.
+Start a Preview that is stopped or suspended. If you leave out the ID, the CLI uses the linked Preview. See
+[Preview status](/building-a-preview/preview-deep-dive/how-previews-work/#preview-status).
 
 ```sh
 tugboat start [preview_id]
@@ -415,7 +433,8 @@ tugboat start [preview_id]
 ## `tugboat statistics`
 
 Show historical statistics for a Project, Repository, Service, or Preview. The alias is `tugboat stats`. If you leave
-out the ID, the CLI uses the linked Preview.
+out the ID, the CLI uses the linked Preview. See
+[Preview Statistics](/building-a-preview/preview-deep-dive/inside-a-preview/#preview-statistics).
 
 The statistic can be `size`, `repos`, `previews`, `services`, `build-time`, or `refresh-time`. Filter the results with
 `after` and `before` (ISO 8601 dates), and `limit`.
@@ -426,7 +445,8 @@ tugboat statistics [repo_id] size after=2026-11-01
 
 ## `tugboat stop`
 
-Stop a running Preview. If you leave out the ID, the CLI uses the linked Preview.
+Stop a running Preview. The dashboard doesn't offer Stop. If you leave out the ID, the CLI uses the linked Preview. See
+[Preview status](/building-a-preview/preview-deep-dive/how-previews-work/#preview-status).
 
 ```sh
 tugboat stop [preview_id]
@@ -435,7 +455,8 @@ tugboat stop [preview_id]
 ## `tugboat suspend`
 
 Suspend a running Preview. Tugboat also suspends Previews automatically after a period of inactivity. If you leave out
-the ID, the CLI uses the linked Preview.
+the ID, the CLI uses the linked Preview. See
+[Preview status](/building-a-preview/preview-deep-dive/how-previews-work/#preview-status).
 
 ```sh
 tugboat suspend [preview_id]
@@ -477,8 +498,9 @@ tugboat update [preview_id] mode=review
 ### Update a Repository
 
 You can change any Repository setting, such as `autobuild`, `autorebuild`, `expire_days`, `envvars`, or `refresh_hour`.
-For the full list, run `tugboat help update`, or see the
-[Repositories API docs](https://api.tugboatqa.com/v3#tag/Repositories). For `expire_days`, see
+For what each setting does, see [Select Repository Settings](/setting-up-tugboat/select-repo-settings/). For the full
+list, run `tugboat help update`, or see the [Repositories API docs](https://api.tugboatqa.com/v3#tag/Repositories). For
+`expire_days`, see
 [Auto-delete Previews](/building-a-preview/automate-previews/auto-delete/#set-the-number-of-days-with-the-cli).
 
 To set environment variables for every Service in the Repository, use `envvars`. To limit them to build time or run
@@ -497,7 +519,8 @@ tugboat update [repo_id] expire_days=30
 - **Access Token**: `name`
 - **Lighthouse report**: `approved`, `threshold`, and `tolerance`. See
   [Use Lighthouse Thresholds](/lighthouse/use-lighthouse-thresholds/#set-thresholds-with-the-cli).
-- **Mail message**: `read` (`true` or `false`)
+- **Mail message**: `read` (`true` or `false`). See
+  [Captured mail](/building-a-preview/preview-deep-dive/inside-a-preview/#captured-mail).
 - **Docker registry**: `username`, `password`, `serveraddress`, and `email`
 
 ```sh
@@ -508,7 +531,8 @@ tugboat update [lighthouse_id] approved=true
 
 Check whether a Tugboat config file is valid. Pass a local file, or a Repository ID and a git ref to check the config
 file at that ref. If the file is valid, the CLI shows the config as JSON, the way Tugboat reads it. If it isn't, the CLI
-shows the error and exits with code `1`.
+shows the error and exits with code `1`. See [Tugboat Configuration](/reference/tugboat-configuration/) and
+[Debugging Configuration files](/troubleshooting/debug-config-file/).
 
 ```sh
 tugboat validate .tugboat/config.yml

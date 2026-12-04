@@ -187,7 +187,9 @@ tugboat output [service_id]
 ```
 
 If you pass a Preview ID instead, the CLI shows the output of the Preview's
-[default Service](/setting-up-services/how-to-set-up-services/define-a-default-service/).
+[default Service](/setting-up-services/how-to-set-up-services/define-a-default-service/). In the dashboard, this is the
+Service Output. See
+[Click into Services to view build and output logs](/building-a-preview/preview-deep-dive/inside-a-preview/#click-into-services-to-view-build-and-output-logs).
 
 ## Build and update Previews
 
@@ -232,7 +234,8 @@ To cancel a Preview that is building, refreshing, or cloning:
 tugboat cancel [preview_id]
 ```
 
-Tugboat deletes the Preview's containers and marks the Preview as cancelled.
+Tugboat deletes the Preview's containers and marks the Preview as cancelled. For what each status means, see
+[Preview status](/building-a-preview/preview-deep-dive/how-previews-work/#preview-status).
 
 ### Start, stop, or suspend a Preview
 
@@ -243,7 +246,7 @@ tugboat suspend [preview_id]
 ```
 
 `tugboat start` starts a Preview that is stopped or suspended. The dashboard doesn't offer Stop or Start, so use the
-CLI.
+CLI. See [Preview status](/building-a-preview/preview-deep-dive/how-previews-work/#preview-status).
 
 ### Delete a Preview
 
@@ -326,6 +329,9 @@ tugboat validate [repo_id] main
 
 If the config file is valid, the CLI shows it as JSON, the way Tugboat reads it. If it isn't valid, the CLI shows the
 error and exits with code `1`, so you can use `tugboat validate` in a CI job.
+
+For every config file option, see [Tugboat Configuration](/reference/tugboat-configuration/). For help finding a
+problem, see [Debugging Configuration files](/troubleshooting/debug-config-file/).
 
 ## View a Lighthouse report
 
