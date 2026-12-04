@@ -110,6 +110,8 @@ pass the verbose flag.
 
 ### Debug via Tugboat's CLI
 
+{{% permission %}}Read-only or higher. User or higher to open a shell.{{% /permission %}}
+
 If you've installed [Tugboat's CLI](/tugboat-cli/), you can debug your Preview build from the comfort of your own
 terminal. Type `tugboat help` for a list of commands and options. Following our debug process above, you might:
 

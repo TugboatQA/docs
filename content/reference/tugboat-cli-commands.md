@@ -25,10 +25,10 @@ To see this information in your terminal, run `tugboat help [command]`. If a com
 Most commands take their arguments as `key=value` pairs, for example `repo=[repo_id]`. In the examples, replace each
 placeholder in brackets, such as `[preview_id]`, with your own value.
 
-Each command lists the user permission levels that can run it. Your level comes from your access to the Project or
-Repository that the command works on. Owners can do everything that Admins can. See
-[User Permission Levels](/manage-users/user-admin/). A sandbox Access Token can run fewer commands. See
-[Access Token roles](/tugboat-cli/set-an-access-token/#access-token-roles).
+Each command shows the lowest user permission level that can run it. Each level can do everything the levels below it
+can do: Read-only, then User, then Admin, then Owner. Your level comes from your access to the Project or Repository
+that the command works on. See [User Permission Levels](/manage-users/user-admin/). A sandbox Access Token can run fewer
+commands. See [Access Token roles](/tugboat-cli/set-an-access-token/#access-token-roles).
 
 ## Global options
 
@@ -98,7 +98,7 @@ exactly one matches, the CLI uses it and links it.
 Cancel a Preview that is building, refreshing, or cloning. Tugboat deletes the Preview's containers and marks the
 Preview as cancelled. See [Preview status](/building-a-preview/preview-deep-dive/how-previews-work/#preview-status).
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 ```sh
 tugboat cancel [preview_id]
@@ -109,7 +109,7 @@ tugboat cancel [preview_id]
 Clone a Preview. If you leave out the ID, the CLI uses the linked Preview. See
 [Duplicate a Preview](/building-a-preview/administer-previews/build-previews/#duplicate-a-preview).
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 | Argument  | Description                                                                                                                                                                                                      |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -133,7 +133,7 @@ tugboat create [type] [arguments]
 Build a new Preview from a git ref, such as a branch, tag, commit, or pull request number. See
 [Build Previews](/building-a-preview/administer-previews/build-previews/).
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 | Argument      | Description                                                                                                                                                                      |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -163,7 +163,9 @@ For `base`, `anchor`, and `anchor_type`, see
 Create an Access Token. Set `role` to `full` (the default) or `sandbox`. You can't change the role later. See
 [Access Token roles](/tugboat-cli/set-an-access-token/#access-token-roles).
 
-**User permission level:** None needed. An Access Token belongs to your Tugboat account, not to a Project.
+{{% permission %}}None needed{{% /permission %}}
+
+An Access Token belongs to your Tugboat account, not to a Project.
 
 ```sh
 tugboat create key "CI token"
@@ -174,7 +176,7 @@ tugboat create key "CI token"
 Add a Repository to a Project. For what each Repository setting does, see
 [Select Repository Settings](/setting-up-tugboat/select-repo-settings/).
 
-**User permission level:** Owner, Admin
+{{% permission %}}Admin or higher{{% /permission %}}
 
 ```sh
 tugboat create repo "My Repo" project=[project_id]
@@ -188,7 +190,7 @@ Connect a Docker registry to a Repository. If you leave out `serveraddress`, Doc
 `email`. See
 [Authenticate with a Docker Registry](/setting-up-tugboat/select-repo-settings/#authenticate-with-a-docker-registry).
 
-**User permission level:** Owner, Admin
+{{% permission %}}Admin or higher{{% /permission %}}
 
 ```sh
 tugboat create registry [repo_id] username=[username] password=[password] serveraddress=registry.example.com
@@ -200,7 +202,7 @@ Take a Screenshot of a Service. Optional arguments: `url` (default `/`), `screen
 `alias`, `fullPage`, `timeout` (in seconds, from 1 to 300), and `waitUntil`. See
 [Specify screenshot and visualdiff settings explicitly](/visual-diffs/configure-visual-diffs/#specify-screenshot-and-visualdiff-settings-explicitly).
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 ```sh
 tugboat create screenshot [service_id] url=/about screen=mobile
@@ -218,7 +220,7 @@ tugboat rebuild [screenshot_id]
 Compare a Screenshot with a base Screenshot. Use `threshold` to set how similar, as a percent, the Screenshots must be
 to pass. See [Configure Visual Diffs](/visual-diffs/configure-visual-diffs/).
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 ```sh
 tugboat create visualdiff [screenshot_id] base=[base_screenshot_id]
@@ -230,7 +232,7 @@ Create a Lighthouse report for a Service. Optional arguments: `url` (default `/`
 `alias`, `base`, `threshold`, and `tolerance`. See
 [Use Lighthouse Thresholds](/lighthouse/use-lighthouse-thresholds/#set-thresholds-with-the-cli).
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 ```sh
 tugboat create lighthouse [service_id] url=/ screen=mobile
@@ -245,11 +247,9 @@ Delete a Tugboat object, such as an Access Token, Project, Repository, Preview, 
 report, mail message, or Docker registry. The alias is `tugboat rm`. See
 [Delete Previews](/building-a-preview/administer-previews/delete-previews/).
 
-**User permission level:**
+{{% permission %}}User or higher. Admin or higher for Projects, Repositories, and Docker registries.{{% /permission %}}
 
-- Previews, Screenshots, Visual Diffs, Lighthouse reports, and mail messages: Owner, Admin, User
-- Projects, Repositories, and Docker registries: Owner, Admin
-- Access Tokens: none needed. You can delete your own Access Tokens.
+You don't need a permission level to delete your own Access Tokens.
 
 ```sh
 tugboat delete [preview_id]
@@ -265,7 +265,7 @@ plan, use the dashboard. See [Delete your project](/tugboat-billing/cancel-billi
 
 Show what an ID belongs to, and its details. If you leave out the ID, the CLI uses the linked Preview.
 
-**User permission level:** Owner, Admin, User, Read-only
+{{% permission %}}Read-only or higher{{% /permission %}}
 
 ```sh
 tugboat find [id]
@@ -277,7 +277,7 @@ Give Access Tokens access to a Project or Repository. Use `users`, `admins`, or 
 Token ID or a comma-separated list with no spaces. For what each level allows, see
 [User Permission Levels](/manage-users/user-admin/).
 
-**User permission level:** Owner, Admin
+{{% permission %}}Admin or higher{{% /permission %}}
 
 ```sh
 tugboat grant [repo_id] users=[access_token_id]
@@ -288,7 +288,7 @@ tugboat grant [repo_id] users=[access_token_id]
 Link a git checkout to a Repository, and optionally to a Base Preview or Preview. You must run it inside a git checkout.
 See [Checkout links](#checkout-links).
 
-**User permission level:** Owner, Admin, User, Read-only
+{{% permission %}}Read-only or higher{{% /permission %}}
 
 | Usage                               | What it does                                                                                                            |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -306,11 +306,10 @@ tugboat link [repo_id] base=[preview_id]
 
 Show the details of a Tugboat object, or list a set of objects. The alias is `tugboat ls`.
 
-**User permission level:**
+{{% permission %}}Read-only or higher{{% /permission %}}
 
-- Most objects and sets: Owner, Admin, User, Read-only. The CLI shows only the objects you can access.
-- `branches`, `pulls`, `tags`, `user`, and `registries`: Owner, Admin, User
-- The jobs of a Docker registry: Owner, Admin
+The CLI shows only the objects you can access. Listing `branches`, `pulls`, `tags`, `user`, or `registries` needs User
+or higher. Listing the jobs of a Docker registry needs Admin or higher.
 
 ```sh
 tugboat ls [id]
@@ -344,7 +343,7 @@ Show the log of a Preview or Service. To keep watching the log for new entries, 
 the ID, the CLI uses the linked Preview. See
 [Preview log](/building-a-preview/preview-deep-dive/inside-a-preview/#preview-log).
 
-**User permission level:** Owner, Admin, User, Read-only
+{{% permission %}}Read-only or higher{{% /permission %}}
 
 ```sh
 tugboat log [preview_id] --attach
@@ -355,7 +354,7 @@ tugboat log [preview_id] --attach
 Sign in with your browser, and save an Access Token to `.tugboat.yml`. See
 [Set an Access Token](/tugboat-cli/set-an-access-token/#create-an-access-token-automatically).
 
-**User permission level:** None needed.
+{{% permission %}}None needed{{% /permission %}}
 
 | Option              | Description                                                                                                                                                                  |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -373,7 +372,7 @@ use [`tugboat log`](#tugboat-log). If you pass a Preview ID, or leave out the ID
 the Preview's default Service. In the dashboard, this is the Service Output. See
 [Click into Services to view build and output logs](/building-a-preview/preview-deep-dive/inside-a-preview/#click-into-services-to-view-build-and-output-logs).
 
-**User permission level:** Owner, Admin, User, Read-only
+{{% permission %}}Read-only or higher{{% /permission %}}
 
 ```sh
 tugboat output [service_id]
@@ -385,7 +384,7 @@ Rebuild a Preview, Screenshot, Visual Diff, or Lighthouse report. If you leave o
 Preview. See
 [Change or Update Previews](/building-a-preview/administer-previews/change-or-update-previews/#rebuild-previews).
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 | Argument         | Description                                                                                                                                                                                                  |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -417,7 +416,7 @@ Refresh a Preview. Tugboat pulls the latest code, then runs the `update` and `bu
 is mainly for Base Previews. If you leave out the ID, the CLI uses the linked Preview. See
 [Change or Update Previews](/building-a-preview/administer-previews/change-or-update-previews/#refresh-previews).
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 You can't refresh a Preview that was built from a Base Preview, unless it is a Base Preview itself. Rebuild it instead.
 A Preview in Review mode can only be refreshed with `force=true`.
@@ -430,7 +429,7 @@ tugboat refresh [preview_id]
 
 Make a new random token for a Preview's URL. The Preview's old URL stops working.
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 ```sh
 tugboat rekey [preview_id]
@@ -442,7 +441,7 @@ Reset a Preview or Service to how it was right after its last successful build, 
 the ID, the CLI uses the linked Preview. See
 [Change or Update Previews](/building-a-preview/administer-previews/change-or-update-previews/#reset-previews).
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 A Preview in Review mode that has not failed can only be reset with `force=true`.
 
@@ -456,7 +455,7 @@ Take away Access Tokens' access to a Project or Repository. Use `users` or `admi
 comma-separated list with no spaces. Revoking `admins` access makes the Access Token a user. To remove all access,
 revoke both. See [User Permission Levels](/manage-users/user-admin/).
 
-**User permission level:** Owner, Admin
+{{% permission %}}Admin or higher{{% /permission %}}
 
 ```sh
 tugboat revoke [repo_id] admins=[access_token_id] users=[access_token_id]
@@ -469,7 +468,7 @@ If you leave out the ID, the CLI uses the linked Preview. See
 [Run commands in a Service](/tugboat-cli/use-the-cli/#run-commands-in-a-service). To debug a config file with it, see
 [Debug via Tugboat's CLI](/troubleshooting/debug-config-file/#debug-via-tugboats-cli).
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 | Argument  | Description                                                                                                                                                |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -489,7 +488,7 @@ tugboat shell [service_id] tty=false shell=true command='echo out; echo err >&2'
 Start a Preview that is stopped or suspended. If you leave out the ID, the CLI uses the linked Preview. See
 [Preview status](/building-a-preview/preview-deep-dive/how-previews-work/#preview-status).
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 ```sh
 tugboat start [preview_id]
@@ -501,7 +500,7 @@ Show historical statistics for a Project, Repository, Service, or Preview. The a
 out the ID, the CLI uses the linked Preview. See
 [Preview Statistics](/building-a-preview/preview-deep-dive/inside-a-preview/#preview-statistics).
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 The statistic can be `size`, `repos`, `previews`, `services`, `build-time`, or `refresh-time`. Filter the results with
 `after` and `before` (ISO 8601 dates), and `limit`.
@@ -512,10 +511,13 @@ tugboat statistics [repo_id] size after=2026-11-01
 
 ## `tugboat stop`
 
-Stop a running Preview. The dashboard doesn't offer Stop. If you leave out the ID, the CLI uses the linked Preview. See
+Stop a running Preview. Unlike a suspended Preview, a stopped Preview doesn't start again when its URL gets a request.
+It stays offline until you run [`tugboat start`](#tugboat-start). To keep a Preview online but stop it from changing,
+[lock](/building-a-preview/administer-previews/lock-previews/) it with `tugboat update [preview_id] locked=true`. The
+dashboard doesn't offer Stop. If you leave out the ID, the CLI uses the linked Preview. See
 [Preview status](/building-a-preview/preview-deep-dive/how-previews-work/#preview-status).
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 ```sh
 tugboat stop [preview_id]
@@ -527,7 +529,7 @@ Suspend a running Preview. Tugboat also suspends Previews automatically after a 
 the ID, the CLI uses the linked Preview. See
 [Preview status](/building-a-preview/preview-deep-dive/how-previews-work/#preview-status).
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 ```sh
 tugboat suspend [preview_id]
@@ -538,7 +540,9 @@ tugboat suspend [preview_id]
 Remove links from a git checkout. Name the link to remove: `repo`, `base`, `preview`, or `all`. If you leave it out, the
 CLI removes all of them.
 
-**User permission level:** None needed. `tugboat unlink` changes only your git checkout.
+{{% permission %}}None needed{{% /permission %}}
+
+`tugboat unlink` changes only your git checkout.
 
 ```sh
 tugboat unlink preview
@@ -554,7 +558,7 @@ tugboat update [id] [arguments]
 
 ### Update a Preview
 
-**User permission level:** Owner, Admin, User
+{{% permission %}}User or higher{{% /permission %}}
 
 | Argument      | Description                                                                                                                                                                                                                                                                                          |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -578,7 +582,7 @@ list, run `tugboat help update`, or see the [Repositories API docs](https://api.
 `expire_days`, see
 [Auto-delete Previews](/building-a-preview/automate-previews/auto-delete/#set-the-number-of-days-with-the-cli).
 
-**User permission level:** Owner, Admin
+{{% permission %}}Admin or higher{{% /permission %}}
 
 To set environment variables for every Service in the Repository, use `envvars`. To limit them to build time or run
 time, use `buildvars` or `runvars` instead. See
@@ -600,11 +604,9 @@ tugboat update [repo_id] expire_days=30
   [Captured mail](/building-a-preview/preview-deep-dive/inside-a-preview/#captured-mail).
 - **Docker registry**: `username`, `password`, `serveraddress`, and `email`
 
-**User permission level:**
+{{% permission %}}User or higher. Admin or higher for Docker registries.{{% /permission %}}
 
-- Lighthouse reports and mail messages: Owner, Admin, User
-- Docker registries: Owner, Admin
-- Access Tokens: none needed. You can update your own Access Tokens.
+You don't need a permission level to update your own Access Tokens.
 
 ```sh
 tugboat update [lighthouse_id] approved=true
@@ -617,10 +619,7 @@ file at that ref. If the file is valid, the CLI shows the config as JSON, the wa
 shows the error and exits with code `1`. See [Tugboat Configuration](/reference/tugboat-configuration/) and
 [Debugging Configuration files](/troubleshooting/debug-config-file/).
 
-**User permission level:**
-
-- A local file: none needed.
-- A Repository and git ref: Owner, Admin, User
+{{% permission %}}None for a local file. User or higher for a Repository.{{% /permission %}}
 
 ```sh
 tugboat validate .tugboat/config.yml
@@ -631,7 +630,7 @@ tugboat validate [repo_id] main
 
 Show the version of the CLI and of the Tugboat server it connects to.
 
-**User permission level:** None needed.
+{{% permission %}}None needed{{% /permission %}}
 
 ```sh
 tugboat version

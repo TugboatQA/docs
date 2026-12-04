@@ -35,6 +35,8 @@ In Review mode:
 
 ## To change the mode of a Preview:
 
+{{% permission %}}User or higher{{% /permission %}}
+
 1. Click the {{% ui-text %}}Settings{{% /ui-text %}} button for the Preview.
 2. In the {{% ui-text %}}Preview Mode{{% /ui-text %}} section, select {{% ui-text %}}Development{{% /ui-text %}} or
    {{% ui-text %}}Review{{% /ui-text %}}.
