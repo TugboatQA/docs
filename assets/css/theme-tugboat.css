@@ -371,6 +371,24 @@ a:hover {
     color: var(--MAIN-TEXT-color);
     background: var(--MENU-SECTIONS-ACTIVE-BG-color);
 }
+/* Make the search and clear buttons at least 24px by 24px, the minimum target size (WCAG 2.5.8). Move them closer to
+   the edges and pad the input so typed text doesn't run under them. */
+#R-sidebar .searchbox > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+}
+#R-sidebar .searchbox > :first-child {
+    inset-inline-start: 0.25rem;
+}
+#R-sidebar .searchbox > :last-child {
+    inset-inline-end: 0.25rem;
+}
+#R-sidebar .searchbox input {
+    padding-inline: 1.9rem;
+}
 .searchbox input::placeholder {
     color: var(--MENU-SECTIONS-LINK-color);
     opacity: 0.7;
