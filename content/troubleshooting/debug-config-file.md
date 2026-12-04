@@ -91,8 +91,8 @@ your config file, reach out to us via [Help and Support](/support/) - we're happ
 
 In terms of tools, there are three ways to debug configuration files:
 
-- [Terminal in Tugboat's Web UI](#debug-by-terminal-in-tugboat-s-web-ui)
-- [Tugboat's CLI](#debug-via-tugboat-s-cli)
+- [Terminal in Tugboat's Web UI](#debug-by-terminal-in-tugboats-web-ui)
+- [Tugboat's CLI](#debug-via-tugboats-cli)
 - [Push changes to git](#debug-via-pushing-changes-to-git)
 
 And you'll definitely want to know [how to check the Preview logs](#how-to-check-the-preview-logs).
@@ -114,9 +114,9 @@ If you've installed [Tugboat's CLI](/tugboat-cli/), you can debug your Preview b
 terminal. Type `tugboat help` for a list of commands and options. Following our debug process above, you might:
 
 ```shell
-tugboat log 5b04c7d14c3dad00016a2e80
-tugboat ls services preview=5b04c7d14c3dad00016a2e80
-tugboat shell 5d26155195433d189bdf9307
+tugboat log [preview_id]
+tugboat ls services preview=[preview_id]
+tugboat shell [service_id]
 ```
 
 And once you've got a shell into the Service, you can go line-by-line debugging your config file, the same as if you'd
@@ -138,6 +138,6 @@ using a Base Preview in order to apply config file changes. For more info, see:
 You can click into the Preview's name to view the Preview's logs _and_ logs for individual Services you're running on a
 Preview. Alternately, you could use the [Tugboat CLI](/tugboat-cli/) to view
 [Preview logs](/tugboat-cli/use-the-cli/#view-preview-logs) and
-[Service logs](/tugboat-cli/use-the-cli/#view-services-logs).
+[Service logs](/tugboat-cli/use-the-cli/#view-service-logs).
 
 ![View Preview logs](/_images/troubleshooting-how-to-check-preview-logs.png)
