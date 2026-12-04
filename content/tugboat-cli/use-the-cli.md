@@ -6,8 +6,8 @@ weight: 3
 ---
 
 Use the Tugboat command-line interface (CLI) to work with your Tugboat Projects, Repositories, and Previews from your
-terminal. This page covers common tasks. For every command and its options, see the
-[CLI command reference](../cli-command-reference/).
+terminal. This page covers common tasks. For every command and its options, see
+[Tugboat CLI Commands](/reference/tugboat-cli-commands/).
 
 Before you start, [install the CLI](../install-the-cli/) and [set an Access Token](../set-an-access-token/).
 
@@ -199,7 +199,7 @@ tugboat create preview main repo=[repo_id]
 
 The CLI shows the build log, and finishes when the Preview is ready. In a linked checkout, you can leave out `repo=`.
 For more options, such as building from a pull request or setting an expiration date, see
-[`tugboat create`](../cli-command-reference/#tugboat-create).
+[`tugboat create`](/reference/tugboat-cli-commands/#tugboat-create).
 
 ### Rebuild, refresh, or reset a Preview
 

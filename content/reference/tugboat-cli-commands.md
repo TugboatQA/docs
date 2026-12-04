@@ -1,11 +1,11 @@
 ---
-title: "CLI Command Reference"
+title: "Tugboat CLI Commands"
 date: 2026-12-03T00:00:00-05:00
-weight: 4
+weight: 5
 ---
 
 This page lists every Tugboat CLI command, with an example of each. For step-by-step tasks, see
-[Use the CLI](../use-the-cli/).
+[Use the CLI](/tugboat-cli/use-the-cli/).
 
 To see this information in your terminal, run `tugboat help [command]`.
 
@@ -54,7 +54,7 @@ tugboat ls previews --json
 ## The config file
 
 The CLI reads its settings from the `.tugboat.yml` file in your home directory. `tugboat login` creates this file for
-you. See [Set an Access Token](../set-an-access-token/).
+you. See [Set an Access Token](/tugboat-cli/set-an-access-token/).
 
 | Setting     | Description                                                                             |
 | ----------- | --------------------------------------------------------------------------------------- |
@@ -139,7 +139,7 @@ When you create a Preview in a linked checkout, the CLI links the new Preview.
 ### `tugboat create key`
 
 Create an Access Token. Set `role` to `full` (the default) or `sandbox`. You can't change the role later. See
-[Access Token roles](../set-an-access-token/#access-token-roles).
+[Access Token roles](/tugboat-cli/set-an-access-token/#access-token-roles).
 
 ```sh
 tugboat create key "CI token"
@@ -286,7 +286,7 @@ tugboat log [preview_id] --attach
 ## `tugboat login`
 
 Sign in with your browser, and save an Access Token to `.tugboat.yml`. See
-[Set an Access Token](../set-an-access-token/#create-an-access-token-automatically).
+[Set an Access Token](/tugboat-cli/set-an-access-token/#create-an-access-token-automatically).
 
 | Option              | Description                                               |
 | ------------------- | --------------------------------------------------------- |
@@ -384,7 +384,7 @@ tugboat revoke [repo_id] admins=[access_token_id] users=[access_token_id]
 
 Open a shell in a Service, or run a command in it. If you pass a Preview ID, the CLI uses the Preview's default Service.
 If you leave out the ID, the CLI uses the linked Preview. See
-[Run commands in a Service](../use-the-cli/#run-commands-in-a-service).
+[Run commands in a Service](/tugboat-cli/use-the-cli/#run-commands-in-a-service).
 
 | Argument  | Description                                                                                                                                                |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
