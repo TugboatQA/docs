@@ -13,6 +13,8 @@ Before you start, [install the CLI](../install-the-cli/) and [set an Access Toke
 
 In the examples, replace each placeholder in brackets, such as `[preview_id]`, with your own value.
 
+Each task lists the user permission levels that can do it. See [User Permission Levels](/manage-users/user-admin/).
+
 - [Get help](#get-help)
 - [Link a git checkout to Tugboat](#link-a-git-checkout-to-tugboat)
 - [Find IDs and view info](#find-ids-and-view-info)
@@ -53,6 +55,8 @@ They are never committed, so each person who works on the project can link their
 
 ### Link a checkout to a Repository
 
+**User permission level:** Owner, Admin, User, Read-only
+
 Run `tugboat link` from inside the checkout:
 
 ```sh
@@ -76,6 +80,8 @@ tugboat link --browse
 
 ### Link a checkout to a Preview or Base Preview
 
+**User permission level:** Owner, Admin, User, Read-only
+
 To link a Preview, so that commands like `tugboat log`, `tugboat rebuild`, and `tugboat shell` use it:
 
 ```sh
@@ -91,6 +97,8 @@ tugboat link base=[preview_id]
 ```
 
 ### See or remove links
+
+**User permission level:** None needed. These commands change only your git checkout.
 
 To see the current links, run `tugboat link` in a checkout that is already linked:
 
@@ -117,11 +125,15 @@ Most commands need the ID of a Project, Repository, Preview, or Service. For oth
 
 ### List Repositories
 
+**User permission level:** Owner, Admin, User, Read-only
+
 ```sh
 tugboat ls repos
 ```
 
 ### List Previews
+
+**User permission level:** Owner, Admin, User, Read-only
 
 ```sh
 tugboat ls previews
@@ -135,11 +147,15 @@ tugboat ls previews repo=[repo_id]
 
 ### View the Services of a Preview
 
+**User permission level:** Owner, Admin, User, Read-only
+
 ```sh
 tugboat ls services preview=[preview_id]
 ```
 
 ### Look up any ID
+
+**User permission level:** Owner, Admin, User, Read-only
 
 To find out what an ID belongs to, and see its details:
 
@@ -148,6 +164,8 @@ tugboat find [id]
 ```
 
 ### List pull requests, branches, or tags
+
+**User permission level:** Owner, Admin, User
 
 To list the pull requests, branches, or tags in the git repository connected to a Tugboat Repository:
 
@@ -161,6 +179,8 @@ In a linked checkout, you can leave out the Repository ID.
 
 ### View Preview logs
 
+**User permission level:** Owner, Admin, User, Read-only
+
 ```sh
 tugboat log [preview_id]
 ```
@@ -173,11 +193,15 @@ tugboat log [preview_id] --attach
 
 ### View Service logs
 
+**User permission level:** Owner, Admin, User, Read-only
+
 ```sh
 tugboat log [service_id]
 ```
 
 ### View the output of a Service
+
+**User permission level:** Owner, Admin, User, Read-only
 
 To view everything a Service's container has written to standard output and standard error, such as messages from its
 web server:
@@ -195,6 +219,8 @@ Service Output. See
 
 ### Build a new Preview
 
+**User permission level:** Owner, Admin, User
+
 To build a new Preview of the `main` branch:
 
 ```sh
@@ -206,6 +232,8 @@ more options, such as building from a pull request or setting an expiration date
 [`tugboat create`](/reference/tugboat-cli-commands/#tugboat-create).
 
 ### Rebuild, refresh, or reset a Preview
+
+**User permission level:** Owner, Admin, User
 
 For when to use each one, see
 [Change or Update Previews](/building-a-preview/administer-previews/change-or-update-previews/).
@@ -222,11 +250,15 @@ from a Base Preview. Rebuild it instead.
 
 ### Clone a Preview
 
+**User permission level:** Owner, Admin, User
+
 ```sh
 tugboat clone [preview_id]
 ```
 
 ### Cancel a Preview build
+
+**User permission level:** Owner, Admin, User
 
 To cancel a Preview that is building, refreshing, or cloning:
 
@@ -239,6 +271,8 @@ Tugboat deletes the Preview's containers and marks the Preview as cancelled. For
 
 ### Start, stop, or suspend a Preview
 
+**User permission level:** Owner, Admin, User
+
 ```sh
 tugboat start [preview_id]
 tugboat stop [preview_id]
@@ -250,6 +284,8 @@ CLI. See [Preview status](/building-a-preview/preview-deep-dive/how-previews-wor
 
 ### Delete a Preview
 
+**User permission level:** Owner, Admin, User
+
 ```sh
 tugboat delete [preview_id]
 ```
@@ -259,6 +295,8 @@ tugboat delete [preview_id]
 Use `tugboat shell` to open a shell in a Service, or to run a single command in it.
 
 ### Open a shell in a Service
+
+**User permission level:** Owner, Admin, User
 
 To open a shell in the [default Service](/setting-up-services/how-to-set-up-services/define-a-default-service/) of a
 Preview:
@@ -275,6 +313,8 @@ tugboat shell [service_id]
 ```
 
 ### Run a single command
+
+**User permission level:** Owner, Admin, User
 
 To run one command and then exit, pass `command=`:
 
@@ -298,6 +338,8 @@ tugboat shell [service_id] shell=true command='cat /etc/os-release | grep VERSIO
 
 ### Use `tugboat shell` in scripts
 
+**User permission level:** Owner, Admin, User
+
 `tugboat shell` exits with the exit code of the command it ran, so a CI job or script can check whether the command
 succeeded. If Tugboat can't run the command, or the connection closes before the command finishes, the CLI exits with
 code `125`.
@@ -314,6 +356,11 @@ When a command runs without a terminal, Tugboat sends up to about 1 MB of output
 part of the output is left out.
 
 ## Validate a config file
+
+**User permission level:**
+
+- A local file: none needed.
+- A Repository and git ref: Owner, Admin, User
 
 To check a [Tugboat config file](/setting-up-tugboat/create-a-tugboat-config-file/) on your computer before you push it:
 
@@ -334,6 +381,8 @@ For every config file option, see [Tugboat Configuration](/reference/tugboat-con
 problem, see [Debugging Configuration files](/troubleshooting/debug-config-file/).
 
 ## View a Lighthouse report
+
+**User permission level:** Owner, Admin, User, Read-only
 
 To view a Lighthouse report and its scores, pass the report's ID to `tugboat ls`:
 
