@@ -10,8 +10,8 @@ This page lists every Tugboat CLI command, with an example of each. For step-by-
 To see this information in your terminal, run `tugboat help [command]`.
 
 - [Global options](#global-options)
-- [The config file](#the-config-file)
-- [Worktree links](#worktree-links)
+- [The CLI settings file](#the-cli-settings-file)
+- [Checkout links](#checkout-links)
 - Commands: [`cancel`](#tugboat-cancel), [`clone`](#tugboat-clone), [`create`](#tugboat-create),
   [`delete`](#tugboat-delete), [`find`](#tugboat-find), [`grant`](#tugboat-grant), [`link`](#tugboat-link),
   [`list`](#tugboat-list), [`log`](#tugboat-log), [`login`](#tugboat-login), [`output`](#tugboat-output),
@@ -21,7 +21,8 @@ To see this information in your terminal, run `tugboat help [command]`.
   [`unlink`](#tugboat-unlink), [`update`](#tugboat-update), [`validate`](#tugboat-validate),
   [`version`](#tugboat-version)
 
-Most commands take their arguments as `key=value` pairs, for example `repo=[repo_id]`.
+Most commands take their arguments as `key=value` pairs, for example `repo=[repo_id]`. In the examples, replace each
+placeholder in brackets, such as `[preview_id]`, with your own value.
 
 ## Global options
 
@@ -51,16 +52,17 @@ For example, to list your Previews as JSON:
 tugboat ls previews --json
 ```
 
-## The config file
+## The CLI settings file
 
-The CLI reads its settings from the `.tugboat.yml` file in your home directory. `tugboat login` creates this file for
-you. See [Set an Access Token](/tugboat-cli/set-an-access-token/).
+The CLI reads its settings from the `.tugboat.yml` file in your home directory. This is different from the
+[Tugboat config file](/setting-up-tugboat/create-a-tugboat-config-file/) in your git repository. `tugboat login` creates
+`.tugboat.yml` for you. See [Set an Access Token](/tugboat-cli/set-an-access-token/).
 
 | Setting     | Description                                                                             |
 | ----------- | --------------------------------------------------------------------------------------- |
 | `token`     | The Access Token to use.                                                                |
 | `api`       | The URL of the Tugboat API. The default is `https://api.tugboatqa.com`.                 |
-| `dashboard` | The URL of the Tugboat dashboard. `tugboat login` uses it.                              |
+| `dashboard` | The HTTPS URL of the Tugboat dashboard. `tugboat login` uses it.                        |
 | `proxy`     | The URL of an HTTP or HTTPS proxy to use for API connections.                           |
 | `insecure`  | Set to `true` to skip verifying the API certificate when using HTTPS. Default: `false`. |
 
@@ -70,15 +72,15 @@ api: "https://api.tugboatqa.com"
 insecure: false
 ```
 
-## Worktree links
+## Checkout links
 
 When you run [`tugboat link`](#tugboat-link) in a git checkout, the CLI saves the IDs of a Repository, a Base Preview,
-and a Preview in the checkout's `.git/config` file. Commands that you run in that checkout use these links when you
-leave out an ID:
+and a Preview in the checkout's `.git/config` file. The CLI's messages call these worktree bindings. Commands that you
+run in that checkout use these links when you leave out an ID:
 
 | Link              | Used by                                                                                                                          |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `tugboat.repo`    | `create preview`, and `list branches`, `list pulls`, `list tags`, and `list user`                                                |
+| `tugboat.repo`    | `create preview`, `list branches`, `list pulls`, `list tags`, and `list user`                                                    |
 | `tugboat.base`    | `create preview`, as the Base Preview                                                                                            |
 | `tugboat.preview` | `clone`, `find`, `log`, `output`, `rebuild`, `refresh`, `reset`, `shell`, `start`, `statistics`, `stop`, `suspend`, and `update` |
 
@@ -112,7 +114,7 @@ tugboat clone [preview_id] name="Copy for QA"
 Create a Tugboat object. The first argument is the type of object.
 
 ```sh
-tugboat create [type] [name] [arguments]
+tugboat create [type] [arguments]
 ```
 
 ### `tugboat create preview`
@@ -127,7 +129,7 @@ Build a new Preview from a git ref, such as a branch, tag, commit, or pull reque
 | `name`        | A name for the Preview. If you leave it out, Tugboat uses the ref, or the title of the pull request or merge request.                                                            |
 | `config`      | The path to a local YAML file to use instead of the config file in the git repo.                                                                                                 |
 | `expires`     | When to delete the Preview automatically. Uses the same formats as `tugboat clone`.                                                                                              |
-| `anchor`      | Make the new Preview a default Base Preview for the Repository.                                                                                                                  |
+| `anchor`      | Set to `true` to make the new Preview a default Base Preview for the Repository.                                                                                                 |
 | `anchor_type` | `repo` (the default) uses the Base Preview for all new Previews in the Repository. `branch` uses it only for pull requests and merge requests into the branch it was built from. |
 
 ```sh
@@ -199,6 +201,9 @@ Create a Lighthouse report for a Service. Optional arguments: `url` (default `/`
 tugboat create lighthouse [service_id] url=/ screen=mobile
 ```
 
+If the Service already has a report for that URL and screen, Tugboat updates that report instead of creating a new one.
+Reports you create with the CLI last until the Preview builds, rebuilds, or refreshes.
+
 ## `tugboat delete`
 
 Delete a Tugboat object, such as an Access Token, Project, Repository, Preview, Screenshot, Visual Diff, Lighthouse
@@ -230,7 +235,7 @@ tugboat grant [repo_id] users=[access_token_id]
 ## `tugboat link`
 
 Link a git checkout to a Repository, and optionally to a Base Preview or Preview. You must run it inside a git checkout.
-See [Worktree links](#worktree-links).
+See [Checkout links](#checkout-links).
 
 | Usage                               | What it does                                                                                                            |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -262,7 +267,7 @@ tugboat ls services preview=[preview_id]
 ```
 
 For a Repository, you can also list `branches`, `pulls`, `tags`, and `user` (the git provider user the Repository is
-authorized with). For GitHub, GitLab, and Bitbucket, use `page` and `per_page` to page through the results.
+authorized with). For GitHub, GitLab, and Bitbucket Cloud, use `page` and `per_page` to page through the results.
 
 ```sh
 tugboat ls pulls [repo_id] page=2
@@ -288,10 +293,10 @@ tugboat log [preview_id] --attach
 Sign in with your browser, and save an Access Token to `.tugboat.yml`. See
 [Set an Access Token](/tugboat-cli/set-an-access-token/#create-an-access-token-automatically).
 
-| Option              | Description                                               |
-| ------------------- | --------------------------------------------------------- |
-| `--dashboard <url>` | The URL of the Tugboat dashboard, for Tugboat On-Premise. |
-| `--no-browser`      | Print the sign-in URL instead of opening a browser.       |
+| Option              | Description                                                                                                                                                                  |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--dashboard <url>` | The HTTPS URL of the Tugboat dashboard, for Tugboat On-Premise. You can also set the `TUGBOAT_DASHBOARD` environment variable, or the `dashboard` setting in `.tugboat.yml`. |
+| `--no-browser`      | Print the sign-in URL instead of opening a browser.                                                                                                                          |
 
 ```sh
 tugboat login
@@ -372,7 +377,7 @@ tugboat reset [preview_id]
 
 ## `tugboat revoke`
 
-Remove access to a Project or Repository from Access Tokens. Use `users` or `admins`, with one Access Token ID or a
+Take away Access Tokens' access to a Project or Repository. Use `users` or `admins`, with one Access Token ID or a
 comma-separated list with no spaces. Revoking `admins` access makes the Access Token a user. To remove all access,
 revoke both.
 
@@ -392,7 +397,8 @@ If you leave out the ID, the CLI uses the linked Preview. See
 | `shell`   | Set to `true` to run a string command with `bash -c`, or `sh -c` if Bash isn't installed, so pipes, redirects, and quoting work.                           |
 | `tty`     | Set to `false` to run without a terminal, so standard output and standard error stay separate. By default, the CLI uses a terminal when you run it in one. |
 
-The CLI exits with the exit code of the command, or with `125` if the connection to the Service fails.
+The CLI exits with the exit code of the command. If Tugboat can't run the command, or the connection closes before the
+command finishes, the CLI exits with code `125`.
 
 ```sh
 tugboat shell [service_id] tty=false shell=true command='echo out; echo err >&2'
@@ -454,15 +460,15 @@ tugboat update [id] [arguments]
 
 ### Update a Preview
 
-| Argument      | Description                                                                                                                                                       |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`        | A name for the Preview.                                                                                                                                           |
-| `locked`      | Set to `true` to [lock](/building-a-preview/administer-previews/lock-previews/) the Preview, or `false` to unlock it.                                             |
-| `mode`        | `development` or `review`. See [Preview Modes](/building-a-preview/administer-previews/preview-modes/). Switching from `review` to `development` needs `--force`. |
-| `anchor`      | Set to `true` to make the Preview a default Base Preview for its Repository.                                                                                      |
-| `anchor_type` | `repo` or `branch`. See [`tugboat create preview`](#tugboat-create-preview).                                                                                      |
-| `config`      | The path to a local YAML file to use instead of the config file in the git repo.                                                                                  |
-| `expires`     | When to delete the Preview automatically. Uses the same formats as `tugboat clone`.                                                                               |
+| Argument      | Description                                                                                                                                                                                                                                                                                          |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`        | A name for the Preview.                                                                                                                                                                                                                                                                              |
+| `locked`      | Set to `true` to [lock](/building-a-preview/administer-previews/lock-previews/) the Preview, or `false` to unlock it.                                                                                                                                                                                |
+| `mode`        | `development` or `review`. See [Preview Modes](/building-a-preview/administer-previews/preview-modes/). Switching from `review` to `development` needs `force=true`.                                                                                                                                 |
+| `anchor`      | Set to `true` to make the Preview a default Base Preview for its Repository.                                                                                                                                                                                                                         |
+| `anchor_type` | `repo` or `branch`. See [`tugboat create preview`](#tugboat-create-preview).                                                                                                                                                                                                                         |
+| `config`      | The path to a local YAML file to use instead of the config file in the git repo.                                                                                                                                                                                                                     |
+| `expires`     | When to delete the Preview automatically. Uses the same formats as `tugboat clone`. Set to `null` to remove it. A date that you set also applies to a Base Preview. See [Auto-delete Previews](/building-a-preview/automate-previews/auto-delete/#set-an-expiration-date-on-a-preview-with-the-cli). |
 
 ```sh
 tugboat update [preview_id] mode=review
@@ -472,10 +478,15 @@ tugboat update [preview_id] mode=review
 
 You can change any Repository setting, such as `autobuild`, `autorebuild`, `expire_days`, `envvars`, or `refresh_hour`.
 For the full list, run `tugboat help update`, or see the
-[Repositories API docs](https://api.tugboatqa.com/v3#tag/Repositories).
+[Repositories API docs](https://api.tugboatqa.com/v3#tag/Repositories). For `expire_days`, see
+[Auto-delete Previews](/building-a-preview/automate-previews/auto-delete/#set-the-number-of-days-with-the-cli).
 
-`admins`, `users`, `guests`, `envvars`, `ip_allow`, and `ip_deny` replace the whole list. To add or remove one Access
-Token, use [`tugboat grant`](#tugboat-grant) or [`tugboat revoke`](#tugboat-revoke) instead.
+To set environment variables for every Service in the Repository, use `envvars`. To limit them to build time or run
+time, use `buildvars` or `runvars` instead. See
+[Create Custom Environment Variables](/setting-up-services/how-to-set-up-services/custom-environment-variables/#specify-environment-variable-availability-scope-via-cli-or-api).
+
+`admins`, `users`, `guests`, `envvars`, `buildvars`, `runvars`, `ip_allow`, and `ip_deny` replace the whole list. To add
+or remove one Access Token, use [`tugboat grant`](#tugboat-grant) or [`tugboat revoke`](#tugboat-revoke) instead.
 
 ```sh
 tugboat update [repo_id] expire_days=30
@@ -496,8 +507,8 @@ tugboat update [lighthouse_id] approved=true
 ## `tugboat validate`
 
 Check whether a Tugboat config file is valid. Pass a local file, or a Repository ID and a git ref to check the config
-file at that ref. If the file is valid, the CLI shows the config as Tugboat reads it. If it isn't, the CLI shows the
-error and exits with code `1`.
+file at that ref. If the file is valid, the CLI shows the config as JSON, the way Tugboat reads it. If it isn't, the CLI
+shows the error and exits with code `1`.
 
 ```sh
 tugboat validate .tugboat/config.yml

@@ -11,6 +11,8 @@ terminal. This page covers common tasks. For every command and its options, see
 
 Before you start, [install the CLI](../install-the-cli/) and [set an Access Token](../set-an-access-token/).
 
+In the examples, replace each placeholder in brackets, such as `[preview_id]`, with your own value.
+
 - [Get help](#get-help)
 - [Link a git checkout to Tugboat](#link-a-git-checkout-to-tugboat)
 - [Find IDs and view info](#find-ids-and-view-info)
@@ -147,7 +149,7 @@ tugboat find [id]
 
 ### List pull requests, branches, or tags
 
-To list the pull requests, branches, or tags in a Repository's git repo:
+To list the pull requests, branches, or tags in the git repository connected to a Tugboat Repository:
 
 ```sh
 tugboat ls pulls [repo_id]
@@ -197,8 +199,8 @@ To build a new Preview of the `main` branch:
 tugboat create preview main repo=[repo_id]
 ```
 
-The CLI shows the build log, and finishes when the Preview is ready. In a linked checkout, you can leave out `repo=`.
-For more options, such as building from a pull request or setting an expiration date, see
+The CLI shows the build log and finishes when the Preview is ready. In a linked checkout, you can leave out `repo=`. For
+more options, such as building from a pull request or setting an expiration date, see
 [`tugboat create`](/reference/tugboat-cli-commands/#tugboat-create).
 
 ### Rebuild, refresh, or reset a Preview
@@ -213,7 +215,8 @@ tugboat reset [preview_id]
 ```
 
 A Preview in [Review mode](/building-a-preview/administer-previews/preview-modes/) can only be refreshed or reset with
-`force=true`, because both discard the content changes made in the Preview.
+`force=true`, because both discard the content changes made in the Preview. You can't refresh a Preview that was built
+from a Base Preview. Rebuild it instead.
 
 ### Clone a Preview
 
@@ -229,7 +232,7 @@ To cancel a Preview that is building, refreshing, or cloning:
 tugboat cancel [preview_id]
 ```
 
-Tugboat deletes the Preview's containers, and the Preview is marked as cancelled.
+Tugboat deletes the Preview's containers and marks the Preview as cancelled.
 
 ### Start, stop, or suspend a Preview
 
@@ -239,7 +242,8 @@ tugboat stop [preview_id]
 tugboat suspend [preview_id]
 ```
 
-`tugboat start` starts a Preview that is stopped or suspended.
+`tugboat start` starts a Preview that is stopped or suspended. The dashboard doesn't offer Stop or Start, so use the
+CLI.
 
 ### Delete a Preview
 
@@ -275,11 +279,11 @@ To run one command and then exit, pass `command=`:
 tugboat shell [service_id] command="ls -la"
 ```
 
-The CLI splits a string command on spaces, so an argument that contains a space does not work this way. To keep an
-argument together, pass the command as a JSON array:
+The CLI splits a string command on spaces, so you can't pass an argument that contains a space. To keep an argument
+together, pass the command as a JSON array:
 
 ```sh
-tugboat shell [service_id] command='["myscript.sh", "--option1=foo", "bar"]'
+tugboat shell [service_id] command='["touch", "my file.txt"]'
 ```
 
 To use pipes, redirects, or shell quoting, add `shell=true`. Tugboat runs the command with `bash -c`, or with `sh -c` if
@@ -292,17 +296,19 @@ tugboat shell [service_id] shell=true command='cat /etc/os-release | grep VERSIO
 ### Use `tugboat shell` in scripts
 
 `tugboat shell` exits with the exit code of the command it ran, so a CI job or script can check whether the command
-succeeded. If the connection to the Service fails, the CLI exits with code `125`.
+succeeded. If Tugboat can't run the command, or the connection closes before the command finishes, the CLI exits with
+code `125`.
 
-When you run `tugboat shell` from a script, set `tty=false`. Without a terminal, the command's standard output and
-standard error stay separate, so you can capture or redirect each one.
+When stdin isn't a terminal, as in most scripts, the CLI runs the command without a terminal. To make sure, set
+`tty=false`. Without a terminal, the command's standard output and standard error stay separate, so you can capture or
+redirect each one.
 
 ```sh
 tugboat shell [service_id] tty=false shell=true command='echo out; echo err >&2' > out.log 2> err.log
 ```
 
-When a command runs without a terminal, Tugboat sends about 1 MB of its output, at most. If the command writes more than
-that, part of the output is left out.
+When a command runs without a terminal, Tugboat sends up to about 1 MB of output. If the command writes more than that,
+part of the output is left out.
 
 ## Validate a config file
 
@@ -318,19 +324,16 @@ To check the config file at a branch, tag, or commit in a Tugboat Repository, pa
 tugboat validate [repo_id] main
 ```
 
-If the config file is valid, the CLI shows it as Tugboat reads it. If it isn't valid, the CLI shows the error and exits
-with code `1`, so you can use `tugboat validate` in a CI job.
+If the config file is valid, the CLI shows it as JSON, the way Tugboat reads it. If it isn't valid, the CLI shows the
+error and exits with code `1`, so you can use `tugboat validate` in a CI job.
 
 ## View a Lighthouse report
 
-To view a Lighthouse report, including its scores, pass the report's ID to `tugboat ls`. If the report has a base
-report, the `--verbose` output also includes its thresholds, tolerances, and approval status:
+To view a Lighthouse report and its scores, pass the report's ID to `tugboat ls`:
 
 ```sh
 tugboat ls [lighthouse_id] --verbose
 ```
 
-To see the thresholds of a report without a base report, use `--json` instead of `--verbose`.
-
-To create, update, and approve Lighthouse reports with thresholds, see:
+To see a report's thresholds, and to create, update, and approve reports, see
 [Use Lighthouse Thresholds](/lighthouse/use-lighthouse-thresholds/#set-thresholds-with-the-cli).
