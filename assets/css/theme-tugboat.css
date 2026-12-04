@@ -547,10 +547,15 @@ a:hover {
 }
 
 /* Relearn marks search terms on the page with mark elements. The highlight differs from the page background and
-   from the expand box background in both modes. In light mode, Coal text on Sky: Light 2 is 8.7:1. */
+   from the expand box background in both modes. In light mode, Coal text on Sky: Light 2 is 8.7:1.
+   The theme pads the highlight sideways and pulls it back with a negative margin, so it covered the letters on
+   either side of a match. These rules keep it to the matched letters. */
 mark {
     background: var(--sky-light-2);
     color: var(--MAIN-TEXT-color);
+    margin: 0;
+    padding: 0.1em 0;
+    border-radius: 0.2em;
 }
 
 @media (prefers-color-scheme: dark) {
