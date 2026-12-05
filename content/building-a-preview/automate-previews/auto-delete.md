@@ -80,6 +80,8 @@ Keep these details in mind:
 
 ### Set the number of days with the CLI
 
+{{% permission %}}Admin or higher. Read-only or higher to view the setting.{{% /permission %}}
+
 To set the repository setting with the CLI, for example to delete new Previews after 14 days:
 
 ```sh
@@ -110,6 +112,8 @@ Tugboat deletes the Preview within about 10 minutes after its expiration time.
 
 ### View Preview expiration dates with the CLI
 
+{{% permission %}}Read-only or higher{{% /permission %}}
+
 The CLI shows the exact date and time, in UTC, in the `expires` field of a Preview's JSON output. The value is `null`
 when the Preview has no expiration date.
 
@@ -135,6 +139,8 @@ tugboat ls previews repo=<repo-id> -j | jq -r '.[] | "\(.id)  \(if .anchor then 
 
 ## Set an expiration date on a Preview with the CLI
 
+{{% permission %}}User or higher{{% /permission %}}
+
 You can use the CLI to add, change, or remove the expiration date on any Preview, including Previews that existed before
 you turned on the repository setting. The 1825-day maximum does not apply to dates that you set on a single Preview, but
 the date must be in the future.
@@ -153,6 +159,8 @@ shows the date in your local time zone, it can show the day before the date you 
 time and a time zone, for example `expires=2027-02-01T17:00:00-05:00`. {{% /notice %}}
 
 ## Remove an expiration date from a Preview with the CLI
+
+{{% permission %}}User or higher{{% /permission %}}
 
 To remove a preview's manually-set expiration date:
 

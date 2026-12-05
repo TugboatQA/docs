@@ -165,6 +165,8 @@ information, see [Tugboat Error Codes](/reference/tugboat-error-codes/). These v
 
 ## Set thresholds with the CLI
 
+{{% permission %}}User or higher. Read-only or higher to view a report.{{% /permission %}}
+
 Use the [Tugboat CLI](/tugboat-cli/) to set thresholds on a single report. A threshold is a score from 0 to 100, or
 `base` to use the score of a base report. The categories are `performance`, `accessibility`, `best-practices`, and
 `seo`.
@@ -291,6 +293,8 @@ refreshing the Preview, clears it.
 
 ### To approve or reject a Lighthouse report:
 
+{{% permission %}}User or higher{{% /permission %}}
+
 1. [View the Lighthouse reports](../view-lighthouse-reports/) and expand the report.
 2. Click the {{% ui-text %}}Approve{{% /ui-text %}} button on a failed or rejected report, or the
    {{% ui-text %}}Reject{{% /ui-text %}} button on a passed or approved report.
@@ -303,6 +307,8 @@ tugboat update [lighthouse_id] approved=false
 ```
 
 ## Regenerate reports by status
+
+{{% permission %}}User or higher{{% /permission %}}
 
 Each tab has a button that regenerates only the reports in that tab, for example {{% ui-text %}}Regenerate All [Service]
 Failed Reports{{% /ui-text %}} or {{% ui-text %}}Regenerate All [Service] Passing Reports{{% /ui-text %}}. On a Service
