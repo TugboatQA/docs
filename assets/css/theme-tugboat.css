@@ -374,6 +374,24 @@ a:hover {
     color: var(--MAIN-TEXT-color);
     background: var(--MENU-SECTIONS-ACTIVE-BG-color);
 }
+/* Make the search and clear buttons at least 24px by 24px, the minimum target size (WCAG 2.5.8). Move them closer to
+   the edges and pad the input so typed text doesn't run under them. */
+#R-sidebar .searchbox > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+}
+#R-sidebar .searchbox > :first-child {
+    inset-inline-start: 0.25rem;
+}
+#R-sidebar .searchbox > :last-child {
+    inset-inline-end: 0.25rem;
+}
+#R-sidebar .searchbox input {
+    padding-inline: 1.9rem;
+}
 .searchbox input::placeholder {
     color: var(--MENU-SECTIONS-LINK-color);
     opacity: 0.7;
@@ -537,10 +555,15 @@ a:hover {
 }
 
 /* Relearn marks search terms on the page with mark elements. The highlight differs from the page background and
-   from the expand box background in both modes. */
+   from the expand box background in both modes. In light mode, Coal text on Sky: Light 2 is 8.7:1.
+   The theme pads the highlight sideways and pulls it back with a negative margin, so it covered the letters on
+   either side of a match. These rules keep it to the matched letters. */
 mark {
-    background: var(--sky-light-1);
+    background: var(--sky-light-2);
     color: var(--MAIN-TEXT-color);
+    margin: 0;
+    padding: 0.1em 0;
+    border-radius: 0.2em;
 }
 
 @media (prefers-color-scheme: dark) {
