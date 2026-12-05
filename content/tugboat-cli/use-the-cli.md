@@ -6,8 +6,10 @@ weight: 3
 ---
 
 Use the Tugboat command-line interface (CLI) to work with your Tugboat Projects, Repositories, and Previews from your
-terminal. This page covers common tasks. For every command and its options, see
-[Tugboat CLI Commands](/reference/tugboat-cli-commands/).
+terminal. This page covers common tasks.
+
+{{% notice info %}} For every command and its options, see [Tugboat CLI Commands](/reference/tugboat-cli-commands/).
+{{% /notice %}}
 
 Before you start, [install the CLI](../install-the-cli/) and [set an Access Token](../set-an-access-token/).
 
