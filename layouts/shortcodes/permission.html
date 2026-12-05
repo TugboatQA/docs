@@ -1,0 +1,9 @@
+{{- /*
+  A badge, titled Access level, that shows the lowest user permission level a task needs. Write the level as the inner text, for example:
+  {{% permission %}}User or higher{{% /permission %}}
+*/ -}}
+{{- partial "shortcodes/badge.html" (dict
+  "page"    .Page
+  "content" .Inner
+  "style"   "permission"
+) -}}

@@ -1,7 +1,7 @@
 ---
 title: "Create Custom Environment Variables"
 date: 2019-09-26T15:39:08-04:00
-lastmod: 2026-05-19T12:00:00-04:00
+lastmod: 2026-12-04T00:00:00-05:00
 weight: 9
 ---
 
@@ -90,6 +90,8 @@ where you can specify the envvar scope.
 You can specify `Build-time Variable`, `Run-Time Variable`, both, or neither.
 
 ### Specify environment variable availability scope via CLI or API
+
+{{% permission %}}Admin or higher{{% /permission %}}
 
 If you use the [Tugboat CLI](/tugboat-cli), you can specify the environment variable availability using arguments on
 `id=repository_id`. The Tugboat CLI takes `envvars`, `buildvars`, and `runvars` arguments for global, build time, and

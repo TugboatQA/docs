@@ -27,6 +27,8 @@ You can pass a Tugboat config file as a parameter in two ways:
 
 ### Tugboat CLI config file argument
 
+{{% permission %}}User or higher{{% /permission %}}
+
 When you're making changes to your config file, you can iterate quickly by passing the config file with the Tugboat CLI.
 When you `create` a Preview through the CLI, you can pass your config file as an argument, using this syntax:
 

@@ -15,6 +15,10 @@ Access Token. You can sign in with your browser and have the CLI
 
 ## Create an Access Token automatically
 
+{{% permission %}}None needed{{% /permission %}}
+
+An Access Token belongs to your Tugboat account, not to a Project.
+
 You can create an access token automatically by signing in with the Tugboat CLI, then completing the process in the
 browser.
 
@@ -86,6 +90,8 @@ Access Tokens page shows the role of each token in the {{% ui-text %}}Role{{% /u
 When a token's role doesn't permit an operation that you could perform, the API returns error `1163`,
 `Access token role does not permit this operation`. For more information, see
 [Tugboat Error Codes](/reference/tugboat-error-codes/).
+
+{{% permission %}}None needed{{% /permission %}}
 
 To set the role when you create an Access Token with the CLI, pass `role=full` or `role=sandbox`:
 

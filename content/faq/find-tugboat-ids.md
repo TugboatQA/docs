@@ -144,6 +144,10 @@ tugboatqa.com/**5e3c415e7b9f1ce8aa1c0856**.
 
 ### In the Tugboat CLI:
 
+{{% permission %}}Read-only or higher{{% /permission %}}
+
+The CLI lists only the objects you can access.
+
 With the [Tugboat CLI installed](/tugboat-cli/install-the-cli/), you can find IDs using a combination of commands and
 args.
 

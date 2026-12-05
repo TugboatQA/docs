@@ -56,12 +56,15 @@
     --CODE-BLOCK-BORDER-color: #272822;
     --CODE-BLOCK-color: #F8F8F2;
 
-    /* Notice colors. config.toml also sets the Tugboat Tier color, as the theme's fallback. */
+    /* Notice colors. config.toml also sets the Tugboat Tier and Access level colors, as the theme's
+       fallbacks. The Access level badge title is white (Storm: Light 4 in dark mode) on Storm: Dark: 5.8:1 in
+       light mode and 4.9:1 in dark mode. */
     --BOX-INFO-color: var(--blue-light);
     --BOX-TIP-color: var(--sky);
     --BOX-NOTE-color: var(--yellow-dark);
     --BOX-WARNING-color: var(--pink);
     --BOX-TIER-color: var(--purple);
+    --BOX-PERMISSION-color: var(--storm-dark);
 }
 
 /* Light mode colors */
@@ -526,6 +529,11 @@ a:hover {
 .cstyle.note,
 .cstyle.warning {
     --VARIABLE-BOX-CAPTION-color: var(--coal-dark);
+}
+
+/* The permission shortcode's badge. The theme pads each half by 0.25rem; this gives both halves more room. */
+.badge.cstyle.permission > * {
+    padding: 0 0.5rem;
 }
 
 /* Relearn marks search terms on the page with mark elements. The highlight differs from the page background and

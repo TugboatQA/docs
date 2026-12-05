@@ -1,7 +1,7 @@
 ---
 title: "User Permission Levels"
 date: 2019-09-19T10:36:14-04:00
-lastmod: 2020-04-17T17:00:00-04:00
+lastmod: 2026-12-04T00:00:00-05:00
 weight: 4
 aliases:
   - "/administer-tugboat-crew/user-admin"
@@ -56,6 +56,5 @@ Tugboat's general User's permissions include:
 Tugboat users with Read-only permissions can:
 
 - View a list of all Previews, see build logs and visual diff screenshots.
-- Read-only users may create additional visual diff screenshots.
 
 These users have no access to anything else.

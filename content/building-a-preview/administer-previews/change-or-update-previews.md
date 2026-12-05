@@ -26,6 +26,8 @@ For more info on what happens in each build phase, take a look at
 
 ## Rebuild Previews
 
+{{% permission %}}User or higher{{% /permission %}}
+
 When you Rebuild a Preview (that was not built using a Base Preview), Tugboat:
 
 1. Pulls the latest code from git.
@@ -190,6 +192,8 @@ the update is complete.
 {{% /expand%}}
 
 ## Reset Previews
+
+{{% permission %}}User or higher{{% /permission %}}
 
 When a build, Rebuild, or Refresh completes, Tugboat takes a
 [snapshot of the Preview](../../preview-deep-dive/how-previews-work/#the-build-snapshot). To go back to that state, for
