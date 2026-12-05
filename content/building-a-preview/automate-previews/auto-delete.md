@@ -51,32 +51,39 @@ Press the {{% ui-text %}}Save Configuration{{% /ui-text %}} button to save your 
 You can have Tugboat delete new Previews a set number of days after they are created, whether or not they belong to an
 open pull request.
 
+{{% notice note %}} This setting applies only to Previews that are created or cloned after you save it. Existing
+Previews, including ones you rebuild or refresh, aren't affected. To give an existing Preview an expiration date,
+[set one with the CLI](#set-an-expiration-date-on-a-preview-with-the-cli). {{% /notice %}}
+
+![Screenshot highlights the date that a preview will be deleted.](/_images/preview-deletes-after-date.png)
+
+Only repository admins can change this setting. Other users can see the field, but can't edit it.
+
 To set the number of days:
 
 1. Go to username -> [My Projects](https://dashboard.tugboatqa.com/projects) at the upper-right of the Tugboat screen.
 2. Select the project that contains the repository.
 3. Click into {{% ui-text %}}Settings{{% /ui-text %}} for the repository.
-4. In the {{% ui-text %}}Preview expiration{{% /ui-text %}} field, enter the number of days after which Tugboat deletes
-   a new Preview.
+4. In the {{% ui-text %}}Preview expiration{{% /ui-text %}} field, enter a whole number of days from `1` to `1825` (5
+   years). Tugboat deletes each new Preview that many days after it's created. The default, `0`, turns the setting off.
+
+   ![Screenshot shows the Preview expiration repository setting with a field to enter the number of days after which Tugboat should automatically delete a new preview. The setting does not apply to base previews.](/_images/delete-previews-after-x-days.png)
+
 5. Press the {{% ui-text %}}Save Configuration{{% /ui-text %}} button to save your changes.
 
-Keep these details in mind:
+To turn the setting off, set it back to `0`. Previews that already have an expiration date keep it.
+[Remove it with the CLI](#remove-an-expiration-date-from-a-preview-with-the-cli).
 
-- The default is `0`, which turns this setting off. Repositories keep their current behavior until you change it.
-- The value must be a whole number from `0` to `1825` (5 years).
-- Only repository admins can change this setting. Other users see the field, but cannot edit it.
-- The setting applies only to Previews that are created or cloned after you save it. Each new Preview is set to expire
-  that many days after it is created. Existing Previews, including ones you rebuild or refresh, are not affected. To
-  give an existing Preview an expiration date, [set one with the CLI](#set-an-expiration-date-on-a-preview).
-- Setting it back to `0` does not remove expiration dates that Previews already have.
-  [Remove them with the CLI](#remove-an-expiration-date-from-a-preview).
-- Tugboat does not give [Base Previews](/building-a-preview/work-with-base-previews/set-a-base-preview/) an expiration
-  date. When you set a Preview as a Base Preview, Tugboat clears its expiration date.
-- If you set an `expires` date when you create or clone a Preview with the CLI, Tugboat uses that date instead of the
-  repository setting.
-- Tugboat does not delete a [locked Preview](/building-a-preview/administer-previews/lock-previews/) until you unlock
-  it. To keep a Preview past its expiration date, lock it. If the date has already passed, Tugboat deletes the Preview
-  within about 10 minutes of unlocking it.
+### Exceptions
+
+- **Base Previews:** Tugboat doesn't give
+  [Base Previews](/building-a-preview/work-with-base-previews/set-a-base-preview/) an expiration date. When you set a
+  Preview as a Base Preview, Tugboat clears its expiration date.
+- **Previews with their own date:** If you set an `expires` date when you create or clone a Preview with the CLI,
+  Tugboat uses that date instead of the repository setting.
+- **Locked Previews:** Tugboat doesn't delete a [locked Preview](/building-a-preview/administer-previews/lock-previews/)
+  until you unlock it. To keep a Preview past its expiration date, lock it. If the date has already passed, Tugboat
+  deletes the Preview within about 10 minutes of unlocking it.
 
 ### Set the number of days with the CLI
 
