@@ -24,6 +24,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # On a push, paths-filter compares against the previous commit on main. Fetch the full history so that commit is
+          # already here: otherwise paths-filter fetches it without credentials, which fails in the private copy of this
+          # repo, TugboatQA/docs-private.
+          fetch-depth: 0
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
         with:
