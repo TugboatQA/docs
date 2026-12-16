@@ -70,8 +70,9 @@ it regenerates.
 
 While Tugboat generates a report, you'll see {{% ui-text %}}Queued{{% /ui-text %}} and then
 {{% ui-text %}}Generating{{% /ui-text %}} next to it. If Tugboat can't generate a report, the report shows the error
-message and a {{% ui-text %}}Regenerate{{% /ui-text %}} button. An approved report that has an error also shows
-{{% ui-text %}}Approved{{% /ui-text %}} and a {{% ui-text %}}Reject{{% /ui-text %}} button.
+message and a {{% ui-text %}}Regenerate{{% /ui-text %}} button. If at least one other report has a pass or fail result
+from its thresholds, an approved report that has an error also shows {{% ui-text %}}Approved{{% /ui-text %}} and a
+{{% ui-text %}}Reject{{% /ui-text %}} button.
 
 If the reports don't have thresholds, a banner above the reports shows how many failed to generate. To regenerate them
 all, click {{% ui-text %}}Regenerate errored{{% /ui-text %}} in the banner. If the reports have thresholds, use the

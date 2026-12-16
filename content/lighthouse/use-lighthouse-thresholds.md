@@ -251,9 +251,9 @@ scores, so it fails unless it's approved.
 | :----------------------------------------- | :------------------ | :------------ |
 | Meets its thresholds, within its tolerance | Pass                | Passed        |
 | Approved, even if it has an error          | Pass                | Passed        |
-| Has no thresholds                          | Pass                | All           |
+| Has no thresholds, and has no error        | Pass                | All           |
 | Doesn't meet its thresholds                | Fail                | Failed        |
-| Rejected                                   | Fail                | Failed        |
+| Rejected, and has no error                 | Fail                | Failed        |
 | Has an error, and isn't approved           | Fail                | Error         |
 
 The {{% ui-text %}}All{{% /ui-text %}} tab shows every report.
@@ -294,7 +294,9 @@ tabs, with the number of reports on each. The {{% ui-text %}}Failed{{% /ui-text 
 
 ![Screenshot of a failed Lighthouse report showing the target for each category and the Approve button](/_images/lighthouse-thresholds-failed.png)
 
-An {{% ui-text %}}Error{{% /ui-text %}} tab also appears when a report has an error and isn't approved.
+An {{% ui-text %}}Error{{% /ui-text %}} tab also appears when a report has an error and isn't approved. The tabs appear
+only when Tugboat generates at least one report that has thresholds. Otherwise, a banner above the reports shows how
+many failed to generate.
 
 ![Screenshot of the Error tab showing a Lighthouse report that has an error](/_images/lighthouse-error.png)
 
@@ -320,7 +322,8 @@ Approving or rejecting a report overrides its threshold result, in the Tugboat D
 
 ![Screenshot of a failed Lighthouse report showing the target for each category and the Approve button highlighted](/_images/lighthouse-approve-ui.png)
 
-To approve a report with the CLI, set `approved` to `true`:
+To approve a report with the CLI, set `approved` to `true`. Use the CLI to approve a report that has an error, because
+the Dashboard doesn't show an {{% ui-text %}}Approve{{% /ui-text %}} button for it:
 
 ```sh
 tugboat update [lighthouse_id] approved=true
