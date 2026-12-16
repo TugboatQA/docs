@@ -19,15 +19,17 @@ tolerance of a few points lets those small variations pass, and still fails a re
 
 You may want to do a few things with Lighthouse thresholds:
 
-- [Compare reports to the Base Preview](#compare-reports-to-the-base-preview)
+- [Compare Lighthouse reports to the Base Preview](#compare-lighthouse-reports-to-the-base-preview)
 - [Set thresholds in `config.yml`](#set-thresholds-in-configyml)
 - [Set thresholds with the CLI](#set-thresholds-with-the-cli)
+- [Why a Lighthouse report passes or fails](#why-a-lighthouse-report-passes-or-fails)
 - [View pass/fail results in a linked git repository](#view-passfail-results-in-a-linked-git-repository)
 - [View pass/fail results in the Tugboat Dashboard](#view-passfail-results-in-the-tugboat-dashboard)
 - [Approve or reject Lighthouse reports](#approve-or-reject-lighthouse-reports)
-- [Regenerate reports by status](#regenerate-reports-by-status)
+- [Regenerate Lighthouse reports by status](#regenerate-lighthouse-reports-by-status)
+- [Regenerate a single Lighthouse report](#regenerate-a-single-lighthouse-report)
 
-## Compare reports to the Base Preview
+## Compare Lighthouse reports to the Base Preview
 
 When a Preview is built from a [Base Preview](/building-a-preview/work-with-base-previews/), Tugboat uses the scores of
 the matching report in the Base Preview as the thresholds for each report that doesn't have thresholds in your
@@ -45,8 +47,8 @@ block applies to every URL of the Service. A `threshold` in the `lighthouse` blo
 [URL](/reference/tugboat-configuration/#urls) applies to that URL.
 
 A threshold is a score from 0 to 100, or `base` to use the score of the matching report in the Base Preview, as
-described in [Compare reports to the Base Preview](#compare-reports-to-the-base-preview). The categories are
-`performance`, `accessibility`, `best-practices`, and `seo`.
+described in [Compare Lighthouse reports to the Base Preview](#compare-lighthouse-reports-to-the-base-preview). The
+categories are `performance`, `accessibility`, `best-practices`, and `seo`.
 
 To use the same threshold for every category, set `threshold` to a number:
 
@@ -180,8 +182,8 @@ does, Tugboat sets the reports generated from the `urls` in your `config.yml` ba
 Preview, with a tolerance of zero. {{% /notice %}}
 
 By default, Tugboat compares a report you create with the CLI to the matching report in the Base Preview, as described
-in [Compare reports to the Base Preview](#compare-reports-to-the-base-preview). To create a report with the default
-comparison, where `[service_id]` is the ID of a Service:
+in [Compare Lighthouse reports to the Base Preview](#compare-lighthouse-reports-to-the-base-preview). To create a report
+with the default comparison, where `[service_id]` is the ID of a Service:
 
 ```sh
 tugboat create lighthouse [service_id]
@@ -235,22 +237,38 @@ For a report without a base report, such as one with a fixed `threshold`, use `-
 tugboat ls [lighthouse_id] --json
 ```
 
+## Why a Lighthouse report passes or fails
+
+A Lighthouse report passes or fails based on its thresholds, unless someone approves or rejects it. If you don't set
+thresholds in your `config.yml` or with the CLI, Tugboat
+[compares the report to the Base Preview](#compare-lighthouse-reports-to-the-base-preview). If the Preview wasn't built
+from a Base Preview either, the report has no thresholds.
+
+A report has an error when Tugboat can't generate it, for example when it times out. A report that has an error has no
+scores, so it fails unless it's approved.
+
+| Report                                     | Pull request status | Dashboard tab |
+| :----------------------------------------- | :------------------ | :------------ |
+| Meets its thresholds, within its tolerance | Pass                | Passed        |
+| Approved, even if it has an error          | Pass                | Passed        |
+| Has no thresholds                          | Pass                | All           |
+| Doesn't meet its thresholds                | Fail                | Failed        |
+| Rejected                                   | Fail                | Failed        |
+| Has an error, and isn't approved           | Fail                | Error         |
+
+The {{% ui-text %}}All{{% /ui-text %}} tab shows every report.
+
 ## View pass/fail results in a linked git repository
 
 When the {{% ui-text %}}Set Pull Request status{{% /ui-text %}} setting is on for the
 [git provider](/setting-up-tugboat/connect-with-your-provider/), Tugboat reports a `Tugboat - Lighthouse Reports` status
-on pull requests and merge requests. The status shows as a "Pass" when every report in the Preview meets one of these
-conditions:
+on pull requests and merge requests:
 
-- The report meets its thresholds, within its tolerance.
-- The report has no thresholds.
-- You approved the report.
-
-The status shows as a "Fail" when any report doesn't meet its thresholds and isn't approved, when you reject it, or when
-Tugboat can't generate it. The status shows as running until every report in the Preview finishes, so a report that
-fails early doesn't change the status while other reports are still queued or running. When all reports finish, Tugboat
-reports the final Pass or Fail status. When you regenerate reports, the status returns to running until the new reports
-finish.
+- **Pass**: Every report in the Preview [passes](#why-a-lighthouse-report-passes-or-fails).
+- **Fail**: At least one report fails.
+- **Running**: Tugboat is generating reports. The status stays running until every report in the Preview finishes, so a
+  report that fails early doesn't change the status while other reports are still queued or running. When you regenerate
+  reports, the status returns to running until the new reports finish.
 
 ![Screenshot of GitHub status showing a red X on Tugboat - Lighthouse Reports](/_images/lighthouse-thresholds-failed-github.png)
 
@@ -259,20 +277,9 @@ then {{% ui-text %}}View details{{% /ui-text %}}.
 
 ## View pass/fail results in the Tugboat Dashboard
 
-To view the results, [view the Lighthouse reports](../view-lighthouse-reports/) for a Preview or a Service. When a
-report has thresholds, the reports for each Service show these tabs, with the number of reports in each:
-
-- {{% ui-text %}}Failed{{% /ui-text %}}: Reports that don't meet their thresholds, and rejected reports. This tab is
-  selected by default.
-- {{% ui-text %}}Passed{{% /ui-text %}}: Reports that meet their thresholds, and approved reports.
-- {{% ui-text %}}All{{% /ui-text %}}: All reports.
-- {{% ui-text %}}Error{{% /ui-text %}}: Reports that Tugboat couldn't generate. This tab appears only when at least one
-  report has an error.
-
-![Screenshot of the Error tab showing a Lighthouse report that Tugboat couldn't generate](/_images/lighthouse-error.png)
-
-Each score graph shows a target, which is the threshold minus the tolerance. To see how Tugboat calculated a target,
-hover over {{% ui-text %}}Target{{% /ui-text %}}. The tooltip shows:
+To view the results, [view the Lighthouse reports](../view-lighthouse-reports/) for a Preview or a Service and select a
+tab to view the reports. Each score graph shows a target, which is the threshold minus the tolerance. To see how Tugboat
+calculated a target, hover over {{% ui-text %}}Target{{% /ui-text %}}. The tooltip shows:
 
 - The threshold, and whether it's the base report score or a fixed score
 - The tolerance, if it isn't zero
@@ -281,43 +288,92 @@ hover over {{% ui-text %}}Target{{% /ui-text %}}. The tooltip shows:
 For example: "Base report score: 92. Tolerance: 5. Target: 87."
 
 Each report also shows a status message, for example "Report meets all thresholds" or "Report does not meet the required
-goal for performance."
+goal for performance." When a report has thresholds, the reports for each Service appear on the
+{{% ui-text %}}Failed{{% /ui-text %}}, {{% ui-text %}}Passed{{% /ui-text %}}, and {{% ui-text %}}All{{% /ui-text %}}
+tabs, with the number of reports on each. The {{% ui-text %}}Failed{{% /ui-text %}} tab is selected by default.
 
 ![Screenshot of a failed Lighthouse report showing the target for each category and the Approve button](/_images/lighthouse-thresholds-failed.png)
+
+An {{% ui-text %}}Error{{% /ui-text %}} tab also appears when a report has an error and isn't approved.
+
+![Screenshot of the Error tab showing a Lighthouse report that has an error](/_images/lighthouse-error.png)
+
+To see which tab a report appears on, see
+[Why a Lighthouse report passes or fails](#why-a-lighthouse-report-passes-or-fails).
 
 ## Approve or reject Lighthouse reports
 
 Approving or rejecting a report overrides its threshold result, in the Tugboat Dashboard and in the git provider status.
-The approval or rejection lasts until the report regenerates. Regenerating a report, or building, rebuilding, or
-refreshing the Preview, clears it.
 
-### To approve or reject a Lighthouse report:
+- **Regenerating a report** clears a rejection, but not an approval. An approved report stays approved even if the new
+  report has an error.
+- **Rebuilding or refreshing the Preview** clears both, because Tugboat creates new reports.
+
+### Approve a Lighthouse report
 
 {{% permission %}}User or higher{{% /permission %}}
 
-1. [View the Lighthouse reports](../view-lighthouse-reports/) and expand the report.
-2. Click the {{% ui-text %}}Approve{{% /ui-text %}} button on a failed or rejected report, or the
-   {{% ui-text %}}Reject{{% /ui-text %}} button on a passed or approved report.
+1. [View the Lighthouse reports](../view-lighthouse-reports/).
+2. Select the {{% ui-text %}}Failed{{% /ui-text %}} tab.
+3. If the report is collapsed, select {{% ui-text %}}Details{{% /ui-text %}} to expand it.
+4. On a failed or rejected report, select {{% ui-text %}}Approve{{% /ui-text %}}.
 
-You can also approve or reject a report with the CLI:
+![Screenshot of a failed Lighthouse report showing the target for each category and the Approve button highlighted](/_images/lighthouse-approve-ui.png)
+
+To approve a report with the CLI, set `approved` to `true`:
 
 ```sh
 tugboat update [lighthouse_id] approved=true
-tugboat update [lighthouse_id] approved=false
 ```
 
-## Regenerate reports by status
+### Reject a Lighthouse report
 
 {{% permission %}}User or higher{{% /permission %}}
 
-Each tab has a button that regenerates only the reports in that tab, for example {{% ui-text %}}Regenerate All [Service]
-Failed Reports{{% /ui-text %}} or {{% ui-text %}}Regenerate All [Service] Passing Reports{{% /ui-text %}}. On a Service
-page, use the {{% ui-text %}}Regenerate All{{% /ui-text %}} button for the {{% ui-text %}}All{{% /ui-text %}} tab.
-Tugboat asks you to confirm before it regenerates.
+1. [View the Lighthouse reports](../view-lighthouse-reports/).
+2. Select the {{% ui-text %}}Passed{{% /ui-text %}} tab.
+3. If you don't see the {{% ui-text %}}Reject{{% /ui-text %}} button, select {{% ui-text %}}Details{{% /ui-text %}} to
+   expand the report.
+4. On a passed or approved report, select {{% ui-text %}}Reject{{% /ui-text %}}.
+
+![Screenshot of a passed Lighthouse report showing the target for each category and the Reject button highlighted](/_images/lighthouse-reject-ui.png)
+
+To reject a report with the CLI, set `approved` to `false`:
+
+```sh
+tugboat update [lighthouse_id] approved=false
+```
+
+## Regenerate Lighthouse reports by status
+
+{{% permission %}}User or higher{{% /permission %}}
+
+Each tab has a button that regenerates only the reports in that tab, for example {{% ui-text %}}Regenerate All
+_[Service]_ Failed Reports{{% /ui-text %}} or {{% ui-text %}}Regenerate All _[Service]_ Passing Reports{{% /ui-text %}}.
+On a Service page, use the {{% ui-text %}}Regenerate All{{% /ui-text %}} button for the
+{{% ui-text %}}All{{% /ui-text %}} tab. Tugboat asks you to confirm before it regenerates.
+
+![Screenshot of a failed Lighthouse report showing the target for each category and the Regenerate All webserver Failed Reports button highlighted](/_images/lighthouse-regenerate-all-ui.png)
 
 To regenerate by status with the CLI, pass the ID of a Service or Preview and set `status` to `passed`, `failed`,
 `errored`, `approved`, or `rejected`:
 
 ```sh
 tugboat rebuild lighthouse [service_id] status=failed
+```
+
+## Regenerate a single Lighthouse report
+
+{{% permission %}}User or higher{{% /permission %}}
+
+To regenerate a single Lighthouse report, select its {{% ui-text %}}Regenerate{{% /ui-text %}} button. Each report
+covers one URL on one screen, so a URL with Desktop and Mobile reports has two reports to regenerate. For the full
+steps, see [To regenerate a single report](../view-lighthouse-reports/#to-regenerate-a-single-report).
+
+![Screenshot of a failed Lighthouse report showing the target for each category and the Regenerate button highlighted](/_images/lighthouse-regenerate-one-ui.png)
+
+To regenerate a single report with the CLI, pass its ID:
+
+```sh
+tugboat rebuild lighthouse [lighthouse_id]
 ```

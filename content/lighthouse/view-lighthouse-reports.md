@@ -70,10 +70,13 @@ it regenerates.
 
 While Tugboat generates a report, you'll see {{% ui-text %}}Queued{{% /ui-text %}} and then
 {{% ui-text %}}Generating{{% /ui-text %}} next to it. If Tugboat can't generate a report, the report shows the error
-message and a {{% ui-text %}}Regenerate{{% /ui-text %}} button. If the reports don't have thresholds, a banner above the
-reports shows how many failed to generate. To regenerate them all, click {{% ui-text %}}Regenerate
-errored{{% /ui-text %}} in the banner. If the reports have thresholds, use the {{% ui-text %}}Error{{% /ui-text %}} tab
-instead. See: [Regenerate reports by status](../use-lighthouse-thresholds/#regenerate-reports-by-status).
+message and a {{% ui-text %}}Regenerate{{% /ui-text %}} button. An approved report that has an error also shows
+{{% ui-text %}}Approved{{% /ui-text %}} and a {{% ui-text %}}Reject{{% /ui-text %}} button.
+
+If the reports don't have thresholds, a banner above the reports shows how many failed to generate. To regenerate them
+all, click {{% ui-text %}}Regenerate errored{{% /ui-text %}} in the banner. If the reports have thresholds, use the
+{{% ui-text %}}Error{{% /ui-text %}} tab instead. See:
+[Regenerate Lighthouse reports by status](../use-lighthouse-thresholds/#regenerate-lighthouse-reports-by-status).
 
 {{% notice info %}} While the Preview is building, you'll see: "Unavailable while preview is building" in the Lighthouse
 Reports pane. After the Preview build has completed, the Lighthouse reports will generate. {{% /notice %}}
