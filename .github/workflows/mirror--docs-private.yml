@@ -27,9 +27,9 @@ jobs:
     if: github.repository == 'TugboatQA/docs' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: docs-private-mirror
-      deployment: false
+    # Creates a deployment, so GitHub checks the branch rule before the job can read the secret. GitHub does not document
+    # whether it checks the rule for a job with deployment: false.
+    environment: docs-private-mirror
     permissions:
       contents: read
 
