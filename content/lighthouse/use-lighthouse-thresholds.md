@@ -256,7 +256,8 @@ scores, so it fails unless it's approved.
 | Rejected, and has no error                 | Fail                | Failed        |
 | Has an error, and isn't approved           | Fail                | Error         |
 
-The {{% ui-text %}}All{{% /ui-text %}} tab shows every report.
+The {{% ui-text %}}All{{% /ui-text %}} tab shows every report. If no report has thresholds, the Dashboard doesn't show
+tabs.
 
 ## View pass/fail results in a linked git repository
 
@@ -278,8 +279,9 @@ then {{% ui-text %}}View details{{% /ui-text %}}.
 ## View pass/fail results in the Tugboat Dashboard
 
 To view the results, [view the Lighthouse reports](../view-lighthouse-reports/) for a Preview or a Service and select a
-tab to view the reports. Each score graph shows a target, which is the threshold minus the tolerance. To see how Tugboat
-calculated a target, hover over {{% ui-text %}}Target{{% /ui-text %}}. The tooltip shows:
+tab to view the reports. For each category that has a threshold, the score graph shows a target, which is the threshold
+minus the tolerance. To see how Tugboat calculated a target, hover over {{% ui-text %}}Target{{% /ui-text %}}. The
+tooltip shows:
 
 - The threshold, and whether it's the base report score or a fixed score
 - The tolerance, if it isn't zero
@@ -287,16 +289,17 @@ calculated a target, hover over {{% ui-text %}}Target{{% /ui-text %}}. The toolt
 
 For example: "Base report score: 92. Tolerance: 5. Target: 87."
 
-Each report also shows a status message, for example "Report meets all thresholds" or "Report does not meet the required
-goal for performance." When a report has thresholds, the reports for each Service appear on the
-{{% ui-text %}}Failed{{% /ui-text %}}, {{% ui-text %}}Passed{{% /ui-text %}}, and {{% ui-text %}}All{{% /ui-text %}}
-tabs, with the number of reports on each. The {{% ui-text %}}Failed{{% /ui-text %}} tab is selected by default.
+For a report that has thresholds, the details also show a status message, for example "Report meets all thresholds" or
+"Report does not meet the required goal for performance." When a report has thresholds, the reports for each Service
+appear on the {{% ui-text %}}Failed{{% /ui-text %}}, {{% ui-text %}}Passed{{% /ui-text %}}, and
+{{% ui-text %}}All{{% /ui-text %}} tabs, with the number of reports on each. The {{% ui-text %}}Failed{{% /ui-text %}}
+tab is selected by default.
 
 ![Screenshot of a failed Lighthouse report showing the target for each category and the Approve button](/_images/lighthouse-thresholds-failed.png)
 
 An {{% ui-text %}}Error{{% /ui-text %}} tab also appears when a report has an error and isn't approved. The tabs appear
-only when Tugboat generates at least one report that has thresholds. Otherwise, a banner above the reports shows how
-many failed to generate.
+only when Tugboat generates at least one report that has thresholds. If there are no tabs, a banner above the reports
+shows how many failed to generate, if any.
 
 ![Screenshot of the Error tab showing a Lighthouse report that has an error](/_images/lighthouse-error.png)
 
