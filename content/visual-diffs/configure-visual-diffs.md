@@ -246,7 +246,7 @@ services:
         visualdiff:
           threshold: 90
 
-      # Create a visualdiff of /about, but specify different similarity thresholds depending on the breakpoint
+      # Create a visualdiff of /about, but specify different similarity thresholds depending on the screen size
       - url: /about
         visualdiff:
           threshold:
