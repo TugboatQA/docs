@@ -80,11 +80,8 @@ Reports pane. After the Preview build has completed, the Lighthouse reports will
 
 {{%expand "Visual Walkthrough" %}}
 
-Click into a Preview that has finished building;
-
-![Click into Preview Dashboard](/_images/visual-diffs-click-into-preview.png)
-
-Scroll down past the Services, and you'll see the Lighthouse Reports pane;
+Click into a Preview that has finished building and scroll down past the Services, and you'll see the Lighthouse Reports
+pane.
 
 ![View Lighthouse Reports Pane](/_images/lighthouse-reports-pane.png)
 

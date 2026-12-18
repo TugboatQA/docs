@@ -153,12 +153,16 @@ By default, when you
 we use a Tugboat-authenticated user to pull those images. This authentication only applies to Docker Hub; Tugboat pulls
 from other registries anonymously.
 
-If you need to pull an image from a registry that requires specific authentication credentials, adding your Registry
-Authentication credentials to the repository settings will use those credentials for every image pull made from this
-repository, overriding Tugboat's default or anonymous user.
+If you need to pull an image from a registry that requires authentication, add your credentials to the repository
+settings. Tugboat uses them for image pulls from this repository instead of its default Docker Hub user or an anonymous
+pull. Tugboat sends each credential only to the registry in its `Server` field.
 
-{{% notice info %}} If you are setting credentials to authorize with Docker Hub, leave the `Server` field blank.
-{{% /notice %}}
+{{% notice info %}} If you're adding credentials for Docker Hub, leave the `Server` field blank. A blank `Server` field
+applies the credentials to Docker Hub images only. {{% /notice %}}
+
+For any other registry, enter the `Server` value exactly as the registry appears in the `image` value, including the
+port. A credential for `registry.example` doesn't match an image from `registry.example:443`, so Tugboat pulls that
+image without credentials, and the pull fails if the registry requires authentication.
 
 By managing these credentials on the repository-level, there's no need to specify credentials in your Tugboat
 `config.yml` file. Setting those credentials here automatically applies them
