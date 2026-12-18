@@ -7,6 +7,9 @@ weight = 2
 Because Tugboat uses Docker under the hood, every Service in your config file must use a
 [valid Docker image address](https://docs.docker.com/engine/reference/commandline/pull/).
 
+If the `image` value isn't a valid Docker image reference, the Preview fails to build with error `1056`,
+`Invalid Preview configuration`. For more information, see [Tugboat Error Codes](/reference/tugboat-error-codes/).
+
 Here's what you need to know about working with Service images in Tugboat:
 
 - [How to call a Service image from Docker Hub](#how-to-call-a-service-image-from-docker-hub)
@@ -59,6 +62,10 @@ list of all the version tags available for Tugboat's Apache HTTP Server image.
 For more on version tags, take a look at our
 [Docker image version tags primer](../../service-images/image-version-tags/).
 
+To pin an exact image, reference it by digest instead of a tag, for example `image: tugboatqa/httpd@sha256:<digest>`,
+where `<digest>` is the image's SHA-256 digest. Tugboat pulls that exact image and doesn't add the default `latest` tag.
+This works for images from any registry.
+
 ### How to use a Docker image from another registry
 
 If you want to use a Docker image from another registry, you'll need to specify the alternate registry, since Tugboat
@@ -70,3 +77,7 @@ For a full breakdown of how to pull from a different registry, check out Docker'
 An example of this in action at Tugboat might look like:
 
 `image: registry.example.com:5000/path-to-image/httpd:2.4`
+
+If the registry requires authentication,
+[add your credentials to the repository settings](/setting-up-tugboat/select-repo-settings/#authenticate-with-a-docker-registry),
+including the port in the `Server` field, for example `registry.example.com:5000`.
