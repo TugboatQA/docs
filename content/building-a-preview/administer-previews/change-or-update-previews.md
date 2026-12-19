@@ -12,10 +12,11 @@ Tugboat offers three ways to update an existing Preview: Rebuild, Refresh, and R
   commands. A Preview that was built from a Base Preview starts from the Base Preview's build snapshot and runs only the
   `build` commands. What a Rebuild does to the content changes made in a Preview depends on the Preview's
   [mode](../preview-modes/).
-- [Refresh](#refresh-previews) pulls in new databases and files. It is mainly used on Base Previews, and Tugboat runs it
-  for you when you
+- [Refresh](#refresh-previews) pulls in new databases and files. Tugboat pulls the latest code, then runs the config
+  file's `update` and `build` commands. Refresh is mainly used on Base Previews, and Tugboat runs it for you when you
   [refresh Base Previews automatically](/setting-up-tugboat/select-repo-settings/#refresh-base-previews-automatically).
-  Refresh is not available for most Previews.
+  It is not available for most Previews. If your Preview was built from a Base Preview, see
+  [Update a Preview that was built from a Base Preview](#update-a-preview-that-was-built-from-a-base-preview).
 - [Reset](#reset-previews) returns the Preview to its latest
   [build snapshot](../../preview-deep-dive/how-previews-work/#the-build-snapshot), which Tugboat takes at the end of
   each build, Rebuild, and Refresh. A Reset does not pull new code, and runs only the `start` commands from the config
@@ -123,13 +124,18 @@ the build is complete.
 
 ## Refresh Previews
 
+{{% permission %}}User or higher{{% /permission %}}
+
 The {{% ui-text %}}Actions{{% /ui-text %}} menu offers Refresh only for:
 
 - Base Previews
 - Previews in Development mode that were not built from a Base Preview
 
-A Preview in Review mode can be refreshed only with the Tugboat CLI or API and `force=true`, because a Refresh discards
-the content changes that [Review mode](../preview-modes/) keeps.
+If your Preview was built from a Base Preview,
+[refresh the Base Preview and then rebuild your Preview](#update-a-preview-that-was-built-from-a-base-preview) instead.
+
+A Preview in Review mode that was not built from a Base Preview can be refreshed only with the Tugboat CLI or API and
+`force=true`, because a Refresh discards the content changes that [Review mode](../preview-modes/) keeps.
 
 When you Refresh a Preview, Tugboat:
 
@@ -190,6 +196,38 @@ You'll see a yellow _refreshing_ status while Tugboat is running the update, whi
 the update is complete.
 
 {{% /expand%}}
+
+### Refresh a Preview with the CLI
+
+To refresh a Preview with the [Tugboat CLI](/tugboat-cli/use-the-cli/):
+
+```bash
+tugboat refresh [preview_id]
+```
+
+If the Preview is in Review mode, add `force=true`. This **discards the content changes** made in the Preview:
+
+```bash
+tugboat refresh [preview_id] force=true
+```
+
+### Update a Preview that was built from a Base Preview
+
+You can't refresh a Preview that was built from a Base Preview, unless it is a Base Preview itself. The
+{{% ui-text %}}Actions{{% /ui-text %}} menu doesn't offer Refresh, and the CLI and API return error `1038`
+(`Cannot refresh preview`), even with `force=true`.
+
+To get new databases and files into the Preview:
+
+1. [Refresh the Base Preview](../../work-with-base-previews/change-or-update/#manually-refresh-a-base-preview).
+2. [Rebuild the Preview](#to-rebuild-a-preview).
+
+If the Preview is in Review mode, a Rebuild from the {{% ui-text %}}Actions{{% /ui-text %}} menu doesn't pull in changes
+from the Base Preview. For step 2, use the CLI instead. This **discards the content changes** made in the Preview:
+
+```bash
+tugboat rebuild [preview_id] keepContainers=false force=true
+```
 
 ## Reset Previews
 
