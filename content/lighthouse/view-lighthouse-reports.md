@@ -21,7 +21,7 @@ can access Lighthouse reports from the **Dashboard** URL in the Tugboat comment.
 1. From a project page, select a preview title link to view its dashboard. Or, from the comment posted by Tugboat on a
    pull request, click the **Dashboard** link.
 2. Scroll down to the section labeled **Lighthouse Reports**.
-3. If you have defined thresholds for your reports, the report preview also shows tabs for
+3. If at least one report has thresholds, including scores from a Base Preview, you also see tabs for
    {{% ui-text %}}Failed{{% /ui-text %}}, {{% ui-text %}}Passed{{% /ui-text %}}, and {{% ui-text %}}All{{% /ui-text %}},
    with a number of reports for each. For more information, see:
    [Use Lighthouse Thresholds](use-lighthouse-thresholds.md).
@@ -70,10 +70,15 @@ it regenerates.
 
 While Tugboat generates a report, you'll see {{% ui-text %}}Queued{{% /ui-text %}} and then
 {{% ui-text %}}Generating{{% /ui-text %}} next to it. If Tugboat can't generate a report, the report shows the error
-message and a {{% ui-text %}}Regenerate{{% /ui-text %}} button. If the reports don't have thresholds, a banner above the
-reports shows how many failed to generate. To regenerate them all, click {{% ui-text %}}Regenerate
-errored{{% /ui-text %}} in the banner. If the reports have thresholds, use the {{% ui-text %}}Error{{% /ui-text %}} tab
-instead. See: [Regenerate reports by status](../use-lighthouse-thresholds/#regenerate-reports-by-status).
+message and a {{% ui-text %}}Regenerate{{% /ui-text %}} button. If at least one other report has a pass or fail result
+from its thresholds, an approved report that has an error also shows {{% ui-text %}}Approved{{% /ui-text %}} and a
+{{% ui-text %}}Reject{{% /ui-text %}} button.
+
+If the Dashboard shows tabs above the reports, use the {{% ui-text %}}Error{{% /ui-text %}} tab to regenerate the
+reports that failed to generate. See:
+[Regenerate Lighthouse reports by status](../use-lighthouse-thresholds/#regenerate-lighthouse-reports-by-status). If
+there are no tabs, a banner above the reports shows how many failed to generate. To regenerate them all, click
+{{% ui-text %}}Regenerate errored{{% /ui-text %}} in the banner.
 
 {{% notice info %}} While the Preview is building, you'll see: "Unavailable while preview is building" in the Lighthouse
 Reports pane. After the Preview build has completed, the Lighthouse reports will generate. {{% /notice %}}
