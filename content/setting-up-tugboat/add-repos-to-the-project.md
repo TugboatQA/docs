@@ -13,6 +13,11 @@ applicable, and click the radio button next to the repo you want to add.
 
 ![Select Provider and repo](../../_images/add-repos-to-project-select-repo.png)
 
+{{% notice info %}} The list shows only the repos where you have admin access at your git provider. On GitLab, you need
+the Maintainer or Owner role on the project, or on a group that contains it. Tugboat needs this access to add a deploy
+key and a webhook to the repo. A Tugboat project can hold several repos, so add each GitLab project you need as its own
+repo. {{% /notice %}}
+
 Alternately, if you're using a generic git server, select Git as the provider, and enter your Git URL.
 
 The Git URL must use one of the [accepted formats](/setting-up-tugboat/connect-with-your-provider/#generic-git-server).
