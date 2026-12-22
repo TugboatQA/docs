@@ -1,13 +1,13 @@
 ---
 title: "Use Visual Diff Thresholds"
 date: 2020-12-21T16:00:00-04:00
-lastmod: 2026-12-18T06:00:00-04:00
+lastmod: 2026-12-19T06:00:00-04:00
 weight: 5
 ---
 
-If you've defined a similarity threshold for visual diffs, Tugboat sets a "Pass" or "Fail" status on visual diffs where
-that threshold is defined. That status displays in the Tugboat Dashboard, and it reports to the linked git provider; for
-example, GitHub.
+If you've [defined a similarity threshold](../configure-visual-diffs/#set-thresholds-for-passfail) for visual diffs,
+Tugboat sets a "Pass" or "Fail" status on visual diffs where that threshold is defined. That status displays in the
+Tugboat Dashboard, and it reports to the linked git provider; for example, GitHub.
 
 You may want to do a few things with visual diff thresholds:
 
@@ -36,8 +36,9 @@ diffs — only that they've been created. {{% /notice %}}
 
 ### Failed results in a linked git repository
 
-If you define a similarity threshold and the visual diffs don't meet it, you'll see the visual diffs as a fail in the
-linked git repository. {{% ui-text %}}View details{{% /ui-text %}} to access the report in your Dashboard.
+If you [define a similarity threshold](../configure-visual-diffs/#set-thresholds-for-passfail) and the visual diffs
+don't meet it, you'll see the visual diffs as a fail in the linked git repository. {{% ui-text %}}View
+details{{% /ui-text %}} to access the report in your Dashboard.
 
 ![Screenshot of GitHub status showing a red X on Tugboat - Visual Diffs and the View details link](/_images/visual-diffs-fail-status-in-github.png)
 
@@ -49,8 +50,8 @@ results of the visual diffs — only that the process failed and needs to be deb
 
 To view the results, [view the visual diffs](../view-visual-diffs/) for a Preview, or
 [click {{% ui-text %}}View details{{% /ui-text %}} on the status check](#view-visual-diff-passfail-results-in-a-linked-git-repository)
-in the linked git repository. When you've set a threshold, each service shows these tabs, with the number of visual
-diffs in each:
+in the linked git repository. When you've [set a threshold](../configure-visual-diffs/#set-thresholds-for-passfail),
+each service shows these tabs, with the number of visual diffs in each:
 
 - {{% ui-text %}}Failed{{% /ui-text %}}: Visual diffs that don't meet the threshold, and rejected visual diffs. This tab
   is selected by default.
@@ -65,14 +66,15 @@ meets the threshold or you approved it, and pink when it doesn't meet the thresh
 and rejected visual diffs start expanded.
 
 The summary under the screen size says whether the visual diff meets the threshold, for example "At least 95% similar."
-or "Less than 95% similar." An expanded card also shows the {{% ui-text %}}Target{{% /ui-text %}}, which is the
-threshold.
+or "Less than 95% similar." Click {{% ui-text %}}Details{{% /ui-text %}} to expand a card and view the
+{{% ui-text %}}Target{{% /ui-text %}}, which is the threshold, and the **Before**, **Diff**, and **After** thumbnails.
 
 ## Approve or reject visual diffs
 
-Approving or rejecting a visual diff overrides its threshold result, in the Tugboat Dashboard and in the git provider
-status. You might want to do this to block or unblock merging the pull request. The approval or rejection lasts until
-the visual diff regenerates. Regenerating a visual diff, or building, rebuilding, or refreshing the Preview, clears it.
+Approving or rejecting a visual diff overrides its [threshold](../configure-visual-diffs/#set-thresholds-for-passfail)
+result, in the Tugboat Dashboard and in the git provider status. You might want to do this to block or unblock merging
+the pull request. The approval or rejection lasts until the visual diff regenerates. Regenerating a visual diff, or
+building, rebuilding, or refreshing the Preview, clears it.
 
 If you set **all** visual diffs to {{% ui-text %}}Approve{{% /ui-text %}}, the visual diff status in the linked git
 repository will change to a "Pass". This will unblock merging a pull request. You might want to do this if all of the
@@ -89,16 +91,17 @@ want to do this if you spot a change in a visual diff that represents a bug or r
 
 1. [View the visual diffs](../view-visual-diffs/), and expand the card for the screen size where you want to change the
    Pass/Fail status.
-2. Click the {{% ui-text %}}Approve{{% /ui-text %}} or {{% ui-text %}}Reject{{% /ui-text %}} button. The full-size view
-   has the same options.
+2. Click the {{% ui-text %}}Approve{{% /ui-text %}} or {{% ui-text %}}Reject{{% /ui-text %}} button. Or, click
+   {{% ui-text %}}Full size{{% /ui-text %}} to go to the
+   [Full Size page](../view-visual-diffs/#view-a-single-visual-diff), which has the same buttons.
 
 ![Screenshot of failed visual diff results with Approve button highlighted](/_images/visual-diffs-manually-approve.png)
 
 The card status changes to {{% ui-text %}}Approved{{% /ui-text %}} or {{% ui-text %}}Rejected{{% /ui-text %}}, and the
-summary says who changed it and when, for example "Manually approved by Jane Doe 2 minutes ago." On the full-size view,
-you'll see a message saying: "This Visual Diff has been approved" or "This Visual Diff has been rejected".
+summary says who changed it and when, for example "Manually approved by Jane Doe 2 minutes ago." The top of the Full
+Size page shows the same status and summary.
 
-![Screenshot of approved visual diff summary report card with Manually approved by status message highlighted](/_images/visual-diffs-manually-approved-message.png)
+![Screenshot of approved visual diff card with Manually approved by status message highlighted](/_images/visual-diffs-manually-approved-message.png)
 
 ## Regenerate visual diffs by status
 

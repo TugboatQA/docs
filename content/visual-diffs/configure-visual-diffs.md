@@ -23,7 +23,7 @@ project.{{% /notice %}}
 - [Specify screenshot and visualdiff settings explicitly](#specify-screenshot-and-visualdiff-settings-explicitly)
 - [Leave elements out of screenshots](#leave-elements-out-of-screenshots)
 - [Turn off visual diffs](#turn-off-visual-diffs)
-- [Set thresholds for pass/fail](#set-thresholds-for-pass-fail)
+- [Set thresholds for pass/fail](#set-thresholds-for-passfail)
 
 ## Simple visualdiff configuration
 
