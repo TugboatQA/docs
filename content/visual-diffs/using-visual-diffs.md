@@ -7,7 +7,8 @@ weight: 4
 When a Preview is built from a [Base Preview](/building-a-preview/work-with-base-previews/set-a-base-preview/), Tugboat
 can generate Visual Diff images to highlight any changes between the Base Preview and the new Preview.
 
-![Visual Diff Example](/_images/visualdiff.png)
+![A visual diff with a summary report, buttons to approve or regenerate, and 3 tabs to view a side by side comparison, scrubber, or details of the visual diff.](/_images/visual-diffs-side-by-side.png)
+_Side by side view of a visual diff_
 
 ## How are Visual Diffs calculated?
 
@@ -28,8 +29,6 @@ Tugboat generates Visual Diffs for three screen sizes, using the following dimen
 
 These are minimum dimensions; if the content of a page overflows these dimensions, the screenshot expands to fit the
 content.
-
-![Example Visual Diff with page contents moved down](/_images/visual-diffs-page-contents-moved-down.png)
 
 As a result of the way Visual Diffs are calculated, though, when you move something at the top of the page that bumps
 content down, the whole page may show up as changed. This is because all of the pixels on the pixel-by-pixel calculation

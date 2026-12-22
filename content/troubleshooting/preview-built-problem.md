@@ -173,7 +173,7 @@ and feel free to reach out at [Help and Support](/support/) if you can't figure 
 
 ## Troubleshooting Visual Diffs
 
-- [Visual diffs aren't displaying, or aren't displaying as I expect](#visual-diffs-aren-t-displaying-or-aren-t-displaying-as-i-expect)
+- [Visual diffs aren't displaying, or aren't displaying as I expect](#visual-diffs-arent-displaying-or-arent-displaying-as-i-expect)
 - [URL not found](#url-not-found)
 - [There was a problem generating Visual Diffs for this Preview.](#there-was-a-problem-generating-visual-diffs-for-this-preview)
 
@@ -218,13 +218,12 @@ happy to take a look!
 
 ### URL not found
 
-If the URL you use when [configuring your visual diffs](/visual-diffs/using-visual-diffs/#how-to-configure-visual-diffs)
-doesn't match a _relative URL_ in your site, you may see visual diff panes generate, but with "Not Found" message inside
-the images. If this happens, [edit your config file](/setting-up-tugboat/create-a-tugboat-config-file/) to specify the
-_relative URLs_ of the pages you want to diff, and then
+If the URL you use when
+[configuring your visual diffs](/visual-diffs/configure-visual-diffs/#how-to-configure-visual-diffs) doesn't match a
+_relative URL_ in your site, you may see cards for that URL with a "Not Found" message in the images. If this happens,
+[edit your config file](/setting-up-tugboat/create-a-tugboat-config-file/) to specify the _relative URLs_ of the pages
+you want to diff, and then
 [Rebuild](/building-a-preview/administer-previews/change-or-update-previews/#rebuild-previews) the Preview.
-
-![URL Not Found in Visual Diff](/_images/visual-diffs-url-not-found.png)
 
 ### There was a problem generating Visual Diffs for this preview.
 
