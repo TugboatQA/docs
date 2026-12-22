@@ -94,7 +94,7 @@ Shows the **After** image with the **Before** image over it, split by a scrubber
 or press the left or right arrow keys. Screenshots wider than your browser window scale down to fit, and narrower
 screenshots stay their size and are centered.
 
-![An interactive slider shows how a button color has changed in the before and after screenshots](/_images/visual-diffs-scrubber.png)
+![The Scrubber tab, with a divider between the Before and After screenshots. Before has a light blue background with black text, and After has a dark teal background with white text.](/_images/visual-diffs-scrubber.png)
 _Scrubber view of a visual diff_
 
 #### Details
