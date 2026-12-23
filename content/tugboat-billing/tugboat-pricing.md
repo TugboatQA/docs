@@ -19,8 +19,7 @@ When you [Create a New Project](/setting-up-tugboat/create-a-new-project/) in Tu
 your [Preview storage](#calculating-project-storage-for-tugboat-billing) and
 [build performance](/building-a-preview/preview-deep-dive/optimize-preview-builds/) needs. You can then
 [link as many external repositories](/setting-up-tugboat/add-repos-to-the-project/) as you'd like to that project, and
-[add as many users](/administer-tugboat-crew/user-admin/#add-a-user-to-a-project) as you'd like, all under the same
-plan.
+[add as many users](/manage-users/add-a-user/#to-add-a-user-to-a-project) as you'd like, all under the same plan.
 
 If you later find your project doesn't have enough storage, or your Preview build performance isn't what you need it to
 be, you can always [change your Tugboat project's performance tier](../change-tugboat-plan/) - without affecting your

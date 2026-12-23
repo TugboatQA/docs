@@ -7,8 +7,8 @@ weight: 2
 
 - [A Preview says it is "ready", but shows a blank page](#a-preview-says-it-is-ready-but-shows-a-blank-page)
 - [A Preview is pulling the wrong Docker image](#a-preview-is-pulling-the-wrong-docker-image)
-- [Using Base Previews: unexpected Preview build results](#using-base-previews-unexpected-preview-build-results)
-- [Something in my Preview isn't right](#something-in-my-preview-isn-t-right)
+- [Using Base Previews: unexpected Preview build results](#using-base-previews---unexpected-preview-build-results)
+- [Something in my Preview isn't right](#something-in-my-preview-isnt-right)
 - [Troubleshooting Visual Diffs](#troubleshooting-visual-diffs)
 
 ## A Preview says it is "ready", but shows a blank page
@@ -32,7 +32,7 @@ To troubleshoot where this might have gone wrong:
 Have you updated the Docker image you want your Preview to use, but it still appears to be pulling the old image? There
 are a couple of things that could be in play here:
 
-1. [Verify what version of the image you're calling](#verify-what-version-of-the-image-you-re-calling)
+1. [Verify what version of the image you're calling](#verify-what-version-of-the-image-youre-calling)
 2. [Not all Preview Actions call the Docker image again](#rebuild-the-preview-from-scratch)
 
 ### Verify what version of the image you're calling
@@ -75,7 +75,7 @@ new Docker image. {{% /notice %}}
 
 When you're using Base Previews, you may experience a few different types of unexpected build results:
 
-- [A Preview that I didn't expect has built](#a-preview-that-i-didn-t-expect-has-built)
+- [A Preview that I didn't expect has built](#a-preview-that-i-didnt-expect-has-built)
 - [A Preview I expected to build is missing](#a-preview-that-i-expected-to-build-is-missing)
 
 ### A Preview that I didn't expect has built
@@ -107,7 +107,7 @@ If you expected to see a Preview build that you don't see, there are a few diffe
 #### Automatically building Previews from Pull Requests
 
 In the Preview Won't Build section, we cover
-[Previews are not building automatically](../preview-built-problem/#previews-are-not-building-automatically); this same
+[Previews are not building automatically](../preview-wont-build/#previews-are-not-building-automatically); this same
 thing applies when you're using Base Previews. Go into [Repository Settings](/setting-up-tugboat/select-repo-settings/)
 and make sure the repository you're building Previews from is set up to {{% ui-text %}}Build Pull Requests
 Automatically{{% /ui-text %}}.
