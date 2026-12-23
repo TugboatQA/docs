@@ -264,8 +264,9 @@ scores, so it fails unless it's approved.
 | Rejected, and has no error                 | Fail                | Failed        |
 | Has an error, and isn't approved           | Fail                | Error         |
 
-The {{% ui-text %}}All{{% /ui-text %}} tab shows every report. If no report has thresholds, the Dashboard doesn't show
-tabs.
+The {{% ui-text %}}All{{% /ui-text %}} tab shows every report. The Dashboard shows tabs only when at least one report
+has a pass or fail result from its thresholds. If there are no tabs, a banner above the reports shows how many failed to
+generate, if any.
 
 ## View pass/fail results in a linked git repository
 
@@ -298,21 +299,16 @@ tooltip shows:
 For example: "Base report score: 92. Tolerance: 5. Target: 87."
 
 For a report that has thresholds, the details also show a status message, for example "Report meets all thresholds" or
-"Report does not meet the required goal for performance." When a report has thresholds, the reports for each Service
-appear on the {{% ui-text %}}Failed{{% /ui-text %}}, {{% ui-text %}}Passed{{% /ui-text %}}, and
-{{% ui-text %}}All{{% /ui-text %}} tabs, with the number of reports on each. The {{% ui-text %}}Failed{{% /ui-text %}}
-tab is selected by default.
+"Report does not meet the required goal for performance."
 
 ![Screenshot of a failed Lighthouse report showing the target for each category and the Approve button](/_images/lighthouse-thresholds-failed.png)
 
-An {{% ui-text %}}Error{{% /ui-text %}} tab also appears when a report has an error and isn't approved. The tabs appear
-only when Tugboat generates at least one report that has thresholds. If there are no tabs, a banner above the reports
-shows how many failed to generate, if any.
+Each tab shows its number of reports, and the {{% ui-text %}}Failed{{% /ui-text %}} tab is selected by default. The
+{{% ui-text %}}Error{{% /ui-text %}} tab appears only when it has at least one report. To see when the Dashboard shows
+tabs, and which tab a report appears on, see
+[Why a Lighthouse report passes or fails](#why-a-lighthouse-report-passes-or-fails).
 
 ![Screenshot of the Error tab showing a Lighthouse report that has an error](/_images/lighthouse-error.png)
-
-To see which tab a report appears on, see
-[Why a Lighthouse report passes or fails](#why-a-lighthouse-report-passes-or-fails).
 
 ## Approve or reject Lighthouse reports
 
@@ -333,8 +329,8 @@ Approving or rejecting a report overrides its threshold result, in the Tugboat D
 
 ![Screenshot of a failed Lighthouse report showing the target for each category and the Approve button highlighted](/_images/lighthouse-approve-ui.png)
 
-To approve a report with the CLI, set `approved` to `true`. Use the CLI to approve a report that has an error, because
-the Dashboard doesn't show an {{% ui-text %}}Approve{{% /ui-text %}} button for it:
+To approve a report with the CLI, set `approved` to `true`. Use the CLI if the Dashboard doesn't show an
+{{% ui-text %}}Approve{{% /ui-text %}} button, for example for a report that has an error or has no thresholds:
 
 ```sh
 tugboat update [lighthouse_id] approved=true
@@ -381,8 +377,7 @@ tugboat rebuild lighthouse [service_id] status=failed
 
 {{% permission %}}User or higher{{% /permission %}}
 
-To regenerate a single Lighthouse report, select its {{% ui-text %}}Regenerate{{% /ui-text %}} button. Each report
-covers one URL on one screen, so a URL with Desktop and Mobile reports has two reports to regenerate. For the full
+To regenerate a single Lighthouse report, select its {{% ui-text %}}Regenerate{{% /ui-text %}} button. For the full
 steps, see [To regenerate a single report](../view-lighthouse-reports/#to-regenerate-a-single-report).
 
 ![Screenshot of a failed Lighthouse report showing the target for each category and the Regenerate button highlighted](/_images/lighthouse-regenerate-one-ui.png)
