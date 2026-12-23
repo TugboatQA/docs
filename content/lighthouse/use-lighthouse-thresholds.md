@@ -352,7 +352,8 @@ tugboat update [lighthouse_id] approved=true
 
 ![Screenshot of a passed Lighthouse report showing the target for each category and the Reject button highlighted](/_images/lighthouse-reject-ui.png)
 
-To reject a report with the CLI, set `approved` to `false`:
+To reject a report with the CLI, set `approved` to `false`. Use the CLI to reject a report that has no thresholds,
+because the Dashboard doesn't show a {{% ui-text %}}Reject{{% /ui-text %}} button for it:
 
 ```sh
 tugboat update [lighthouse_id] approved=false

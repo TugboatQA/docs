@@ -21,9 +21,9 @@ can access Lighthouse reports from the **Dashboard** URL in the Tugboat comment.
 1. From a project page, select a preview title link to view its dashboard. Or, from the comment posted by Tugboat on a
    pull request, click the **Dashboard** link.
 2. Scroll down to the section labeled **Lighthouse Reports**.
-3. If at least one report has thresholds, including scores from a Base Preview, you also see tabs for
-   {{% ui-text %}}Failed{{% /ui-text %}}, {{% ui-text %}}Passed{{% /ui-text %}}, and {{% ui-text %}}All{{% /ui-text %}},
-   with a number of reports for each. For more information, see:
+3. If Tugboat generates at least one report that has thresholds, including scores from a Base Preview, you also see tabs
+   for {{% ui-text %}}Failed{{% /ui-text %}}, {{% ui-text %}}Passed{{% /ui-text %}}, and
+   {{% ui-text %}}All{{% /ui-text %}}, with a number of reports for each. For more information, see:
    [Use Lighthouse Thresholds](use-lighthouse-thresholds.md).
 4. Find the report for the page (path) you want to view. Each report lists the path, the screen it ran against (Desktop
    or Mobile), and the scores for the Performance, Accessibility, Best Practices, and SEO categories. A color-coded pie
