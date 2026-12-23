@@ -218,12 +218,20 @@ To change the thresholds of an existing report, use `tugboat update`:
 tugboat update [lighthouse_id] threshold=91 tolerance=2
 ```
 
-When you update individual categories, Tugboat keeps the current threshold of every category that you leave out. For
-example, to change only the `seo` threshold of a report:
+When you update individual categories, Tugboat keeps the current threshold and tolerance of every category that you
+leave out. For example, to change only the `seo` threshold of a report:
 
 ```sh
 tugboat update [lighthouse_id] threshold.seo=90
 ```
+
+To change only the `seo` tolerance:
+
+```sh
+tugboat update [lighthouse_id] tolerance.seo=10
+```
+
+To remove a tolerance, set it to `0`.
 
 To view the scores of a report, and the thresholds, tolerances, and approval status of a report that has a base report:
 
