@@ -11,7 +11,7 @@ The following attributes control how a Service is built:
 | :------------------------------ | :---------- | :--------------------------------------------------------- |
 | [image](#image)                 | String      | The Docker image to use for this Service                   |
 | [checkout](#checkout)           | Boolean     | Whether to clone the git repository to this Service        |
-| [checkout_path](#checkout-path) | String      | Where to clone the git repository                          |
+| [checkout_path](#checkout_path) | String      | Where to clone the git repository                          |
 | [depends](#depends)             | List        | List of other Services that this Service depends on        |
 | [environment](#environment)     | Object/List | Environment variables to import into the Service container |
 | [commands](#commands)           | List        | List of commands to run for various build stages           |
@@ -21,7 +21,7 @@ The following attributes configure how Service URLs are generated
 | Key                       | Type    | Description                                               |
 | :------------------------ | :------ | :-------------------------------------------------------- |
 | [aliases](#aliases)       | List    | A list of aliases to generate URLs for                    |
-| [alias_type](#alias-type) | String  | What kind of aliases to generate                          |
+| [alias_type](#alias_type) | String  | What kind of aliases to generate                          |
 | [subpath](#subpath)       | Boolean | Whether subpath URLs should be generated for this Service |
 
 The following attributes configure how the Tugboat proxy routes HTTP requests to the Service:
@@ -33,7 +33,7 @@ The following attributes configure how the Tugboat proxy routes HTTP requests to
 | [http](#http)               | Boolean | Whether the Service should be available via HTTP          |
 | [https](#https)             | Boolean | Whether the Service should be available via HTTPS         |
 | [domain](#domain)           | String  | A custom domain for Tugboat to generate URLs with         |
-| [subpath_map](#subpath-map) | Boolean | Whether to map the generated subpath to "/"               |
+| [subpath_map](#subpath_map) | Boolean | Whether to map the generated subpath to "/"               |
 
 The following attributes control which Service URLs are processed after a Preview is built, rebuilt, or refreshed.
 
@@ -111,7 +111,7 @@ without certificate warnings, see
 
 A list of aliases to generate URLs for. If set, additional alias URLs will be generated for the service. These URLs can
 be used to route to different endpoints inside of the Service, such as for a Drupal Multisite. How the alias URLs are
-constructed depend on the value of [`alias_type`](#alias-type)
+constructed depend on the value of [`alias_type`](#alias_type)
 
 ---
 

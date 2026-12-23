@@ -6,7 +6,7 @@ weight: 4
 
 - [PHP out of memory issues](#php-out-of-memory-issues)
 - [MySQL server has gone away](#mysql-server-has-gone-away)
-- [cd isn't working](#cd-isn-t-working)
+- [cd isn't working](#cd-isnt-working)
 - [Tugboat error messages](#tugboat-error-messages)
 - [Running a background process "breaks" the build](#running-a-background-process)
 - [My script is missing after a Preview build completes](#my-script-is-missing-after-a-preview-build-completes)
@@ -108,14 +108,14 @@ with this error:
 1. [Check the Preview logs](../debug-config-file/#how-to-check-the-preview-logs) to see what command was running when
    the build failed.
 2. If you don't spot an issue with the command,
-   [terminal into the relevant Service](../debug-config-file/#debug-by-terminal-in-tugboat-s-web-ui) and try executing
+   [terminal into the relevant Service](../debug-config-file/#debug-by-terminal-in-tugboats-web-ui) and try executing
    the command directly to get more context about what's happening.
 
 If you're having trouble pinpointing the error, you may need to go back and execute your config file commands
 line-by-line until you find the point at which things stop working.
 
 {{% notice tip %}} A few common problems in config files include:
-[`cd` does not "stick" between commands](#cd-isn-t-working) and
+[`cd` does not "stick" between commands](#cd-isnt-working) and
 [running a background process "breaks" the build](#running-a-background-process). Check out the troubleshooting docs for
 info on addressing these issues. {{% /notice %}}
 

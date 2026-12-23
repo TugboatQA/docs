@@ -17,7 +17,7 @@ variables with Tugboat, see:
   - [Bitbucket](#bitbucket)
   - [GitHub](#github)
   - [GitLab](#gitlab)
-  - [Stash/Bitbucket Server](#stash-bitbucket-server)
+  - [Stash/Bitbucket Server](#stash--bitbucket-server)
 
 <!-- START: Replace from auto-generated content. See CONTRIBUTING.md for instructions. -->
 

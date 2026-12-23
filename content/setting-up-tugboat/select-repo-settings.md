@@ -229,8 +229,7 @@ the git provider repo connected to it, nor does it delete the Tugboat project th
 ![Delete repository](../../_images/delete-repository.png)
 
 {{% notice note %}} Only Admin users have the **Delete Repository** option. For more on user permissions, see:
-[User permission levels explained](/administer-tugboat-crew/user-admin/#user-permission-levels-explained).
-{{% /notice %}}
+[User permission levels explained](/manage-users/user-admin/#user-permission-levels-explained). {{% /notice %}}
 
 ### Change Repository Settings
 
