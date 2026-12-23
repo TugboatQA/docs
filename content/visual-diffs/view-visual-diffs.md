@@ -103,7 +103,7 @@ The Details tab shows the screenshot dimensions, pixels that differ, and
 [any hidden or removed elements](/visual-diffs/configure-visual-diffs/#leave-elements-out-of-screenshots) listed in
 `config.yml` under `hideSelectors` or `removeSelectors`.
 
-![Details of a visual diff including the dimensions, pixels that differ, and hidden and removed elements](/_images/visual-diffs-details-view.png)
+![Details tab of a visual diff, showing the screenshot dimensions, pixels that differ, two hidden elements, and one removed element](/_images/visual-diffs-details-hidden-elements.png)
 _Details view of a visual diff_
 
 ### Visual diff displays messages instead of images
