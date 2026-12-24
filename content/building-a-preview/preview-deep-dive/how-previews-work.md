@@ -9,6 +9,7 @@ weight: 1
 - [How Base Previews work](#how-base-previews-work)
 - [Base Preview Auto Select](#base-preview-auto-select)
 - [Preview size: explained](#preview-size-explained)
+  - [What makes a Preview bigger](#what-makes-a-preview-bigger)
 - [Preview status](#preview-status)
 
 ## The build process: explained
@@ -93,10 +94,13 @@ starting point for every new Preview build that matches that [Base Preview type]
 new Previews need to re-download copies of databases, image files, or other assets. Base Previews can dramatically
 reduce the amount of time required to generate a working Preview.
 
-In addition to speeding up your Preview builds, Tugboat saves disk space by storing only a binary difference between the
-Base Preview and Previews built from that Base Preview. A new Preview only uses whatever space it needs that differs
-from the Base Preview. Often, this means a Base Preview might use 2-3GB of space, and a Preview built from it might only
-use 100-200MB. This is a great way to keep a Tugboat Project under your
+Tugboat can do this because its file system uses _copy-on-write_. A new Preview doesn't copy the Base Preview's data. It
+shares that data, and Tugboat writes a new copy of a block of data only when the Preview changes it. That's why a
+Preview can start from a large Base Preview so quickly.
+
+Copy-on-write also saves disk space, because a new Preview stores only what's different from the Base Preview. Often,
+this means a Base Preview might use 2-3GB of space, and a Preview built from it might only use 100-200MB. This is a
+great way to keep a Tugboat Project under your
 [billing tier's storage limit](/tugboat-billing/tugboat-pricing/#how-does-tugboat-pricing-work), even when you're
 building multiple Previews.
 
@@ -187,6 +191,63 @@ This is why working from a [Base Preview](#how-base-previews-work) is so helpful
 assets are contained in the Base Preview. When you build a new Preview from the Base Preview, the new Preview only
 contains what's different in the PR, Branch or Tag you're building. In my example above, a new Preview built from the
 Base Preview was only 20KB.
+
+### What makes a Preview bigger
+
+A Preview can grow after it's built. Because Tugboat uses [copy-on-write](#how-base-previews-work), it saves each build
+as a layer that stores only the data that changed from the layer below it. The more data a build changes, the more space
+its layer uses.
+
+- [Refreshing a Base Preview](#refreshing-a-base-preview)
+- [Rebuilding or refreshing a Base Preview that has child Previews](#rebuilding-or-refreshing-a-base-preview-that-has-child-previews)
+- [Rebuilding in Review mode](#rebuilding-in-review-mode)
+- [Changing content in a Preview](#changing-content-in-a-preview)
+
+#### Refreshing a Base Preview
+
+A [Refresh](/building-a-preview/work-with-base-previews/change-or-update/#update-a-base-preview) adds a layer on top of
+the Base Preview's last build or Rebuild. The Base Preview then stores both the original data and the data that the
+Refresh changed.
+
+Databases usually add the most. When you import a database again, the database server rewrites its files. Even if the
+content is the same, the files can be different, so copy-on-write treats them as changed data and stores them again.
+
+Refreshes don't pile up. Each Refresh starts from the last build or Rebuild, and replaces the layer from the Refresh
+before it.
+
+To remove the extra layer,
+[Rebuild the Base Preview](/building-a-preview/work-with-base-previews/change-or-update/#change-a-base-preview). If the
+Base Preview gets too big every time it's refreshed, you can
+[rebuild it on a schedule](../optimize-preview-builds/#rebuild-base-previews-on-a-schedule) instead.
+
+#### Rebuilding or refreshing a Base Preview that has child Previews
+
+Existing child Previews keep the data from the Base Preview they were built from:
+
+- After you Rebuild a Base Preview, its child Previews no longer share data with it. Each one shows its full size,
+  instead of only its differences from the Base Preview.
+- After you Refresh a Base Preview, child Previews that were built from an earlier Refresh can also get bigger.
+
+To make the child Previews smaller again, Rebuild them. Tugboat can do this for you if you turn on
+[Rebuild Orphaned Previews Automatically or Rebuild Stale Previews Automatically](/building-a-preview/automate-previews/auto-update/).
+Both settings skip child Previews in Review mode.
+
+#### Rebuilding in Review mode
+
+A Rebuild in [Review mode](/building-a-preview/administer-previews/preview-modes/) keeps the Preview's containers, and
+adds a new layer on top of the layers from earlier builds. Unlike Refreshes, these layers do pile up, so the Preview can
+grow with every Rebuild. This includes automatic rebuilds when new code is pushed to a pull request.
+
+To remove the extra layers, switch the Preview to Development mode and Rebuild it. This discards the content changes
+made in the Preview.
+
+#### Changing content in a Preview
+
+Changes made in a Preview after it's built, such as uploaded files or database updates, also use space. Tugboat adds
+them to the Preview size when the Preview is suspended.
+
+To remove these changes,
+[Reset the Preview](/building-a-preview/administer-previews/change-or-update-previews/#reset-previews).
 
 ## Preview status
 

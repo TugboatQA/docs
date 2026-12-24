@@ -102,9 +102,9 @@ Preview. A warning icon on the label means the Preview failed, so Tugboat does n
 Rebuild or Reset it to build the new commits. A Preview in Development mode, and a Base Preview, show no label.
 
 Because a rebuild in Review mode keeps the Preview's containers, each rebuild creates additional Docker layers, and the
-Preview can use extra disk space. The Preview also does not pick up changes from its Base Preview. When this happens,
-the Preview info shows a warning that explains how to save disk space and bring the Preview up to date: switch it to
-Development mode and rebuild it, which discards its content changes.
+Preview can [use extra disk space](../how-previews-work/#rebuilding-in-review-mode). The Preview also does not pick up
+changes from its Base Preview. When this happens, the Preview info shows a warning that explains how to save disk space
+and bring the Preview up to date: switch it to Development mode and rebuild it, which discards its content changes.
 
 ## Preview log
 

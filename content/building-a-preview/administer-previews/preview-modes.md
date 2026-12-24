@@ -11,7 +11,8 @@ database or uploaded files. The mode also applies to the automatic rebuild when 
   the Base Preview if the Preview has one. Content changes made in the Preview are discarded.
 - {{% ui-text %}}Review{{% /ui-text %}} mode integrates new code changes, but any content changes made in the Preview
   persist. A Rebuild keeps the Preview's containers and runs only the commands from the `build` section of the config
-  file. Each Rebuild in Review mode can increase the storage the Preview uses.
+  file. Each Rebuild in Review mode can
+  [increase the storage the Preview uses](/building-a-preview/preview-deep-dive/how-previews-work/#rebuilding-in-review-mode).
 
 A Preview in Review mode shows a {{% ui-text %}}Review{{% /ui-text %}} label in its info row, in the Preview list and on
 the Preview page. A Base Preview has no mode, because Tugboat always re-creates a Base Preview when you rebuild it. A
