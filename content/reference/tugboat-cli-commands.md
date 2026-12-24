@@ -388,6 +388,7 @@ Preview. See
 
 | Argument         | Description                                                                                                                                                                                                  |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `children`       | Set to `true` to rebuild the child Previews of a Base Preview after it is rebuilt. Child Previews that are locked or in Review mode are skipped.                                                             |
 | `force`          | Rebuild a Base Preview that has child Previews, or a Preview whose state doesn't allow a Rebuild. Also releases the lock of an unfinished job on the Preview.                                                |
 | `keepContainers` | Set to `false`, with `force=true`, to re-create the containers of a Preview in [Review mode](/building-a-preview/administer-previews/preview-modes/). This discards the content changes made in the Preview. |
 
@@ -419,7 +420,11 @@ is mainly for Base Previews. If you leave out the ID, the CLI uses the linked Pr
 [Change or Update Previews](/building-a-preview/administer-previews/change-or-update-previews/#refresh-previews).
 
 You can't refresh a Preview that was built from a Base Preview, unless it is a Base Preview itself. Rebuild it instead.
-A Preview in Review mode can only be refreshed with `force=true`.
+
+| Argument   | Description                                                                                                                                                                                                                                                       |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `children` | Set to `true` to rebuild the child Previews of a Base Preview after it is refreshed. Child Previews that are locked or in Review mode are skipped.                                                                                                                |
+| `force`    | Refresh a Preview in [Review mode](/building-a-preview/administer-previews/preview-modes/), which discards the content changes made in the Preview, or a Preview whose state doesn't allow a Refresh. Also releases the lock of an unfinished job on the Preview. |
 
 ```sh
 tugboat refresh [preview_id]
