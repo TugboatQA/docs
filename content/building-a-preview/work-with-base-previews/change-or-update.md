@@ -86,6 +86,9 @@ Want to know more about build phases? Check out:
 {{% notice tip %}} If you want to pull a fresh Docker image, or if you've made changes to the config.yml's `init` phase,
 you'll need to [rebuild the Base Preview](#change-a-base-preview) in order to see those changes. {{% /notice %}}
 
+A Refresh can make a Base Preview bigger. To learn why, and what to do about it, see
+[Refreshing a Base Preview](../../preview-deep-dive/how-previews-work/#refreshing-a-base-preview).
+
 Tugboat provides a couple of ways to Refresh a Base Preview:
 
 - [Manually Refresh a Base Preview](#manually-refresh-a-base-preview)

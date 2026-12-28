@@ -33,15 +33,21 @@ during a random hour between 4am and 10am UTC. You can set this for an hour and 
 and then you won't have to manually update your Base Preview when you're about to test an important build - it will
 already have the latest database, or any large assets you need, whenever you're ready.
 
+A Refresh can make a Base Preview bigger. If your project is short on storage, see
+[Rebuild Base Previews on a schedule](#rebuild-base-previews-on-a-schedule).
+
 ## Optimizing Preview size
 
 If you want to make your Previews smaller, there are a couple of tricks you can use to reduce Preview size:
 
 - [Use a Base Preview](#work-from-base-previews)
 - [Use dummy data](#use-dummy-data)
+- [Use Review mode only when you need it](#use-review-mode-only-when-you-need-it)
+- [Rebuild Base Previews on a schedule](#rebuild-base-previews-on-a-schedule)
 
 Looking for more info about Preview size? Check out:
-[Preview size explained](../how-previews-work/#preview-size-explained)
+[Preview size explained](../how-previews-work/#preview-size-explained) and
+[What makes a Preview bigger](../how-previews-work/#what-makes-a-preview-bigger).
 
 ### Work From Base Previews
 
@@ -59,6 +65,61 @@ Ready to set up a Base Preview? Check out:
 Are you pulling in a large production database? You can save Preview space - _and_ speed up your Preview builds at the
 same time - by switching to a small dummy database that contains enough data for testing, but doesn't mirror your large
 production behemoth.
+
+### Use Review mode only when you need it
+
+Each Rebuild in [Review mode](/building-a-preview/administer-previews/preview-modes/) can make a Preview bigger. When
+you no longer need the content changes in a Preview, switch it back to Development mode and Rebuild it.
+
+### Rebuild Base Previews on a schedule
+
+If [refreshing a Base Preview](../how-previews-work/#refreshing-a-base-preview) uses too much space, you can Rebuild it
+on a schedule instead. A Rebuild takes longer than a Refresh, because it starts from the beginning and runs the `init`
+commands too.
+
+Tugboat can Refresh Base Previews automatically, but it doesn't have a setting to Rebuild them. Use the
+[Tugboat CLI](/tugboat-cli/) in a scheduled job, such as a GitHub Actions workflow:
+
+1. [Create an Access Token](/tugboat-cli/set-an-access-token/#create-an-access-token-manually) and
+   [find your Repository ID](/faq/find-tugboat-ids/#repository-id-in-the-web-interface).
+2. In your GitHub repository, add the token as a
+   [secret](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) named
+   `TUGBOAT_API_TOKEN`, and the Repository ID as a secret named `TUGBOAT_REPO`.
+3. Add this file to your default branch as `.github/workflows/tugboat-rebuild-base-previews.yml`. It rebuilds every Base
+   Preview in the Repository that isn't locked:
+
+   ```yaml
+   name: Rebuild Tugboat Base Previews
+   on:
+     # Lets you run the workflow yourself from the Actions tab
+     workflow_dispatch:
+     schedule:
+       # Every day at 5:08am UTC
+       - cron: "8 5 * * *"
+   jobs:
+     rebuild:
+       runs-on: ubuntu-latest
+       container:
+         image: tugboatqa/cli
+       env:
+         TUGBOAT_API_TOKEN: ${{ secrets.TUGBOAT_API_TOKEN }}
+         TUGBOAT_REPO: ${{ secrets.TUGBOAT_REPO }}
+       steps:
+         - name: Rebuild Base Previews
+           run: |
+             tugboat ls previews repo="$TUGBOAT_REPO" --json > previews.json
+             for id in $(jq -r '.[] | select(.anchor == true and .locked != true) | .id' previews.json); do
+               tugboat rebuild "$id" force=true children=true
+             done
+   ```
+
+4. In Tugboat, turn off
+   [Refresh Base Previews Automatically](/setting-up-tugboat/select-repo-settings/#refresh-base-previews-automatically)
+   for the Repository.
+
+In this example, `force=true` lets Tugboat Rebuild a Base Preview that has child Previews. `children=true` rebuilds
+those child Previews afterward, so they don't stay at their full size. Tugboat skips child Previews that are locked or
+in Review mode.
 
 ## Contact Tugboat support for help optimizing your Config file
 

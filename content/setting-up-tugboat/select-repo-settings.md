@@ -86,6 +86,9 @@ Hour{{% /ui-text %}}, Tugboat starts the refreshes at the top of each hour.
 Automatically refreshing Base Previews is a great way to ensure your large assets, such as databases, stay up-to-date,
 saving you time when you build a new Preview from a recently-refreshed Base Preview.
 
+A Refresh can also
+[make a Base Preview bigger](/building-a-preview/preview-deep-dive/how-previews-work/#refreshing-a-base-preview).
+
 ### Set Preview Expiration
 
 Use the {{% ui-text %}}Preview expiration{{% /ui-text %}} field to have Tugboat delete new Previews after a number of
