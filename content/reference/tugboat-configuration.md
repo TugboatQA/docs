@@ -198,8 +198,8 @@ services:
       MAX_CONNECTIONS: 100
     commands:
       build:
-        - echo "NODE_ENV is set to: $NODE_ENV"
-        - echo "API_URL is: $API_URL"
+        - 'echo "NODE_ENV is set to: $NODE_ENV"'
+        - 'echo "API_URL is: $API_URL"'
 
   database:
     image: tugboatqa/mysql:8.0

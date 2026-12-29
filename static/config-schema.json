@@ -11,6 +11,7 @@
       "description": "A list of service configurations",
       "type": "object",
       "minProperties": 1,
+      "additionalProperties": false,
       "allOf": [
         {
           "if": {
@@ -18,7 +19,7 @@
           },
           "then": {
             "patternProperties": {
-              "^[a-z0-9_-]+$": {
+              "^[a-z0-9]([a-z0-9-]{0,37}[a-z0-9])?$": {
                 "properties": {
                   "default": {
                     "default": true
@@ -29,7 +30,7 @@
           },
           "else": {
             "patternProperties": {
-              "^[a-z0-9_-]+$": {
+              "^[a-z0-9]([a-z0-9-]{0,37}[a-z0-9])?$": {
                 "properties": {
                   "default": {
                     "default": false
@@ -41,7 +42,7 @@
         }
       ],
       "patternProperties": {
-        "^[a-z0-9_-]+$": {
+        "^[a-z0-9]([a-z0-9-]{0,37}[a-z0-9])?$": {
           "description": "Configuration for a single service",
           "type": "object",
           "additionalProperties": false,
@@ -80,7 +81,7 @@
               "$comment": "https://docs.tugboatqa.com/reference/tugboat-configuration/#image",
               "description": "The Docker image to use for this service",
               "type": "string",
-              "pattern": "^[a-zA-Z0-9/_:.-]+$"
+              "pattern": "^[a-zA-Z0-9/_:.-]+(@[a-zA-Z0-9_+.-]+:[a-fA-F0-9]{32,})?$"
             },
             "default": {
               "$comment": "https://docs.tugboatqa.com/reference/tugboat-configuration/#default",
@@ -190,13 +191,13 @@
               "oneOf": [
                 {
                   "type": "string",
-                  "pattern": "^[a-z0-9-]+$"
+                  "pattern": "^([a-z0-9-]+|[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+)$"
                 },
                 {
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z0-9-]+$"
+                    "pattern": "^([a-z0-9-]+|[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+)$"
                   }
                 }
               ]
@@ -224,7 +225,9 @@
             "expose": {
               "$comment": "https://docs.tugboatqa.com/reference/tugboat-configuration/#expose",
               "description": "Which port the Service should expose to the Tugboat proxy",
-              "type": "integer"
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
             },
             "http": {
               "$comment": "https://docs.tugboatqa.com/reference/tugboat-configuration/#http",
@@ -256,8 +259,7 @@
             "screenshot": {
               "$comment": "https://docs.tugboatqa.com/reference/tugboat-configuration/#screenshot",
               "description": "Screenshot configurations to use for all URLs processed for the Service",
-              "$ref": "#/definitions/screenshotConfig",
-              "additionalProperties": false
+              "$ref": "#/definitions/screenshotConfig"
             },
             "urls": {
               "$comment": "https://docs.tugboatqa.com/reference/tugboat-configuration/#urls",
@@ -293,8 +295,7 @@
                             "$ref": "#/definitions/lighthouseOptions"
                           },
                           "screenshot": {
-                            "$ref": "#/definitions/screenshotConfig",
-                            "additionalProperties": false
+                            "$ref": "#/definitions/screenshotConfig"
                           },
                           "visualdiff": {
                             "$ref": "#/definitions/visualDiffConfig"
@@ -309,7 +310,7 @@
                   "description": "Alias Groups - URLs grouped by alias",
                   "type": "object",
                   "patternProperties": {
-                    "^(:default|[a-z0-9-]+)$": {
+                    "^(:default|[a-z0-9-]+|[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+)$": {
                       "type": "array",
                       "items": {
                         "oneOf": [
@@ -330,8 +331,7 @@
                                 "$ref": "#/definitions/lighthouseOptions"
                               },
                               "screenshot": {
-                                "$ref": "#/definitions/screenshotConfig",
-                                "additionalProperties": false
+                                "$ref": "#/definitions/screenshotConfig"
                               },
                               "visualdiff": {
                                 "$ref": "#/definitions/visualDiffConfig"
@@ -373,7 +373,7 @@
                             "description": "Only create visual diffs for these Service aliases. The special :default alias can be used to target the automatically generated Service URL (the one with no alias).",
                             "items": {
                               "type": "string",
-                              "pattern": "^[a-z0-9-]+$"
+                              "pattern": "^(:default|[a-z0-9-]+|[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+)$"
                             },
                             "default": [":default"]
                           },
@@ -398,7 +398,7 @@
                 {
                   "type": "object",
                   "patternProperties": {
-                    "^(:default|[a-z0-9-]+)$": {
+                    "^(:default|[a-z0-9-]+|[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+)$": {
                       "type": "array",
                       "items": {
                         "oneOf": [
@@ -489,8 +489,32 @@
               "minItems": 1
             }
           ]
+        },
+        "hideSelectors": {
+          "description": "CSS selectors for elements to hide in the screenshot. Hidden elements keep their space on the page. On a URL, an empty list clears the Service-level selectors",
+          "$ref": "#/definitions/selectorList"
+        },
+        "removeSelectors": {
+          "description": "CSS selectors for elements to remove from the screenshot. Removed elements take up no space on the page. On a URL, an empty list clears the Service-level selectors",
+          "$ref": "#/definitions/selectorList"
         }
-      }
+      },
+      "additionalProperties": false
+    },
+    "selectorList": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      ]
     },
     "visualDiffConfig": {
       "type": "object",
