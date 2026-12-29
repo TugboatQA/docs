@@ -18,6 +18,7 @@ Service names are arbitrary, but they act as the internal host name for the Serv
 the Preview would use to refer to the Service. As a result, there are a few rules you must observe when naming Services:
 
 - Service names may only include the characters `a-z`, `0-9`, and `-`.
+- Service names must start and end with a letter or a number.
 - Service names are limited to 39 characters.
 
 As an example, a set of Services that serve a PHP-based site with a MySQL database and a Redis cache might be:
